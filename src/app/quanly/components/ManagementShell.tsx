@@ -62,6 +62,7 @@ export default function ManagementShell({ children }: { children: React.ReactNod
     pathname?.startsWith("/quanly/costs") ||
     pathname?.startsWith("/quanly/leads") ||
     pathname?.startsWith("/quanly/services") ||
+    pathname?.startsWith("/quanly/security") ||
     pathname?.startsWith("/quanly/settings");
 
   return (

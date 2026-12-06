@@ -39,6 +39,7 @@ const navItems: Array<{
   { href: "/quanly/costs", label: "Chi phí & Lợi nhuận", Icon: IconCosts },
   { href: "/quanly/leads", label: "Khách tiềm năng", Icon: IconLeads },
   { href: "/quanly/services", label: "Bảng giá mẫu", Icon: IconServices },
+  { href: "/quanly/security", label: "Bảo mật tài khoản", Icon: IconSettings },
   { href: "/quanly/settings", label: "Cài đặt hệ thống", Icon: IconSettings, ownerOnly: true },
 ];
 

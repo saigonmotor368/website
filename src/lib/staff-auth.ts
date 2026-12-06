@@ -19,18 +19,23 @@ export async function signInStaff(email: string, password: string) {
   const { data, error } = await client.auth.signInWithPassword({ email, password });
   if (error) throw classifyStaffSignInError(error);
   if (!data.session || !data.user) throw classifyStaffSignInError(null);
+  const profile = await getActiveStaffProfile(data.user.id);
+  return { session: data.session, profile };
+}
+
+export async function getActiveStaffProfile(userId: string) {
   const admin = getSupabaseAdmin();
   const { data: profile, error: profileError } = await admin
     .from("staff_profiles")
     .select("user_id,role,full_name,is_active")
-    .eq("user_id", data.user.id)
+    .eq("user_id", userId)
     .eq("is_active", true)
     .maybeSingle();
 
   if (profileError) throw new StaffAuthError("Không thể kiểm tra quyền truy cập nhân sự. Vui lòng thử lại sau.", 503, "profile_unavailable");
 
   if (profile) {
-    return { session: data.session, profile };
+    return profile;
   }
   throw new StaffAuthError("Tài khoản chưa được cấp quyền truy cập hệ thống nội bộ.", 403, "staff_access_denied");
 }

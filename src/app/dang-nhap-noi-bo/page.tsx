@@ -4,6 +4,7 @@ import Image from "next/image";
 import { FormEvent, Suspense, useEffect, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import Link from "next/link";
+import { passkeyErrorMessage, supportsStaffPasskeys, runStaffPasskey } from "@/lib/staff-passkeys-browser";
 
 type AuthMode = "login" | "forgot" | "reset";
 
@@ -19,6 +20,41 @@ function AuthForm() {
   const [error, setError] = useState("");
   const [message, setMessage] = useState("");
   const [recoveryToken, setRecoveryToken] = useState("");
+  const [passkeyEnabled, setPasskeyEnabled] = useState(false);
+
+  useEffect(() => {
+    let ignore = false;
+    fetch("/api/auth/passkeys", { cache: "no-store" })
+      .then(response => response.ok ? response.json() : null)
+      .then(data => { if (!ignore) setPasskeyEnabled(data?.enabled === true && supportsStaffPasskeys()); })
+      .catch(() => {});
+    return () => { ignore = true; };
+  }, []);
+
+  function openWorkspace() {
+    const requestedNext = searchParams.get("next");
+    // Resolve the URL before checking its origin, including backslash URL variants.
+    let next = "/quanly";
+    try {
+      const target = new URL(requestedNext || "/quanly", window.location.origin);
+      if (target.origin === window.location.origin) next = target.pathname + target.search;
+    } catch { /* Invalid redirect values fall back to the workspace. */ }
+    router.replace(next);
+    router.refresh();
+  }
+
+  async function handlePasskeyLogin() {
+    if (loading) return;
+    setLoading(true);
+    setError("");
+    try {
+      await runStaffPasskey("login");
+      openWorkspace();
+    } catch (error) {
+      setError(passkeyErrorMessage(error));
+      setLoading(false);
+    }
+  }
 
   useEffect(() => {
     // Check for access_token or token in URL hash (Supabase auth redirect)
@@ -76,13 +112,7 @@ function AuthForm() {
       if (!response.ok) {
         throw new Error(result.error || "Không thể đăng nhập.");
       }
-      const requestedNext = searchParams.get("next");
-      const nextUrl =
-        requestedNext?.startsWith("/") && !requestedNext.startsWith("//")
-          ? requestedNext
-          : "/quanly";
-      router.replace(nextUrl);
-      router.refresh();
+      openWorkspace();
     } catch (err) {
       setError(err instanceof Error ? err.message : "Đăng nhập thất bại.");
       setLoading(false);
@@ -290,6 +320,13 @@ function AuthForm() {
           >
             {loading ? "Đang xác thực..." : "Đăng nhập"}
           </button>
+          {passkeyEnabled && <div style={{ marginTop: 18 }}>
+            <div style={{ textAlign: "center", fontSize: "0.8rem", color: "#9aa4b2", marginBottom: 12 }}>hoặc dùng passkey đã thêm</div>
+            <button type="button" disabled={loading} onClick={() => void handlePasskeyLogin()} style={{ width: "100%", minHeight: 48, borderRadius: 10, border: "1px solid #7cae91", background: "#eaf4ed", color: "#245b43", fontWeight: 700, padding: "12px 14px", cursor: loading ? "wait" : "pointer" }}>
+              Đăng nhập Face ID / vân tay
+            </button>
+            <p style={{ color: "#9aa4b2", fontSize: "0.78rem", marginTop: 10, lineHeight: 1.6 }}>Thiết bị có thể dùng Face ID, vân tay hoặc mã khóa máy. Thêm passkey sau khi đăng nhập bằng mật khẩu, tại mục Bảo mật tài khoản.</p>
+          </div>}
         </form>
       )}
 
