@@ -109,9 +109,9 @@ export default function QuotePreview({
   return (
     <div className="space-y-4">
       {/* Mode Switcher & Quick Export Toolbar */}
-      <div className="print:hidden flex flex-col lg:flex-row lg:items-center justify-between gap-3 rounded-xl border border-white/10 bg-[#141923] p-3">
+      <div className="print:hidden flex flex-col lg:flex-row lg:items-center justify-between gap-3 rounded-xl border border-slate-200 bg-white p-3">
         <div
-          className="grid grid-cols-2 sm:inline-flex gap-1.5 rounded-xl bg-[#0b0e14] p-1 border border-white/10"
+          className="grid grid-cols-2 sm:inline-flex gap-1.5 rounded-xl bg-slate-50 p-1 border border-slate-200"
           role="group"
           aria-label="Chế độ hiển thị mẫu báo giá"
         >
@@ -122,7 +122,7 @@ export default function QuotePreview({
             className={`px-3 py-2 rounded-lg text-xs font-semibold transition ${
               !isBw
                 ? "bg-[#174f48] text-white border border-[#d4af37]/50 shadow"
-                : "text-gray-400 hover:text-white"
+                : "text-slate-600 hover:text-emerald-800"
             }`}
           >
             🎨 Bản màu (Lưu ảnh)
@@ -134,7 +134,7 @@ export default function QuotePreview({
             className={`px-3 py-2 rounded-lg text-xs font-semibold transition ${
               isBw
                 ? "bg-white text-black font-bold shadow"
-                : "text-gray-400 hover:text-white"
+                : "text-slate-600 hover:text-emerald-800"
             }`}
           >
             🖨 Bản in trắng đen
@@ -162,12 +162,12 @@ export default function QuotePreview({
       </div>
 
       {/* Mobile Swipe Hint */}
-      <p className="print:hidden mb-1 text-center text-[11px] text-amber-300/90 md:hidden">
+      <p className="print:hidden mb-1 text-center text-xs text-slate-600 md:hidden">
         ← Vuốt ngang để xem toàn bộ trang A4 →
       </p>
 
       {/* Container giả lập trang A4 */}
-      <div className="quanly-table-scroll rounded-xl bg-gray-900 p-3 sm:p-6 print:bg-white print:p-0 print:overflow-visible">
+      <div className="quanly-table-scroll rounded-xl bg-slate-100 p-3 sm:p-6 print:bg-white print:p-0 print:overflow-visible">
         <div
           id={elementId}
           data-print-mode={mode}
@@ -231,9 +231,9 @@ export default function QuotePreview({
               </div>
             ) : (
               <div
-                className="mb-6 overflow-hidden rounded-2xl text-white shadow-md"
+                className="mb-6 overflow-hidden rounded-2xl border border-[#d1e3d7] text-[#244e3d]"
                 style={{
-                  background: "linear-gradient(135deg, #0b111c 0%, #122b30 52%, #174f48 100%)",
+                  background: "linear-gradient(135deg, #f4f9f5 0%, #e9f4ed 100%)",
                 }}
               >
                 <div className="flex items-center justify-between gap-4 px-5 py-5">
@@ -241,65 +241,65 @@ export default function QuotePreview({
                     <div
                       className="grid h-[76px] w-[76px] shrink-0 place-items-center rounded-2xl p-2"
                       style={{
-                        backgroundColor: "#0b0e14",
-                        border: "1.5px solid rgba(243, 210, 122, 0.55)",
+                        backgroundColor: "#ffffff",
+                        border: "1px solid #d1e3d7",
                       }}
                     >
                       {/* eslint-disable-next-line @next/next/no-img-element */}
                       <img
-                        src="/logo_sgm_gold.png"
+                        src="/logo_sgm.png"
                         alt="Saigon Motor"
                         className="h-full w-full object-contain"
                       />
                     </div>
                     <div className="min-w-0">
-                      <h1 className="text-[21px] font-extrabold uppercase tracking-[0.06em] text-white leading-none">
+                      <h1 className="text-[21px] font-extrabold uppercase tracking-[0.06em] text-[#285a44] leading-none">
                         SAIGON MOTOR
                       </h1>
-                      <p className="mt-1.5 text-[11px] font-bold uppercase tracking-wider text-[#f3d27a]">
+                      <p className="mt-1.5 text-[11px] font-bold uppercase tracking-wider text-[#416d55]">
                         Công ty TNHH Ô tô Xe máy 368
                       </p>
-                      <p className="mt-1 text-[10.5px] text-[#e2efec]">
-                        <span className="font-semibold text-white">MST:</span> 0316339254 &nbsp;•&nbsp;{" "}
-                        <span className="font-semibold text-white">Hotline/Zalo:</span> 0704 104 104
+                      <p className="mt-1 text-[10.5px] text-[#526b60]">
+                        <span className="font-semibold text-[#315f4b]">MST:</span> 0316339254 &nbsp;•&nbsp;{" "}
+                        <span className="font-semibold text-[#315f4b]">Hotline/Zalo:</span> 0704 104 104
                       </p>
-                      <p className="mt-0.5 max-w-[400px] text-[10.5px] leading-[1.35] text-[#cfe3de]">
-                        <span className="font-semibold text-white">Đ/c:</span> 745 Phạm Văn Đồng, KP. 8, P. Hiệp Bình, TP. Hồ Chí Minh
+                      <p className="mt-0.5 max-w-[400px] text-[10.5px] leading-[1.35] text-[#526b60]">
+                        <span className="font-semibold text-[#315f4b]">Đ/c:</span> 745 Phạm Văn Đồng, KP. 8, P. Hiệp Bình, TP. Hồ Chí Minh
                       </p>
                     </div>
                   </div>
                   <div
                     className="shrink-0 rounded-xl px-4 py-3 text-right"
                     style={{
-                      backgroundColor: "rgba(11, 14, 20, 0.72)",
-                      border: "1px solid rgba(243, 210, 122, 0.45)",
+                      backgroundColor: "rgba(255, 255, 255, 0.85)",
+                      border: "1px solid #cfe2d6",
                     }}
                   >
-                    <p className="mb-1 text-[10px] font-bold uppercase tracking-[0.16em] text-[#f3d27a]">
+                    <p className="mb-1 text-[10px] font-bold uppercase tracking-[0.16em] text-[#416d55]">
                       Báo giá dịch vụ
                     </p>
-                    <h2 className="whitespace-nowrap text-[18px] font-extrabold tracking-tight text-white">
+                    <h2 className="whitespace-nowrap text-[18px] font-extrabold tracking-tight text-[#285a44]">
                       {quoteData.quoteNumber}
                     </h2>
-                    <p className="mt-1 text-[11px] font-normal text-[#d5e7e2]">Ngày lập: {dateStr}</p>
+                    <p className="mt-1 text-[11px] font-normal text-[#526b60]">Ngày lập: {dateStr}</p>
                     <span
                       className="mt-1.5 inline-block rounded-full px-2 py-0.5 text-[9.5px] font-bold uppercase tracking-wider"
                       style={{
                         backgroundColor:
                           quoteData.status === "issued"
-                            ? "rgba(16, 185, 129, 0.22)"
-                            : "rgba(243, 210, 122, 0.18)",
-                        color: quoteData.status === "issued" ? "#6ee7b7" : "#f8e49b",
+                            ? "#e1f0e6"
+                            : "#edf3ee",
+                        color: quoteData.status === "issued" ? "#285a44" : "#526b60",
                       }}
                     >
-                      {quoteData.status === "issued" ? "Bản chính thức" : "Bản nháp"}
+                      {quoteData.kind === "quick" ? "Báo giá tham khảo" : quoteData.status === "issued" ? "Bản chính thức" : "Bản nháp"}
                     </span>
                   </div>
                 </div>
                 <div
                   className="h-[4px] w-full"
                   style={{
-                    background: "linear-gradient(90deg, #b58e24 0%, #f8e49b 50%, #b58e24 100%)",
+                    background: "linear-gradient(90deg, #87b69a 0%, #c5ddcd 50%, #87b69a 100%)",
                   }}
                 />
               </div>
@@ -375,17 +375,19 @@ export default function QuotePreview({
                 className={
                   isBw
                     ? "border border-black bg-white p-3.5 text-black"
-                    : "rounded-xl border border-[#e6dec3] border-l-4 border-l-[#d4af37] bg-[#fcfbf7] p-4"
+                    : "rounded-xl border border-[#d5e2dc] border-l-4 border-l-[#91bba2] bg-[#f7faf8] p-4"
                 }
               >
                 <h3
                   className={`mb-2 pb-1.5 text-[12px] font-bold uppercase tracking-wide ${
-                    isBw ? "border-b border-black text-black" : "border-b border-[#dfd4b2] text-[#8a6a14]"
+                    isBw ? "border-b border-black text-black" : "border-b border-[#d1e3d7] text-[#315f4b]"
                   }`}
                 >
                   Thông tin phương tiện
                 </h3>
-                {quoteData.vehicle ? (
+                {quoteData.kind === "quick" ? (
+                  <p className="text-[12px] font-semibold">Loại xe: {quoteData.vehicle?.vehicleType === "car" ? "Ô tô" : "Xe máy"}</p>
+                ) : quoteData.vehicle ? (
                   <div className="grid grid-cols-2 gap-x-2 gap-y-1 text-[12px]">
                     <p>
                       <span className={isBw ? "text-black" : "text-[#536761]"}>Biển số:</span>{" "}
@@ -443,22 +445,22 @@ export default function QuotePreview({
                     className={
                       isBw
                         ? "border-t-2 border-b-2 border-black bg-white text-black"
-                        : "bg-[#133f3a] text-white"
+                        : "bg-[#e7f1eb] text-[#315f4b]"
                     }
                   >
-                    <th className={`w-10 px-2.5 py-2.5 text-center text-[11px] font-bold ${isBw ? "border border-black" : "border border-[#133f3a]"}`}>
+                    <th className={`w-10 px-2.5 py-2.5 text-center text-[11px] font-bold ${isBw ? "border border-black" : "border border-[#c8ddd0]"}`}>
                       STT
                     </th>
-                    <th className={`px-3 py-2.5 text-left text-[11px] font-bold ${isBw ? "border border-black" : "border border-[#133f3a]"}`}>
+                    <th className={`px-3 py-2.5 text-left text-[11px] font-bold ${isBw ? "border border-black" : "border border-[#c8ddd0]"}`}>
                       Nội dung công việc / Thủ tục
                     </th>
-                    <th className={`w-28 px-2.5 py-2.5 text-right text-[11px] font-bold ${isBw ? "border border-black" : "border border-[#133f3a]"}`}>
+                    <th className={`w-28 px-2.5 py-2.5 text-right text-[11px] font-bold ${isBw ? "border border-black" : "border border-[#c8ddd0]"}`}>
                       Đơn giá
                     </th>
-                    <th className={`w-12 px-2 py-2.5 text-center text-[11px] font-bold ${isBw ? "border border-black" : "border border-[#133f3a]"}`}>
+                    <th className={`w-12 px-2 py-2.5 text-center text-[11px] font-bold ${isBw ? "border border-black" : "border border-[#c8ddd0]"}`}>
                       SL
                     </th>
-                    <th className={`w-32 px-2.5 py-2.5 text-right text-[11px] font-bold ${isBw ? "border border-black" : "border border-[#133f3a]"}`}>
+                    <th className={`w-32 px-2.5 py-2.5 text-right text-[11px] font-bold ${isBw ? "border border-black" : "border border-[#c8ddd0]"}`}>
                       Thành tiền
                     </th>
                   </tr>
@@ -552,22 +554,22 @@ export default function QuotePreview({
                 </div>
               ) : (
                 <div
-                  className="mt-3 overflow-hidden rounded-xl text-white shadow-sm"
+                  className="mt-3 overflow-hidden rounded-xl text-[#285a44]"
                   style={{
-                    background: "linear-gradient(135deg, #0e1522 0%, #174f48 100%)",
-                    border: "1px solid rgba(212, 175, 55, 0.4)",
+                    background: "linear-gradient(135deg, #f1f8f2 0%, #e4f1e8 100%)",
+                    border: "1px solid #c8ddd0",
                   }}
                 >
                   <div className="flex items-center justify-between gap-4 px-4 py-3">
                     <div>
-                      <span className="block text-[11px] font-bold uppercase tracking-wider text-[#f3d27a]">
-                        Tổng cộng thanh toán
+                      <span className="block text-[11px] font-bold uppercase tracking-wider text-[#416d55]">
+                        {quoteData.kind === "quick" ? "Tổng báo giá tham khảo" : "Tổng cộng thanh toán"}
                       </span>
-                      <span className="mt-0.5 block text-[11px] italic text-[#d5e7e2]">
-                        Bằng chữ: <strong className="font-semibold text-white">{formatMoneyToVietnameseWords(roundedTotal)}.</strong>
+                      <span className="mt-0.5 block text-[11px] italic text-[#526b60]">
+                        Bằng chữ: <strong className="font-semibold text-[#315f4b]">{formatMoneyToVietnameseWords(roundedTotal)}.</strong>
                       </span>
                     </div>
-                    <span className="font-mono text-[20px] font-extrabold text-[#f8e49b] whitespace-nowrap">
+                    <span className="font-mono text-[20px] font-extrabold text-[#245b43] whitespace-nowrap">
                       {formatMoney(roundedTotal)}
                     </span>
                   </div>
@@ -576,6 +578,7 @@ export default function QuotePreview({
             </div>
 
             {/* 2. HỒ SƠ CẦN CHUẨN BỊ */}
+            {quoteData.kind !== "quick" && (
             <div className="mb-5">
               <h3
                 className={`mb-2 text-[13.5px] font-bold uppercase tracking-wide ${
@@ -594,19 +597,19 @@ export default function QuotePreview({
                     className={
                       isBw
                         ? "border-t-2 border-b-2 border-black bg-white text-black"
-                        : "bg-[#133f3a] text-white"
+                        : "bg-[#e7f1eb] text-[#315f4b]"
                     }
                   >
-                    <th className={`w-10 px-2.5 py-2 text-center text-[11px] font-bold ${isBw ? "border border-black" : "border border-[#133f3a]"}`}>
+                    <th className={`w-10 px-2.5 py-2 text-center text-[11px] font-bold ${isBw ? "border border-black" : "border border-[#c8ddd0]"}`}>
                       STT
                     </th>
-                    <th className={`px-3 py-2 text-left text-[11px] font-bold ${isBw ? "border border-black" : "border border-[#133f3a]"}`}>
+                    <th className={`px-3 py-2 text-left text-[11px] font-bold ${isBw ? "border border-black" : "border border-[#c8ddd0]"}`}>
                       Tên giấy tờ / Chứng từ
                     </th>
-                    <th className={`w-24 px-2 py-2 text-center text-[11px] font-bold ${isBw ? "border border-black" : "border border-[#133f3a]"}`}>
+                    <th className={`w-24 px-2 py-2 text-center text-[11px] font-bold ${isBw ? "border border-black" : "border border-[#c8ddd0]"}`}>
                       Số lượng
                     </th>
-                    <th className={`px-3 py-2 text-left text-[11px] font-bold ${isBw ? "border border-black" : "border border-[#133f3a]"}`}>
+                    <th className={`px-3 py-2 text-left text-[11px] font-bold ${isBw ? "border border-black" : "border border-[#c8ddd0]"}`}>
                       Ghi chú
                     </th>
                   </tr>
@@ -644,6 +647,7 @@ export default function QuotePreview({
                 </tbody>
               </table>
             </div>
+            )}
 
             {/* GHI CHÚ & CHỮ KÝ */}
             {quoteData.note && (
@@ -655,7 +659,7 @@ export default function QuotePreview({
                   className={
                     isBw
                       ? "whitespace-pre-wrap border border-black bg-white p-3 text-[12px] text-black"
-                      : "whitespace-pre-wrap rounded-xl border border-[#d5e2dc] border-l-4 border-l-[#bd2c3b] bg-[#f7faf9] p-3 text-[12px] text-[#334155]"
+                      : "whitespace-pre-wrap rounded-xl border border-[#d5e2dc] border-l-4 border-l-[#91bba2] bg-[#f7faf9] p-3 text-[12px] text-[#334155]"
                   }
                 >
                   {quoteData.note}
@@ -663,7 +667,7 @@ export default function QuotePreview({
               </div>
             )}
 
-            <div className={`mt-auto grid grid-cols-2 gap-8 pt-6 text-center ${isBw ? "border-t border-black text-black" : "border-t border-[#d5e2dc] text-[#334155]"}`}>
+            {quoteData.kind !== "quick" && <div data-pdf-keep className={`mt-auto grid grid-cols-2 gap-8 pt-6 text-center ${isBw ? "border-t border-black text-black" : "border-t border-[#d5e2dc] text-[#334155]"}`}>
               <div>
                 <p className="text-[11.5px] font-bold uppercase tracking-wide">Khách hàng xác nhận</p>
                 <p className="mt-0.5 text-[10.5px]">(Ký và ghi rõ họ tên)</p>
@@ -676,11 +680,11 @@ export default function QuotePreview({
                 <div className="h-16" aria-hidden="true" />
                 <p className="text-[12px] font-semibold">Công ty TNHH Ô tô Xe máy 368</p>
               </div>
-            </div>
+            </div>}
 
             {/* Footer Strip */}
             <div
-              className={`mt-5 pt-2.5 text-center text-[10px] ${
+              className={`${quoteData.kind === "quick" ? "mt-auto" : "mt-5"} pt-2.5 text-center text-[10px] ${
                 isBw ? "border-t border-black text-black" : "border-t border-[#e2ece8] text-[#536761]"
               }`}
             >

@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import Image from "next/image";
-import type { ComponentType } from "react";
+import { useEffect, useRef, type ComponentType } from "react";
 import {
   IconCases,
   IconClose,
@@ -31,18 +31,40 @@ const navItems: Array<{
   ownerOnly?: boolean;
 }> = [
   { href: "/quanly", label: "Tổng quan", Icon: IconDashboard },
+  { href: "/quanly/quick-quote", label: "Báo giá nhanh", Icon: IconQuotes },
   { href: "/quanly/quotes", label: "Báo giá dịch vụ", Icon: IconQuotes },
   { href: "/quanly/cases", label: "Hồ sơ thực hiện", Icon: IconCases },
   { href: "/quanly/customers", label: "Khách hàng", Icon: IconCustomers },
   { href: "/quanly/invoices", label: "Phiếu thanh toán", Icon: IconInvoices },
   { href: "/quanly/costs", label: "Chi phí & Lợi nhuận", Icon: IconCosts },
   { href: "/quanly/leads", label: "Khách tiềm năng", Icon: IconLeads },
-  { href: "/quanly/services", label: "Danh mục dịch vụ", Icon: IconServices },
+  { href: "/quanly/services", label: "Bảng giá mẫu", Icon: IconServices },
   { href: "/quanly/settings", label: "Cài đặt hệ thống", Icon: IconSettings, ownerOnly: true },
 ];
 
 export default function ManagementSidebar({ open, onClose, userRole }: SidebarProps) {
   const pathname = usePathname();
+  const sidebarRef = useRef<HTMLElement>(null);
+  useEffect(() => {
+    if (!open || !window.matchMedia("(max-width: 1023px)").matches) return;
+    const previousFocus = document.activeElement;
+    const sidebar = sidebarRef.current;
+    const controls = () => Array.from(sidebar?.querySelectorAll<HTMLElement>("a[href], button:not(:disabled)") || []);
+    controls()[0]?.focus();
+    const trapFocus = (event: KeyboardEvent) => {
+      if (event.key !== "Tab") return;
+      const elements = controls();
+      const first = elements[0];
+      const last = elements[elements.length - 1];
+      if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last?.focus(); }
+      else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first?.focus(); }
+    };
+    document.addEventListener("keydown", trapFocus);
+    return () => {
+      document.removeEventListener("keydown", trapFocus);
+      if (previousFocus instanceof HTMLElement) previousFocus.focus();
+    };
+  }, [open]);
   const roleLabel =
     userRole === "owner"
       ? "Chủ hệ thống"
@@ -54,7 +76,7 @@ export default function ManagementSidebar({ open, onClose, userRole }: SidebarPr
       ? "quanly-badge-owner"
       : userRole === "staff"
         ? "quanly-badge-staff"
-        : "rounded-full bg-white/10 px-2 py-0.5 text-[10px] font-semibold text-gray-400";
+        : "rounded-full bg-emerald-50 px-2 py-0.5 text-[10px] font-semibold text-slate-600";
 
   return (
     <>
@@ -67,7 +89,7 @@ export default function ManagementSidebar({ open, onClose, userRole }: SidebarPr
         />
       )}
 
-      <aside className={open ? "quanly-sidebar mobile-open" : "quanly-sidebar"} aria-label="Menu điều hướng quản lý">
+      <aside ref={sidebarRef} role={open ? "dialog" : undefined} aria-modal={open || undefined} className={open ? "quanly-sidebar mobile-open" : "quanly-sidebar"} aria-label="Menu điều hướng quản lý">
         {/* Brand logo */}
         <div className="quanly-sidebar-logo">
           <span className="quanly-brand-emblem h-10 w-10 p-1">
@@ -80,10 +102,10 @@ export default function ManagementSidebar({ open, onClose, userRole }: SidebarPr
             />
           </span>
           <div className="flex-1 min-w-0">
-            <span className="block font-bold text-white text-sm tracking-wide leading-tight truncate">
+            <span className="block font-bold text-slate-900 text-sm tracking-wide leading-tight truncate">
               SAIGON MOTOR
             </span>
-            <span className="block text-[11px] text-[#d4af37] font-semibold truncate">
+            <span className="block text-[11px] text-[#17624b] font-semibold truncate">
               Hệ thống Quản lý
             </span>
           </div>
@@ -91,7 +113,7 @@ export default function ManagementSidebar({ open, onClose, userRole }: SidebarPr
             type="button"
             onClick={onClose}
             aria-label="Đóng menu"
-            className="lg:hidden min-w-[40px] min-h-[40px] grid place-items-center rounded-lg bg-white/5 text-gray-300 hover:text-white"
+            className="lg:hidden min-w-[40px] min-h-[40px] grid place-items-center rounded-lg bg-emerald-50 text-slate-700 hover:text-slate-900"
           >
             <IconClose className="w-5 h-5" />
           </button>
@@ -99,7 +121,7 @@ export default function ManagementSidebar({ open, onClose, userRole }: SidebarPr
 
         {/* Navigation list */}
         <nav className="quanly-nav-list">
-          <div className="px-3 pb-2 text-[10px] font-bold uppercase tracking-wider text-gray-500">
+          <div className="px-3 pb-2 text-[10px] font-bold uppercase tracking-wider text-slate-500">
             Phân hệ nghiệp vụ
           </div>
 
@@ -125,13 +147,13 @@ export default function ManagementSidebar({ open, onClose, userRole }: SidebarPr
               );
             })}
 
-          <div className="pt-4 px-3 pb-2 text-[10px] font-bold uppercase tracking-wider text-gray-500">
+          <div className="pt-4 px-3 pb-2 text-[10px] font-bold uppercase tracking-wider text-slate-500">
             Công cụ hỗ trợ
           </div>
 
           <Link
             href="/"
-            className="quanly-nav-item text-xs text-gray-400 hover:text-white"
+            className="quanly-nav-item text-xs text-slate-600 hover:text-slate-900"
             target="_blank"
             rel="noopener noreferrer"
           >
@@ -141,9 +163,9 @@ export default function ManagementSidebar({ open, onClose, userRole }: SidebarPr
         </nav>
 
         {/* User role bottom info */}
-        <div className="p-4 border-t border-white/5 bg-black/20 text-xs">
+        <div className="p-4 border-t border-slate-200 bg-slate-50 text-xs">
           <div className="flex items-center justify-between gap-2">
-            <span className="text-gray-400">Quyền truy cập:</span>
+            <span className="text-slate-600">Quyền truy cập:</span>
             <span className={roleClass}>{roleLabel}</span>
           </div>
         </div>

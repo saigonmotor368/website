@@ -10,18 +10,18 @@ html:has(.quanly-shell) {
 }
 
 body:has(.quanly-shell) {
-  background-color: #0b0e14;
-  color: #e2e8f0;
+  background-color: #f3f7f3;
+  color: #203a30;
   padding-bottom: 0 !important;
   font-family: var(--font-be-vietnam), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 }
 
 .quanly-shell {
-  --ql-target: 36px;
+  --ql-target: 44px;
   min-height: 100dvh;
   display: flex;
-  background-color: #0b0e14;
-  color: #e2e8f0;
+  background-color: #f3f7f3;
+  color: #203a30;
   font-family: var(--font-be-vietnam), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   overflow-x: clip;
   max-width: 100%;
@@ -37,10 +37,9 @@ body:has(.quanly-shell) {
 .quanly-shell h2,
 .quanly-shell h3 {
   text-wrap: balance;
-  color: inherit;
 }
 
-.quanly-shell p {
+:where(.quanly-shell) p {
   color: inherit;
 }
 
@@ -53,8 +52,8 @@ body:has(.quanly-shell) {
   display: grid;
   place-items: center;
   padding: max(24px, env(safe-area-inset-top, 0px)) 24px max(24px, env(safe-area-inset-bottom, 0px));
-  background: radial-gradient(circle at 50% 38%, #161d2e 0%, #0b0e14 68%);
-  color: #f8fafc;
+  background: radial-gradient(circle at 50% 38%, #e4f0e6 0%, #f3f7f3 68%);
+  color: #193d2e;
 }
 
 .quanly-loading-brand {
@@ -71,9 +70,9 @@ body:has(.quanly-shell) {
   display: grid;
   place-items: center;
   border-radius: 30px;
-  background: radial-gradient(circle at 50% 35%, rgba(212, 175, 55, 0.2), rgba(15, 20, 30, 0.96) 74%);
-  border: 1px solid rgba(212, 175, 55, 0.35);
-  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.6), 0 0 28px rgba(212, 175, 55, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  background: radial-gradient(circle at 50% 35%, rgba(35, 130, 100, 0.2), rgba(15, 20, 30, 0.96) 74%);
+  border: 1px solid rgba(35, 130, 100, 0.35);
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.6), 0 0 28px rgba(35, 130, 100, 0.14), inset 0 1px 0 rgba(30, 70, 48, 0.12);
   overflow: hidden;
 }
 
@@ -81,9 +80,9 @@ body:has(.quanly-shell) {
   display: inline-grid;
   place-items: center;
   border-radius: 12px;
-  background: radial-gradient(circle at 50% 35%, rgba(212, 175, 55, 0.22), rgba(15, 20, 30, 0.98) 76%);
-  border: 1px solid rgba(212, 175, 55, 0.35);
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  background: radial-gradient(circle at 50% 35%, rgba(35, 130, 100, 0.22), rgba(15, 20, 30, 0.98) 76%);
+  border: 1px solid rgba(35, 130, 100, 0.35);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(30, 70, 48, 0.12);
   overflow: hidden;
   flex-shrink: 0;
 }
@@ -96,14 +95,14 @@ body:has(.quanly-shell) {
 
 .quanly-loading-brand strong {
   margin-top: 20px;
-  color: #f8fafc;
+  color: #193d2e;
   font-size: 1.08rem;
   letter-spacing: 0.08em;
 }
 
 .quanly-loading-brand span {
   margin-top: 8px;
-  color: #94a3b8;
+  color: #61736b;
   font-size: 0.86rem;
 }
 
@@ -114,7 +113,7 @@ body:has(.quanly-shell) {
   margin-top: 22px;
   overflow: hidden;
   border-radius: 999px;
-  background: #283140;
+  background: #d9e6de;
 }
 
 .quanly-loading-brand i::after {
@@ -123,7 +122,7 @@ body:has(.quanly-shell) {
   inset: 0;
   width: 45%;
   border-radius: inherit;
-  background: #d4af37;
+  background: #17624b;
   animation: quanly-loading-progress 1.15s ease-in-out infinite alternate;
 }
 
@@ -142,8 +141,8 @@ body:has(.quanly-shell) {
 /* Desktop Sticky Sidebar & Mobile Safe-Area Drawer */
 .quanly-sidebar {
   width: 260px;
-  background-color: #11151f;
-  border-right: 1px solid rgba(255, 255, 255, 0.08);
+  background-color: #ffffff;
+  border-right: 1px solid rgba(30, 70, 48, 0.12);
   display: flex;
   flex-direction: column;
   flex-shrink: 0;
@@ -169,11 +168,14 @@ body:has(.quanly-shell) {
     padding-top: env(safe-area-inset-top, 0px);
     padding-bottom: env(safe-area-inset-bottom, 0px);
     transform: translateX(-100%);
-    box-shadow: 6px 0 32px rgba(0, 0, 0, 0.72);
+    box-shadow: none;
+    visibility: hidden;
   }
 
   .quanly-sidebar.mobile-open {
     transform: translateX(0);
+    visibility: visible;
+    box-shadow: 6px 0 32px rgba(23, 60, 48, 0.18);
   }
 }
 
@@ -182,7 +184,7 @@ body:has(.quanly-shell) {
   display: flex;
   align-items: center;
   gap: 12px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  border-bottom: 1px solid rgba(30, 70, 48, 0.1);
 }
 
 .quanly-nav-list {
@@ -203,20 +205,20 @@ body:has(.quanly-shell) {
   border-radius: 10px;
   font-size: 0.88rem;
   font-weight: 500;
-  color: #94a3b8;
+  color: #61736b;
   transition: background-color 0.15s ease, color 0.15s ease;
 }
 
 .quanly-nav-item:hover {
-  background-color: rgba(255, 255, 255, 0.05);
-  color: #f8fafc;
+  background-color: #edf5ef;
+  color: #193d2e;
 }
 
 .quanly-nav-item.active {
-  background-color: rgba(212, 175, 55, 0.12);
-  color: #d4af37;
+  background-color: rgba(35, 130, 100, 0.12);
+  color: #17624b;
   font-weight: 600;
-  border: 1px solid rgba(212, 175, 55, 0.25);
+  border: 1px solid rgba(35, 130, 100, 0.25);
 }
 
 /* Main Column & Sticky Header */
@@ -231,9 +233,9 @@ body:has(.quanly-shell) {
 
 .quanly-header {
   min-height: 60px;
-  background-color: rgba(17, 21, 31, 0.94);
+  background-color: rgba(255, 255, 255, 0.96);
   backdrop-filter: blur(12px);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom: 1px solid rgba(30, 70, 48, 0.12);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -275,7 +277,7 @@ body:has(.quanly-shell) {
   align-items: stretch;
   gap: 14px;
   padding-bottom: 16px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom: 1px solid rgba(30, 70, 48, 0.12);
   min-width: 0;
 }
 
@@ -373,7 +375,7 @@ body:has(.quanly-shell) {
 
 .quanly-scroll-tabs > [aria-selected="true"],
 .quanly-scroll-tabs > [aria-pressed="true"] {
-  border-bottom: 2px solid #d4af37;
+  border-bottom: 2px solid #17624b;
 }
 
 /* Smooth Horizontal Scroll Table Wrapper */
@@ -382,24 +384,24 @@ body:has(.quanly-shell) {
   max-width: 100%;
   -webkit-overflow-scrolling: touch;
   scrollbar-width: thin;
-  scrollbar-color: rgba(212, 175, 55, 0.35) rgba(255, 255, 255, 0.04);
+  scrollbar-color: rgba(35, 130, 100, 0.35) rgba(255, 255, 255, 0.04);
 }
 
 .quanly-table-scroll:focus-visible {
-  outline: 2px solid #d4af37;
+  outline: 2px solid #17624b;
   outline-offset: -2px;
 }
 
 /* Mobile Record Cards */
 .quanly-mobile-card {
-  background-color: #141923;
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background-color: #ffffff;
+  border: 1px solid rgba(30, 70, 48, 0.12);
   border-radius: 14px;
   padding: 14px;
   display: flex;
   flex-direction: column;
   gap: 10px;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+  box-shadow: 0 8px 24px rgba(30, 70, 48, 0.04);
   min-width: 0;
 }
 
@@ -426,11 +428,11 @@ body:has(.quanly-shell) {
 }
 
 .quanly-card {
-  background-color: #141923;
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background-color: #ffffff;
+  border: 1px solid rgba(30, 70, 48, 0.12);
   border-radius: 14px;
   padding: 15px;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+  box-shadow: 0 10px 30px rgba(30, 70, 48, 0.04);
   min-width: 0;
 }
 
@@ -441,11 +443,11 @@ body:has(.quanly-shell) {
 }
 
 .quanly-kpi-card {
-  background-color: #141923;
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background-color: #ffffff;
+  border: 1px solid rgba(30, 70, 48, 0.12);
   border-radius: 14px;
   padding: 14px 16px;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+  box-shadow: 0 8px 24px rgba(30, 70, 48, 0.04);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -453,9 +455,9 @@ body:has(.quanly-shell) {
 }
 
 .quanly-badge-owner {
-  background-color: rgba(212, 175, 55, 0.15);
-  color: #d4af37;
-  border: 1px solid rgba(212, 175, 55, 0.3);
+  background-color: rgba(35, 130, 100, 0.15);
+  color: #17624b;
+  border: 1px solid rgba(35, 130, 100, 0.3);
   font-size: 0.7rem;
   padding: 2px 8px;
   border-radius: 999px;
@@ -465,7 +467,7 @@ body:has(.quanly-shell) {
 
 .quanly-badge-staff {
   background-color: rgba(0, 229, 255, 0.12);
-  color: #00e5ff;
+  color: #12647a;
   border: 1px solid rgba(0, 229, 255, 0.25);
   font-size: 0.7rem;
   padding: 2px 8px;
@@ -505,11 +507,11 @@ body:has(.quanly-shell) {
 }
 
 .quanly-btn-primary {
-  background: linear-gradient(135deg, #bd2c3b 0%, #8f1d29 100%);
+  background: linear-gradient(135deg, #238264 0%, #17624b 100%);
   color: #ffffff;
   font-weight: 600;
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  box-shadow: 0 4px 14px rgba(189, 44, 59, 0.25);
+  border: 1px solid rgba(30, 70, 48, 0.16);
+  box-shadow: 0 4px 14px rgba(35, 130, 100, 0.25);
 }
 
 .quanly-btn-primary:hover {
@@ -517,11 +519,11 @@ body:has(.quanly-shell) {
 }
 
 .quanly-btn-gold {
-  background: linear-gradient(135deg, #d4af37 0%, #b59125 100%);
-  color: #0b0e14;
+  background: linear-gradient(135deg, #17624b 0%, #114c3a 100%);
+  color: #ffffff;
   font-weight: 700;
   border: 1px solid rgba(255, 255, 255, 0.18);
-  box-shadow: 0 4px 14px rgba(212, 175, 55, 0.22);
+  box-shadow: 0 4px 14px rgba(35, 130, 100, 0.22);
 }
 
 .quanly-btn-gold:hover {
@@ -529,26 +531,26 @@ body:has(.quanly-shell) {
 }
 
 .quanly-btn-secondary {
-  background-color: #1a202c;
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  color: #cbd5e1;
+  background-color: #f0f5f1;
+  border: 1px solid rgba(30, 70, 48, 0.16);
+  color: #3c554a;
   font-weight: 500;
 }
 
 .quanly-btn-secondary:hover {
-  background-color: #242d3d;
+  background-color: #e3eee7;
   color: #ffffff;
 }
 
 .quanly-btn-danger {
-  background-color: rgba(136, 19, 55, 0.38);
+  background-color: #fff1f2;
   border: 1px solid rgba(244, 63, 94, 0.35);
-  color: #fda4af;
+  color: #a82842;
   font-weight: 600;
 }
 
 .quanly-btn-danger:hover {
-  background-color: rgba(159, 18, 57, 0.58);
+  background-color: #ffe4e6;
   color: #ffffff;
 }
 
@@ -568,12 +570,12 @@ body:has(.quanly-shell) {
   z-index: 35;
   height: calc(58px + env(safe-area-inset-bottom, 0px));
   padding-bottom: env(safe-area-inset-bottom, 0px);
-  background: rgba(16, 20, 30, 0.96);
+  background: rgba(255, 255, 255, 0.98);
   backdrop-filter: blur(14px);
-  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  border-top: 1px solid rgba(30, 70, 48, 0.12);
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
-  box-shadow: 0 -8px 26px rgba(0, 0, 0, 0.4);
+  box-shadow: 0 -8px 26px rgba(30, 70, 48, 0.07);
 }
 
 .quanly-mobile-nav-item {
@@ -584,15 +586,15 @@ body:has(.quanly-shell) {
   gap: 2px;
   font-size: 0.67rem;
   font-weight: 600;
-  color: #94a3b8;
+  color: #61736b;
   border-top: 2px solid transparent;
   transition: color 0.15s ease, border-color 0.15s ease;
 }
 
 .quanly-mobile-nav-item.is-active {
-  color: #d4af37;
-  border-top-color: #d4af37;
-  background: rgba(212, 175, 55, 0.06);
+  color: #17624b;
+  border-top-color: #17624b;
+  background: rgba(35, 130, 100, 0.06);
 }
 
 @media (min-width: 1024px) {
@@ -600,6 +602,83 @@ body:has(.quanly-shell) {
     display: none;
   }
 }
+
+/* Light workspace: jade accents, quiet surfaces, and generous touch controls. */
+.quanly-shell { --ql-accent: #17624b; --ql-border: #dce6df; color-scheme: light; }
+.quanly-main > main { padding-bottom: calc(90px + env(safe-area-inset-bottom, 0px)); }
+.quanly-header { padding-top: max(10px, env(safe-area-inset-top, 0px)); }
+.quanly-brand-emblem { background: #173c30; box-shadow: none; }
+.quanly-loading-logo { background: #173c30; box-shadow: 0 12px 32px #173c3018; }
+.quanly-nav-item.active { background: #e8f2ec; border-color: #d0e4d7; }
+.quanly-btn-secondary:hover { color: #173c30; }
+.quanly-btn-danger:hover { color: #9f1239; }
+.quanly-badge-owner { background: #e8f2ec; }
+.quanly-badge-staff { background: #e9f3f5; border-color: #c8e0e5; }
+.quanly-shell :is(button, a, input, select, textarea):focus-visible { outline: 3px solid #238264; outline-offset: 3px; }
+.quanly-shell :is(button, input, select, textarea):disabled { opacity: .5; cursor: not-allowed; }
+.quanly-shell :is(input, select, textarea) { scroll-margin-block: 100px; }
+.quanly-shell :is(section, h2) { scroll-margin-top: 90px; }
+.ql-eyebrow { font-size: 10px; font-weight: 700; letter-spacing: .13em; color: #17624b; }
+.ql-welcome { display: grid; gap: 24px; padding: 24px; border: 1px solid #d8e7dd; border-radius: 20px; background: linear-gradient(115deg, #e7f2e9, #f7faf5); }
+.ql-welcome h2 { font-size: clamp(22px, 3vw, 30px); font-weight: 750; line-height: 1.3; margin-top: 10px; letter-spacing: -.035em; }
+.ql-welcome p:not(.ql-eyebrow) { color: #526b5d; font-size: 14px; margin-top: 10px; max-width: 420px; line-height: 1.7; }
+.ql-shortcuts { display: grid; gap: 10px; }
+.ql-shortcuts a { display: grid; grid-template-columns: 38px 1fr; column-gap: 12px; padding: 14px; background: #ffffffb8; border: 1px solid #dce8df; border-radius: 13px; }
+.ql-shortcuts a > span { grid-row: span 2; display: grid; place-items: center; background: #edf5ef; border-radius: 10px; font-size: 22px; color: #17624b; }
+.ql-shortcuts strong { font-size: 13px; }
+.ql-shortcuts small { font-size: 11px; color: #61736b; margin-top: 3px; }
+.ql-shortcuts a:hover { border-color: #238264; }
+.ql-step-title { display: flex; align-items: center; gap: 10px; font-size: 15px; font-weight: 700; }
+.ql-step-title > span { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 9px; background: #e8f2ec; color: #17624b; font-size: 13px; }
+.ql-quick-layout { display: grid; gap: 20px; align-items: start; }
+.ql-vehicle { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 20px 8px; border: 1px solid #dce6df; border-radius: 14px; color: #61736b; background: #fbfcfa; }
+.ql-vehicle > span { font-weight: 700; font-size: 14px; color: #263f33; }
+.ql-vehicle > small { font-size: 11px; }
+.ql-vehicle.is-selected { border: 2px solid #238264; padding: 19px 7px; background: #edf6ee; color: #17624b; }
+.ql-pill { background: #edf5ef; color: #17624b; padding: 5px 10px; border-radius: 99px; font-size: 11px; font-weight: 600; }
+.ql-field { min-height: 46px; border: 1px solid #d3dfd7; background: #fbfcfa; color: #203a30; border-radius: 10px; padding: 10px 12px; font-size: 14px; line-height: 1.5; max-width: 100%; }
+.ql-field::placeholder { color: #7c8d81; }
+.ql-service-option { width: 100%; text-align: left; display: flex; align-items: center; gap: 12px; border: 1px solid #dce6df; border-radius: 12px; padding: 14px; font-size: 13px; background: #fff; transition: border-color .15s, background .15s; }
+.ql-service-option:hover { border-color: #238264; }
+.ql-service-option.is-selected { border-color: #238264; background: #f0f7f1; }
+.ql-check { display: grid; place-items: center; width: 26px; height: 26px; border: 1px solid #cbdcd1; border-radius: 8px; flex: none; color: #61736b; font-size: 17px; }
+.is-selected .ql-check { background: #17624b; border-color: #17624b; color: white; }
+.ql-customer { display: flex; gap: 12px; align-items: center; background: #f4f8f3; border-radius: 12px; padding: 14px; font-size: 14px; }
+.ql-customer-avatar { display: grid; place-items: center; height: 38px; width: 38px; border-radius: 50%; background: #e0eddf; color: #17624b; font-weight: 700; }
+.ql-empty { padding: 32px 4px; text-align: center; color: #61736b; font-size: 14px; }
+.ql-empty > span { display: block; font-size: 28px; color: #93b49c; margin-bottom: 10px; }
+.ql-empty small { display: block; margin-top: 8px; font-size: 12px; }
+.ql-remove { display: grid; place-items: center; min-width: 44px; min-height: 44px; color: #9f1239; border-radius: 8px; background: #fff1f2; font-size: 20px; }
+.ql-total { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px; padding: 16px 0 10px; border-top: 1px dashed #d3dfd7; font-size: 14px; }
+.ql-total strong { font-size: 24px; color: #17624b; letter-spacing: -.03em; }
+.ql-notice { padding: 14px; border: 1px solid #e9d9ad; border-radius: 12px; background: #fff9e9; color: #825c13; font-size: 13px; line-height: 1.6; }
+.ql-export-stage { position: fixed; left: -12000px; top: 0; width: 900px; pointer-events: none; }
+.ql-quick-dock { display: none; }
+@media (min-width: 1024px) {
+  .quanly-main > main { padding-bottom: 32px; }
+  .ql-welcome { grid-template-columns: 1.1fr 1fr; padding: 30px; align-items: center; }
+  .ql-quick-layout { grid-template-columns: minmax(0, 1fr) minmax(330px, .8fr); }
+  .ql-quote-summary { position: sticky; top: 88px; }
+}
+@media (max-width: 639px) {
+  .quanly-shell button { min-height: 44px; }
+  .quanly-shell :is(input, select) { min-height: 44px; }
+  .quanly-shell :is(input, select, textarea) { font-size: 16px; }
+  .quanly-shell .text-\[10px\]:not(.quote-print-sheet *, #invoice-print-area *),
+  .quanly-shell .text-\[11px\]:not(.quote-print-sheet *, #invoice-print-area *) { font-size: 12px; }
+  .quanly-shell .text-xs:not(.quote-print-sheet *, #invoice-print-area *) { font-size: 13px; }
+  .quanly-card, .quanly-mobile-card { border-radius: 16px; box-shadow: 0 3px 12px #173c3005; }
+  .ql-welcome { padding: 20px; }
+  .ql-welcome .quanly-btn-primary { width: 100%; }
+  .quick-quote-page:has(.ql-quick-dock) { padding-bottom: 70px; }
+  .ql-quick-dock { position: fixed; bottom: calc(58px + env(safe-area-inset-bottom, 0px)); left: 0; right: 0; z-index: 34; display: flex; justify-content: space-between; gap: 12px; align-items: center; padding: 10px 16px; background: #fffffff5; border-top: 1px solid #dce6df; box-shadow: 0 -4px 16px #173c3009; }
+  .ql-quick-dock > div { display: grid; gap: 3px; }
+  .ql-quick-dock span { font-size: 11px; color: #61736b; }
+  .ql-quick-dock strong { font-size: 16px; color: #17624b; }
+  .ql-quote-summary { scroll-margin-top: 90px; }
+  .ql-export-stage :is(input, select, textarea) { font-size: inherit; }
+}
+@media (prefers-reduced-motion: reduce) { .quanly-shell * { scroll-behavior: auto !important; transition: none !important; } }
 
 /* ==================== PRINT STYLES (PURE B&W A4) ==================== */
 @page {

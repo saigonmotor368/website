@@ -44,6 +44,7 @@ export interface RequiredDocument {
 }
 
 export interface QuoteData {
+  kind?: "quick";
   id?: string;
   customer: CustomerInfo;
   vehicle: VehicleInfo | null;   // null = trường hợp không có thông tin xe

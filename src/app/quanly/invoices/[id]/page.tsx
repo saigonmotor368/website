@@ -285,7 +285,7 @@ export default function InvoiceDetailPage({ params }: { params: Promise<{ id: st
 
   if (loading) {
     return (
-      <div className="quanly-content-container text-center py-20 text-gray-400">
+      <div className="quanly-content-container text-center py-20 text-slate-600">
         Đang nạp chi tiết phiếu thanh toán...
       </div>
     );
@@ -294,7 +294,7 @@ export default function InvoiceDetailPage({ params }: { params: Promise<{ id: st
   if (error || !invoice) {
     return (
       <div className="quanly-content-container py-12 text-center space-y-4">
-        <div className="text-red-400 text-sm">⚠️ {error || "Không tìm thấy phiếu"}</div>
+        <div className="text-red-700 text-sm">⚠️ {error || "Không tìm thấy phiếu"}</div>
         <Link href="/quanly/invoices" className="quanly-btn-secondary inline-flex">
           ← Quay lại danh sách phiếu
         </Link>
@@ -327,20 +327,20 @@ export default function InvoiceDetailPage({ params }: { params: Promise<{ id: st
         <div className="quanly-page-title-group flex flex-wrap items-center gap-2">
           <Link
             href="/quanly/invoices"
-            className="text-xs text-gray-300 hover:text-white px-2.5 py-1.5 rounded-lg bg-gray-900 border border-gray-800 inline-flex items-center"
+            className="text-xs text-slate-700 hover:text-slate-900 px-2.5 py-1.5 rounded-lg bg-slate-50 border border-slate-200 inline-flex items-center"
           >
             ← Danh sách phiếu
           </Link>
-          <span className="font-mono text-sm font-bold text-[#d4af37]">
+          <span className="font-mono text-sm font-bold text-[#17624b]">
             {invoice.invoice_number}
           </span>
           <span
             className={`text-[11px] px-2.5 py-0.5 rounded-full font-semibold ${
               invoice.status === "issued"
-                ? "bg-blue-950/60 text-blue-300 border border-blue-800/40"
+                ? "bg-blue-50/60 text-blue-700 border border-blue-800/40"
                 : invoice.status === "cancelled"
-                  ? "bg-rose-950/60 text-rose-300 border border-rose-800/40"
-                  : "bg-gray-800 text-gray-300"
+                  ? "bg-rose-50/60 text-rose-700 border border-rose-800/40"
+                  : "bg-slate-100 text-slate-700"
             }`}
           >
             {invoice.status === "issued"
@@ -406,9 +406,9 @@ export default function InvoiceDetailPage({ params }: { params: Promise<{ id: st
       </div>
 
       {/* Mode Switcher Bar */}
-      <div className="print:hidden flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 rounded-xl border border-white/10 bg-[#141923] p-3">
+      <div className="print:hidden flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 rounded-xl border border-slate-200 bg-white p-3">
         <div
-          className="grid grid-cols-2 sm:inline-flex gap-1.5 rounded-xl bg-[#0b0e14] p-1 border border-white/10"
+          className="grid grid-cols-2 sm:inline-flex gap-1.5 rounded-xl bg-white p-1 border border-slate-200"
           role="group"
           aria-label="Chế độ hiển thị phiếu thanh toán"
         >
@@ -418,8 +418,8 @@ export default function InvoiceDetailPage({ params }: { params: Promise<{ id: st
             aria-pressed={!isBw}
             className={`px-3 py-2 rounded-lg text-xs font-semibold transition ${
               !isBw
-                ? "bg-[#174f48] text-white border border-[#d4af37]/50 shadow"
-                : "text-gray-400 hover:text-white"
+                ? "bg-[#174f48] text-white border border-[#238264]/50 shadow"
+                : "text-slate-600 hover:text-slate-900"
             }`}
           >
             🎨 Bản màu (Lưu ảnh)
@@ -431,13 +431,13 @@ export default function InvoiceDetailPage({ params }: { params: Promise<{ id: st
             className={`px-3 py-2 rounded-lg text-xs font-semibold transition ${
               isBw
                 ? "bg-white text-black font-bold shadow"
-                : "text-gray-400 hover:text-white"
+                : "text-slate-600 hover:text-slate-900"
             }`}
           >
             🖨 Bản in trắng đen
           </button>
         </div>
-        <p className="text-[11px] text-gray-400">
+        <p className="text-[11px] text-slate-600">
           {isBw
             ? "Đang xem bản in trắng đen chữ sắc nét, không nền màu."
             : "Đang xem bản màu chuẩn A4 để lưu ảnh gửi khách qua Zalo."}
@@ -445,12 +445,12 @@ export default function InvoiceDetailPage({ params }: { params: Promise<{ id: st
       </div>
 
       {/* Mobile Swipe Hint */}
-      <p className="print:hidden text-center text-[11px] text-amber-300/90 md:hidden">
+      <p className="print:hidden text-center text-[11px] text-amber-700/90 md:hidden">
         ← Vuốt ngang để xem toàn bộ phiếu A4 →
       </p>
 
       {/* Printable & Exportable A4 Sheet Wrapper */}
-      <div className="quanly-table-scroll rounded-xl bg-gray-900 p-3 sm:p-6 print:bg-white print:p-0 print:overflow-visible">
+      <div className="quanly-table-scroll rounded-xl bg-slate-50 p-3 sm:p-6 print:bg-white print:p-0 print:overflow-visible">
         <div
           id="invoice-print-area"
           data-print-mode={docMode}
@@ -1009,22 +1009,22 @@ export default function InvoiceDetailPage({ params }: { params: Promise<{ id: st
         <div className="fixed inset-0 bg-black/75 backdrop-blur-sm z-50 flex items-center justify-center p-4">
           <form
             onSubmit={handleRecordPayment}
-            className="bg-[#121620] border border-gray-800 rounded-2xl max-w-md w-full p-5 sm:p-6 space-y-4 shadow-2xl max-h-[90dvh] overflow-y-auto"
+            className="bg-white border border-slate-200 rounded-2xl max-w-md w-full p-5 sm:p-6 space-y-4 shadow-2xl max-h-[90dvh] overflow-y-auto"
           >
-            <h3 className="text-base font-bold text-white">💰 Ghi nhận Thu tiền Khách hàng</h3>
-            <p className="text-xs text-gray-400">
+            <h3 className="text-base font-bold text-slate-900">💰 Ghi nhận Thu tiền Khách hàng</h3>
+            <p className="text-xs text-slate-600">
               Công nợ hiện tại:{" "}
               <span className="font-mono font-bold text-amber-400">{formatMoney(invoice.balance)}</span>
             </p>
 
             <div>
-              <label className="block text-xs text-gray-300 mb-1">Phương thức thanh toán</label>
+              <label className="block text-xs text-slate-700 mb-1">Phương thức thanh toán</label>
               <select
                 value={payMethod}
                 onChange={(e) =>
                   setPayMethod(e.target.value as "cash" | "bank_transfer" | "other")
                 }
-                className="w-full bg-[#0d1017] border border-gray-800 rounded-lg px-3 py-2 text-xs text-white focus:outline-none focus:border-[#d4af37]"
+                className="w-full bg-white border border-slate-200 rounded-lg px-3 py-2 text-xs text-slate-900 focus:outline-none focus:border-[#238264]"
               >
                 <option value="bank_transfer">Chuyển khoản ngân hàng</option>
                 <option value="cash">Tiền mặt</option>
@@ -1033,7 +1033,7 @@ export default function InvoiceDetailPage({ params }: { params: Promise<{ id: st
             </div>
 
             <div>
-              <label className="block text-xs text-gray-300 mb-1">Số tiền thu (VNĐ) *</label>
+              <label className="block text-xs text-slate-700 mb-1">Số tiền thu (VNĐ) *</label>
               <input
                 type="number"
                 min={1}
@@ -1041,12 +1041,12 @@ export default function InvoiceDetailPage({ params }: { params: Promise<{ id: st
                 required
                 value={payAmount || ""}
                 onChange={(e) => setPayAmount(parseInt(e.target.value) || 0)}
-                className="w-full bg-[#0d1017] border border-gray-800 rounded-lg px-3 py-2 text-sm text-white font-mono focus:outline-none focus:border-[#d4af37]"
+                className="w-full bg-white border border-slate-200 rounded-lg px-3 py-2 text-sm text-slate-900 font-mono focus:outline-none focus:border-[#238264]"
               />
             </div>
 
             <div>
-              <label className="block text-xs text-gray-300 mb-1">
+              <label className="block text-xs text-slate-700 mb-1">
                 Mã tham chiếu / Mã chuẩn chi ngân hàng
               </label>
               <input
@@ -1054,18 +1054,18 @@ export default function InvoiceDetailPage({ params }: { params: Promise<{ id: st
                 value={payRef}
                 onChange={(e) => setPayRef(e.target.value)}
                 placeholder="Ví dụ: FT261007..."
-                className="w-full bg-[#0d1017] border border-gray-800 rounded-lg px-3 py-2 text-xs text-white focus:outline-none focus:border-[#d4af37]"
+                className="w-full bg-white border border-slate-200 rounded-lg px-3 py-2 text-xs text-slate-900 focus:outline-none focus:border-[#238264]"
               />
             </div>
 
             <div>
-              <label className="block text-xs text-gray-300 mb-1">Ghi chú thu tiền</label>
+              <label className="block text-xs text-slate-700 mb-1">Ghi chú thu tiền</label>
               <input
                 type="text"
                 value={payNote}
                 onChange={(e) => setPayNote(e.target.value)}
                 placeholder="Ví dụ: Đặt cọc lần 1..."
-                className="w-full bg-[#0d1017] border border-gray-800 rounded-lg px-3 py-2 text-xs text-white focus:outline-none focus:border-[#d4af37]"
+                className="w-full bg-white border border-slate-200 rounded-lg px-3 py-2 text-xs text-slate-900 focus:outline-none focus:border-[#238264]"
               />
             </div>
 
@@ -1090,15 +1090,15 @@ export default function InvoiceDetailPage({ params }: { params: Promise<{ id: st
         <div className="fixed inset-0 bg-black/75 backdrop-blur-sm z-50 flex items-center justify-center p-4">
           <form
             onSubmit={handleSaveInvoiceInfo}
-            className="bg-[#121620] border border-gray-800 rounded-2xl max-w-lg w-full p-5 sm:p-6 space-y-4 shadow-2xl max-h-[90dvh] overflow-y-auto"
+            className="bg-white border border-slate-200 rounded-2xl max-w-lg w-full p-5 sm:p-6 space-y-4 shadow-2xl max-h-[90dvh] overflow-y-auto"
           >
             <div>
-              <h3 className="text-base font-bold text-white">
+              <h3 className="text-base font-bold text-slate-900">
                 🏢 Cập nhật Thông tin Công ty & VAT
               </h3>
-              <p className="text-xs text-gray-400 mt-1">
+              <p className="text-xs text-slate-600 mt-1">
                 Thông tin này sẽ hiển thị ngay trên bản in A4 và ảnh gửi Zalo của phiếu{" "}
-                <span className="font-mono text-[#d4af37]">{invoice.invoice_number}</span>.
+                <span className="font-mono text-[#17624b]">{invoice.invoice_number}</span>.
               </p>
             </div>
 
@@ -1113,7 +1113,7 @@ export default function InvoiceDetailPage({ params }: { params: Promise<{ id: st
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
-                <label className="block text-[11px] text-gray-300 mb-1">
+                <label className="block text-[11px] text-slate-700 mb-1">
                   Tên người liên hệ / Khách hàng *
                 </label>
                 <input
@@ -1121,24 +1121,24 @@ export default function InvoiceDetailPage({ params }: { params: Promise<{ id: st
                   required
                   value={editCustName}
                   onChange={(e) => setEditCustName(e.target.value)}
-                  className="w-full bg-[#0d1017] border border-gray-800 rounded-lg px-3 py-2 text-xs text-white focus:outline-none focus:border-[#d4af37]"
+                  className="w-full bg-white border border-slate-200 rounded-lg px-3 py-2 text-xs text-slate-900 focus:outline-none focus:border-[#238264]"
                 />
               </div>
               <div>
-                <label className="block text-[11px] text-gray-300 mb-1">Số điện thoại *</label>
+                <label className="block text-[11px] text-slate-700 mb-1">Số điện thoại *</label>
                 <input
                   type="tel"
                   required
                   value={editCustPhone}
                   onChange={(e) => setEditCustPhone(e.target.value)}
-                  className="w-full bg-[#0d1017] border border-gray-800 rounded-lg px-3 py-2 text-xs text-white focus:outline-none focus:border-[#d4af37]"
+                  className="w-full bg-white border border-slate-200 rounded-lg px-3 py-2 text-xs text-slate-900 focus:outline-none focus:border-[#238264]"
                 />
               </div>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
-                <label className="block text-[11px] text-gray-300 mb-1">
+                <label className="block text-[11px] text-slate-700 mb-1">
                   Tên công ty / Đơn vị
                 </label>
                 <input
@@ -1146,23 +1146,23 @@ export default function InvoiceDetailPage({ params }: { params: Promise<{ id: st
                   value={editCompanyName}
                   onChange={(e) => setEditCompanyName(e.target.value)}
                   placeholder="Công ty TNHH / Cổ phần..."
-                  className="w-full bg-[#0d1017] border border-gray-800 rounded-lg px-3 py-2 text-xs text-white focus:outline-none focus:border-[#d4af37]"
+                  className="w-full bg-white border border-slate-200 rounded-lg px-3 py-2 text-xs text-slate-900 focus:outline-none focus:border-[#238264]"
                 />
               </div>
               <div>
-                <label className="block text-[11px] text-gray-300 mb-1">Mã số thuế (MST)</label>
+                <label className="block text-[11px] text-slate-700 mb-1">Mã số thuế (MST)</label>
                 <input
                   type="text"
                   value={editTaxId}
                   onChange={(e) => setEditTaxId(e.target.value)}
                   placeholder="03xxxxxxxx"
-                  className="w-full bg-[#0d1017] border border-gray-800 rounded-lg px-3 py-2 text-xs text-white font-mono focus:outline-none focus:border-[#d4af37]"
+                  className="w-full bg-white border border-slate-200 rounded-lg px-3 py-2 text-xs text-slate-900 font-mono focus:outline-none focus:border-[#238264]"
                 />
               </div>
             </div>
 
             <div>
-              <label className="block text-[11px] text-gray-300 mb-1">
+              <label className="block text-[11px] text-slate-700 mb-1">
                 Địa chỉ công ty / khách hàng
               </label>
               <input
@@ -1170,12 +1170,12 @@ export default function InvoiceDetailPage({ params }: { params: Promise<{ id: st
                 value={editAddress}
                 onChange={(e) => setEditAddress(e.target.value)}
                 placeholder="Số nhà, tên đường, phường/xã, tỉnh/thành phố..."
-                className="w-full bg-[#0d1017] border border-gray-800 rounded-lg px-3 py-2 text-xs text-white focus:outline-none focus:border-[#d4af37]"
+                className="w-full bg-white border border-slate-200 rounded-lg px-3 py-2 text-xs text-slate-900 focus:outline-none focus:border-[#238264]"
               />
             </div>
 
-            <div className="space-y-2 pt-1 border-t border-gray-800">
-              <span className="block text-[11px] text-gray-300">Thuế GTGT (VAT) áp dụng:</span>
+            <div className="space-y-2 pt-1 border-t border-slate-200">
+              <span className="block text-[11px] text-slate-700">Thuế GTGT (VAT) áp dụng:</span>
               <div className="grid grid-cols-3 gap-2" role="group" aria-label="Cập nhật mức thuế VAT">
                 <button
                   type="button"
@@ -1183,8 +1183,8 @@ export default function InvoiceDetailPage({ params }: { params: Promise<{ id: st
                   onClick={() => setEditVatRate(0)}
                   className={`min-h-[38px] px-2 py-2 rounded-lg border text-xs font-semibold transition whitespace-nowrap ${
                     editVatRate === 0
-                      ? "border-[#d4af37] bg-[#d4af37]/15 text-[#f3d27a]"
-                      : "border-gray-800 bg-[#0d1017] text-gray-400 hover:text-white"
+                      ? "border-[#238264] bg-[#d4af37]/15 text-[#f3d27a]"
+                      : "border-slate-200 bg-white text-slate-600 hover:text-slate-900"
                   }`}
                 >
                   Không VAT
@@ -1195,8 +1195,8 @@ export default function InvoiceDetailPage({ params }: { params: Promise<{ id: st
                   onClick={() => setEditVatRate(8)}
                   className={`min-h-[38px] px-2 py-2 rounded-lg border text-xs font-semibold transition whitespace-nowrap ${
                     editVatRate === 8
-                      ? "border-[#d4af37] bg-[#d4af37]/20 text-[#f3d27a]"
-                      : "border-gray-800 bg-[#0d1017] text-gray-400 hover:text-white"
+                      ? "border-[#238264] bg-[#d4af37]/20 text-[#f3d27a]"
+                      : "border-slate-200 bg-white text-slate-600 hover:text-slate-900"
                   }`}
                 >
                   VAT 8%
@@ -1207,23 +1207,23 @@ export default function InvoiceDetailPage({ params }: { params: Promise<{ id: st
                   onClick={() => setEditVatRate(10)}
                   className={`min-h-[38px] px-2 py-2 rounded-lg border text-xs font-semibold transition whitespace-nowrap ${
                     editVatRate === 10
-                      ? "border-[#d4af37] bg-[#d4af37]/20 text-[#f3d27a]"
-                      : "border-gray-800 bg-[#0d1017] text-gray-400 hover:text-white"
+                      ? "border-[#238264] bg-[#d4af37]/20 text-[#f3d27a]"
+                      : "border-slate-200 bg-white text-slate-600 hover:text-slate-900"
                   }`}
                 >
                   VAT 10%
                 </button>
               </div>
-              <div className="rounded-lg bg-black/40 border border-gray-800 p-2.5 text-xs space-y-1">
-                <div className="flex justify-between text-gray-400">
+              <div className="rounded-lg bg-black/40 border border-slate-200 p-2.5 text-xs space-y-1">
+                <div className="flex justify-between text-slate-600">
                   <span>Tiền dịch vụ (Trước thuế):</span>
-                  <span className="font-mono text-gray-200">{formatMoney(subtotalAmount)}</span>
+                  <span className="font-mono text-slate-800">{formatMoney(subtotalAmount)}</span>
                 </div>
                 <div className="flex justify-between text-amber-300">
                   <span>Thuế GTGT (VAT {editVatRate}%):</span>
                   <span className="font-mono">{formatMoney(previewVatAmount)}</span>
                 </div>
-                <div className="flex justify-between font-bold text-emerald-400 pt-1 border-t border-gray-800">
+                <div className="flex justify-between font-bold text-emerald-400 pt-1 border-t border-slate-200">
                   <span>Tổng cộng mới:</span>
                   <span className="font-mono">{formatMoney(previewTotalAmount)}</span>
                 </div>

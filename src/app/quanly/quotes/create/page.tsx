@@ -607,7 +607,7 @@ export default function CreateQuotePage() {
 
   if (loadingQuote) {
     return (
-      <div className="quanly-card mx-auto max-w-3xl py-16 text-center text-sm text-gray-400">
+      <div className="quanly-card mx-auto max-w-3xl py-16 text-center text-sm text-slate-600">
         Đang tải nội dung báo giá để chỉnh sửa...
       </div>
     );
@@ -616,7 +616,7 @@ export default function CreateQuotePage() {
   if (loadQuoteError) {
     return (
       <div className="quanly-card mx-auto max-w-3xl py-16 text-center">
-        <div className="font-semibold text-rose-300">{loadQuoteError}</div>
+        <div className="font-semibold text-rose-700">{loadQuoteError}</div>
         <Link href="/quanly/quotes" className="quanly-btn-secondary mt-5 inline-flex">
           Quay lại danh sách báo giá
         </Link>
@@ -629,21 +629,21 @@ export default function CreateQuotePage() {
       {/* Top Header */}
       <div className="quanly-page-header">
         <div className="quanly-page-title-group">
-          <div className="flex items-center gap-2 text-xs text-gray-400 mb-1">
+          <div className="flex items-center gap-2 text-xs text-slate-600 mb-1">
             <Link href="/quanly/quotes" className="hover:underline">Báo giá</Link>
             <span>/</span>
-            <span className="text-gray-200">{editId ? "Chỉnh sửa báo giá" : "Lập báo giá mới"}</span>
+            <span className="text-slate-800">{editId ? "Chỉnh sửa báo giá" : "Lập báo giá mới"}</span>
           </div>
           <div className="flex flex-wrap items-center gap-2.5">
-            <h1 className="text-xl sm:text-2xl font-bold text-white">
+            <h1 className="text-xl sm:text-2xl font-bold text-slate-900">
               {editId ? `Báo giá ${quoteNumber}` : "Tạo Báo Giá Dịch Vụ Mới"}
             </h1>
             {editId && (
               <span
                 className={`rounded-full border px-2.5 py-1 text-[11px] font-semibold whitespace-nowrap ${
                   quoteStatus === "issued"
-                    ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-300"
-                    : "border-gray-600 bg-gray-800 text-gray-300"
+                    ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-700"
+                    : "border-gray-600 bg-slate-100 text-slate-700"
                 }`}
               >
                 {quoteStatus === "issued" ? "Đã phát hành" : "Bản nháp"}
@@ -704,12 +704,12 @@ export default function CreateQuotePage() {
 
       {/* Section 1: Customer Info */}
       <div className="quanly-card space-y-4">
-        <div className="quanly-section-head border-b border-gray-800 pb-2.5">
-          <h2 className="text-base font-bold text-[#d4af37]">1. Thông tin khách hàng</h2>
-          <span className="text-xs font-normal text-gray-400">Hỗ trợ cá nhân &amp; doanh nghiệp</span>
+        <div className="quanly-section-head border-b border-slate-200 pb-2.5">
+          <h2 className="text-base font-bold text-[#17624b]">1. Thông tin khách hàng</h2>
+          <span className="text-xs font-normal text-slate-600">Hỗ trợ cá nhân &amp; doanh nghiệp</span>
         </div>
 
-        <div className="flex flex-wrap gap-4 sm:gap-6 text-xs text-gray-300">
+        <div className="flex flex-wrap gap-4 sm:gap-6 text-xs text-slate-700">
           <label className="flex items-center gap-2 cursor-pointer">
             <input
               type="radio"
@@ -732,7 +732,7 @@ export default function CreateQuotePage() {
 
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs">
           <div className="relative">
-            <label className="block text-gray-400 mb-1">Họ tên khách hàng / Người liên hệ *</label>
+            <label className="block text-slate-600 mb-1">Họ tên khách hàng / Người liên hệ *</label>
             <input
               type="text"
               required
@@ -742,21 +742,21 @@ export default function CreateQuotePage() {
                 void searchCustomer(e.target.value);
               }}
               placeholder="Ví dụ: Nguyễn Văn A"
-              className="w-full bg-[#0d1017] border border-gray-700 rounded-lg p-2.5 text-gray-200 focus:outline-none focus:border-[#d4af37]"
+              className="w-full bg-white border border-slate-300 rounded-lg p-2.5 text-slate-800 focus:outline-none focus:border-[#238264]"
             />
             {showSuggestions && searchResults.length > 0 && (
-              <div className="absolute left-0 right-0 top-full mt-1 bg-[#1a202c] border border-gray-700 rounded-lg shadow-xl z-20 max-h-48 overflow-y-auto">
+              <div className="absolute left-0 right-0 top-full mt-1 bg-white border border-slate-300 rounded-lg shadow-xl z-20 max-h-48 overflow-y-auto">
                 {searchResults.map((c, i) => (
                   <div
                     key={i}
                     onClick={() => selectExistingCustomer(c)}
-                    className="p-2.5 hover:bg-white/10 cursor-pointer border-b border-gray-800 last:border-b-0"
+                    className="p-2.5 hover:bg-emerald-50 cursor-pointer border-b border-slate-200 last:border-b-0"
                   >
-                    <div className="font-semibold text-white">{c.name}</div>
-                    <div className="text-[11px] text-gray-400">
+                    <div className="font-semibold text-slate-900">{c.name}</div>
+                    <div className="text-[11px] text-slate-600">
                       {c.phone || (c.zalo_name ? `Zalo: ${c.zalo_name}` : "Chưa có thông tin liên hệ")}
                     </div>
-                    {c.company_name && <div className="text-[11px] text-gray-400">{c.company_name}</div>}
+                    {c.company_name && <div className="text-[11px] text-slate-600">{c.company_name}</div>}
                   </div>
                 ))}
               </div>
@@ -764,7 +764,7 @@ export default function CreateQuotePage() {
           </div>
 
           <div>
-            <label className="block text-gray-400 mb-1">Số điện thoại (nếu có)</label>
+            <label className="block text-slate-600 mb-1">Số điện thoại (nếu có)</label>
             <input
               type="tel"
               value={customerPhone}
@@ -773,66 +773,66 @@ export default function CreateQuotePage() {
                 void searchCustomer(e.target.value);
               }}
               placeholder="0901234567"
-              className="w-full bg-[#0d1017] border border-gray-700 rounded-lg p-2.5 text-gray-200 font-mono focus:outline-none focus:border-[#d4af37]"
+              className="w-full bg-white border border-slate-300 rounded-lg p-2.5 text-slate-800 font-mono focus:outline-none focus:border-[#238264]"
             />
           </div>
 
           <div>
-            <label className="block text-gray-400 mb-1">Tên Zalo / tài khoản liên hệ</label>
+            <label className="block text-slate-600 mb-1">Tên Zalo / tài khoản liên hệ</label>
             <input
               type="text"
               value={zaloName}
               onChange={(e) => setZaloName(e.target.value)}
               placeholder="Tên tài khoản Zalo"
-              className="w-full bg-[#0d1017] border border-gray-700 rounded-lg p-2.5 text-gray-200 focus:outline-none focus:border-[#d4af37]"
+              className="w-full bg-white border border-slate-300 rounded-lg p-2.5 text-slate-800 focus:outline-none focus:border-[#238264]"
             />
-            <p className="mt-1.5 text-[10px] leading-relaxed text-gray-500">
+            <p className="mt-1.5 text-[10px] leading-relaxed text-slate-500">
               Chỉ cần có số điện thoại hoặc tên Zalo.
             </p>
           </div>
         </div>
 
         {customerType === "company" && (
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs pt-2 border-t border-gray-800">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs pt-2 border-t border-slate-200">
             <div>
-              <label className="block text-gray-400 mb-1">Tên công ty / Doanh nghiệp</label>
+              <label className="block text-slate-600 mb-1">Tên công ty / Doanh nghiệp</label>
               <input
                 type="text"
                 value={companyName}
                 onChange={(e) => setCompanyName(e.target.value)}
                 placeholder="Công ty TNHH Vận Tải ABC"
-                className="w-full bg-[#0d1017] border border-gray-700 rounded-lg p-2.5 text-gray-200 focus:outline-none focus:border-[#d4af37]"
+                className="w-full bg-white border border-slate-300 rounded-lg p-2.5 text-slate-800 focus:outline-none focus:border-[#238264]"
               />
             </div>
             <div>
-              <label className="block text-gray-400 mb-1">Mã số thuế (MST)</label>
+              <label className="block text-slate-600 mb-1">Mã số thuế (MST)</label>
               <input
                 type="text"
                 value={taxId}
                 onChange={(e) => setTaxId(e.target.value)}
                 placeholder="0312345678"
-                className="w-full bg-[#0d1017] border border-gray-700 rounded-lg p-2.5 text-gray-200 font-mono focus:outline-none focus:border-[#d4af37]"
+                className="w-full bg-white border border-slate-300 rounded-lg p-2.5 text-slate-800 font-mono focus:outline-none focus:border-[#238264]"
               />
             </div>
           </div>
         )}
 
         <div>
-          <label className="block text-gray-400 mb-1 text-xs">Địa chỉ khách hàng</label>
+          <label className="block text-slate-600 mb-1 text-xs">Địa chỉ khách hàng</label>
           <input
             type="text"
             value={address}
             onChange={(e) => setAddress(e.target.value)}
             placeholder="Số nhà, đường, quận/huyện, tỉnh/thành phố..."
-            className="w-full bg-[#0d1017] border border-gray-700 rounded-lg p-2.5 text-gray-200 text-xs focus:outline-none focus:border-[#d4af37]"
+            className="w-full bg-white border border-slate-300 rounded-lg p-2.5 text-slate-800 text-xs focus:outline-none focus:border-[#238264]"
           />
         </div>
       </div>
 
       {/* Section 2: Vehicles Info */}
       <div className="quanly-card space-y-4">
-        <div className="quanly-section-head border-b border-gray-800 pb-2.5">
-          <h2 className="text-base font-bold text-[#d4af37]">2. Thông tin xe / Phương tiện</h2>
+        <div className="quanly-section-head border-b border-slate-200 pb-2.5">
+          <h2 className="text-base font-bold text-[#17624b]">2. Thông tin xe / Phương tiện</h2>
           <div className="flex flex-wrap gap-4 text-xs font-normal">
             <label className="flex items-center gap-1.5 cursor-pointer">
               <input
@@ -858,56 +858,56 @@ export default function CreateQuotePage() {
         {vehicleMode === "single" ? (
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs">
             <div>
-              <label className="block text-gray-400 mb-1">Biển số xe</label>
+              <label className="block text-slate-600 mb-1">Biển số xe</label>
               <input
                 type="text"
                 value={licensePlate}
                 onChange={(e) => setLicensePlate(e.target.value.toUpperCase())}
                 placeholder="VD: 51H-123.45"
-                className="w-full bg-[#0d1017] border border-gray-700 rounded-lg p-2.5 text-gray-200 font-mono font-bold focus:outline-none focus:border-[#d4af37]"
+                className="w-full bg-white border border-slate-300 rounded-lg p-2.5 text-slate-800 font-mono font-bold focus:outline-none focus:border-[#238264]"
               />
             </div>
             <div>
-              <label className="block text-gray-400 mb-1">Hãng xe</label>
+              <label className="block text-slate-600 mb-1">Hãng xe</label>
               <input
                 type="text"
                 value={vehicleBrand}
                 onChange={(e) => setVehicleBrand(e.target.value)}
                 placeholder="VD: Toyota, Honda, Mazda..."
-                className="w-full bg-[#0d1017] border border-gray-700 rounded-lg p-2.5 text-gray-200 focus:outline-none focus:border-[#d4af37]"
+                className="w-full bg-white border border-slate-300 rounded-lg p-2.5 text-slate-800 focus:outline-none focus:border-[#238264]"
               />
             </div>
             <div>
-              <label className="block text-gray-400 mb-1">Dòng xe / Model</label>
+              <label className="block text-slate-600 mb-1">Dòng xe / Model</label>
               <input
                 type="text"
                 value={vehicleModel}
                 onChange={(e) => setVehicleModel(e.target.value)}
                 placeholder="VD: Camry, Fortuner, SH 150i..."
-                className="w-full bg-[#0d1017] border border-gray-700 rounded-lg p-2.5 text-gray-200 focus:outline-none focus:border-[#d4af37]"
+                className="w-full bg-white border border-slate-300 rounded-lg p-2.5 text-slate-800 focus:outline-none focus:border-[#238264]"
               />
             </div>
           </div>
         ) : (
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs">
             <div className="sm:col-span-2">
-              <label className="block text-gray-400 mb-1">Mô tả đội xe / Lô xe doanh nghiệp</label>
+              <label className="block text-slate-600 mb-1">Mô tả đội xe / Lô xe doanh nghiệp</label>
               <input
                 type="text"
                 value={fleetDesc}
                 onChange={(e) => setFleetDesc(e.target.value)}
                 placeholder="VD: Đội 10 xe tải Hino giao nhận hàng, 5 xe bán tải công ty..."
-                className="w-full bg-[#0d1017] border border-gray-700 rounded-lg p-2.5 text-gray-200 focus:outline-none focus:border-[#d4af37]"
+                className="w-full bg-white border border-slate-300 rounded-lg p-2.5 text-slate-800 focus:outline-none focus:border-[#238264]"
               />
             </div>
             <div>
-              <label className="block text-gray-400 mb-1">Số lượng xe dự kiến</label>
+              <label className="block text-slate-600 mb-1">Số lượng xe dự kiến</label>
               <input
                 type="number"
                 min="1"
                 value={fleetCount}
                 onChange={(e) => setFleetCount(Number(e.target.value) || 1)}
-                className="w-full bg-[#0d1017] border border-gray-700 rounded-lg p-2.5 text-gray-200 font-mono text-center focus:outline-none focus:border-[#d4af37]"
+                className="w-full bg-white border border-slate-300 rounded-lg p-2.5 text-slate-800 font-mono text-center focus:outline-none focus:border-[#238264]"
               />
             </div>
           </div>
@@ -916,18 +916,18 @@ export default function CreateQuotePage() {
 
       {/* Section 3: Services Cart */}
       <div className="quanly-card space-y-5 !p-0">
-        <div className="quanly-section-head px-4 sm:px-6 py-4 sm:py-5 border-b border-white/5 bg-gradient-to-r from-[#171d29] to-[#131822]">
+        <div className="quanly-section-head px-4 sm:px-6 py-4 sm:py-5 border-b border-slate-200 bg-gradient-to-r from-[#edf5ef] to-[#f8fbf7]">
           <div className="min-w-0">
             <div className="flex items-center gap-2">
-              <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-[#d4af37]/15 text-[#e8c766]">🛒</span>
-              <h2 className="text-base sm:text-lg font-bold text-white">3. Chọn dịch vụ cần báo giá</h2>
+              <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-[#dceee4]/15 text-[#114c3a]">🛒</span>
+              <h2 className="text-base sm:text-lg font-bold text-slate-900">3. Chọn dịch vụ cần báo giá</h2>
             </div>
-            <p className="text-xs text-gray-400 mt-1.5 sm:ml-10">
+            <p className="text-xs text-slate-600 mt-1.5 sm:ml-10">
               Chọn từ danh mục chuẩn hoặc thêm một dòng riêng cho hồ sơ đặc thù.
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-2 shrink-0">
-            <span className="rounded-full border border-[#d4af37]/25 bg-[#d4af37]/10 px-3 py-1.5 text-xs text-[#e8c766] whitespace-nowrap">
+            <span className="rounded-full border border-[#238264]/25 bg-[#dceee4]/10 px-3 py-1.5 text-xs text-[#114c3a] whitespace-nowrap">
               {selectedServices.length} dịch vụ đã chọn
             </span>
             <button type="button" onClick={addCustomService} className="quanly-btn-secondary !py-1.5 !px-3 text-xs">
@@ -938,7 +938,7 @@ export default function CreateQuotePage() {
 
         <div className="relative z-20 px-4 sm:px-6">
           <div className="relative">
-            <span className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-500">⌕</span>
+            <span className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-500">⌕</span>
             <input
               type="search"
               value={serviceSearch}
@@ -952,13 +952,13 @@ export default function CreateQuotePage() {
               aria-autocomplete="list"
               aria-controls="service-suggestions"
               aria-expanded={Boolean(normalizedServiceSearch)}
-              className="w-full rounded-xl border border-gray-700 bg-[#0d1017] py-3 pl-10 pr-4 text-sm text-gray-200 shadow-inner outline-none transition focus:border-[#d4af37] focus:ring-2 focus:ring-[#d4af37]/10"
+              className="w-full rounded-xl border border-slate-300 bg-white py-3 pl-10 pr-4 text-sm text-slate-800 shadow-inner outline-none transition focus:border-[#238264] focus:ring-2 focus:ring-[#d4af37]/10"
             />
 
             {normalizedServiceSearch && (
               <div
                 id="service-suggestions"
-                className="absolute left-0 right-0 top-[calc(100%+8px)] overflow-hidden rounded-xl border border-gray-700 bg-[#111620] shadow-2xl shadow-black/60"
+                className="absolute left-0 right-0 top-[calc(100%+8px)] overflow-hidden rounded-xl border border-slate-300 bg-white shadow-2xl shadow-black/60"
               >
                 {suggestedServices.length > 0 ? (
                   <div className="max-h-72 overflow-y-auto p-1.5">
@@ -969,14 +969,14 @@ export default function CreateQuotePage() {
                         onClick={() => addServiceFromCatalog(service)}
                         className="group flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-left transition hover:bg-white/[0.06] focus:bg-white/[0.06] focus:outline-none"
                       >
-                        <span className="hidden shrink-0 rounded bg-white/5 px-1.5 py-1 font-mono text-[9px] text-gray-500 sm:inline">
+                        <span className="hidden shrink-0 rounded bg-emerald-50 px-1.5 py-1 font-mono text-[9px] text-slate-500 sm:inline">
                           {service.code}
                         </span>
                         <span className="min-w-0 flex-1">
-                          <span className="block truncate text-sm font-semibold text-gray-100">
+                          <span className="block truncate text-sm font-semibold text-slate-900">
                             {service.name}
                           </span>
-                          <span className="mt-0.5 block truncate text-[11px] text-gray-500">
+                          <span className="mt-0.5 block truncate text-[11px] text-slate-500">
                             {service.vehicle_type === "car"
                               ? "Ô tô"
                               : service.vehicle_type === "motorbike"
@@ -987,10 +987,10 @@ export default function CreateQuotePage() {
                           </span>
                         </span>
                         <span className="shrink-0 text-right">
-                          <span className="block font-mono text-xs font-bold text-emerald-400">
+                          <span className="block font-mono text-xs font-bold text-emerald-700">
                             {formatMoney(service.suggested_price)}
                           </span>
-                          <span className="mt-0.5 block text-[11px] font-bold text-[#d4af37] group-hover:text-[#f1d66f]">
+                          <span className="mt-0.5 block text-[11px] font-bold text-[#17624b] group-hover:text-[#f1d66f]">
                             + Thêm
                           </span>
                         </span>
@@ -998,14 +998,14 @@ export default function CreateQuotePage() {
                     ))}
                   </div>
                 ) : (
-                  <div className="px-4 py-4 text-center text-xs text-gray-500">
+                  <div className="px-4 py-4 text-center text-xs text-slate-500">
                     Không tìm thấy dịch vụ phù hợp. Anh/chị có thể chọn “Dòng tự nhập”.
                   </div>
                 )}
               </div>
             )}
           </div>
-          <p className="mt-2 text-[11px] text-gray-500">
+          <p className="mt-2 text-[11px] text-slate-500">
             Gõ một phần tên dịch vụ, loại xe hoặc mã dịch vụ.
           </p>
         </div>
@@ -1013,7 +1013,7 @@ export default function CreateQuotePage() {
         {/* Mobile Editable Service Cards */}
         <div className="px-4 space-y-3 md:hidden">
           {selectedServices.length === 0 ? (
-            <div className="rounded-xl border border-gray-800 bg-[#0e1219] p-6 text-center text-xs text-gray-500">
+            <div className="rounded-xl border border-slate-200 bg-white p-6 text-center text-xs text-slate-500">
               <span className="block text-2xl mb-2">🧾</span>
               Chưa có dịch vụ nào. Anh/chị hãy chọn từ danh mục phía trên.
             </div>
@@ -1021,20 +1021,20 @@ export default function CreateQuotePage() {
             selectedServices.map((item) => (
               <div
                 key={item.id}
-                className="rounded-xl border border-gray-800 bg-[#0e1219] p-3.5 space-y-3 text-xs"
+                className="rounded-xl border border-slate-200 bg-white p-3.5 space-y-3 text-xs"
               >
                 <div className="flex items-start justify-between gap-2">
                   <textarea
                     rows={2}
                     value={item.name}
                     onChange={(e) => updateService(item.id, "name", e.target.value)}
-                    className="flex-1 min-w-0 resize-none bg-transparent text-sm font-semibold leading-snug text-white border-b border-gray-800 pb-1 focus:border-[#d4af37] focus:outline-none"
+                    className="flex-1 min-w-0 resize-none bg-transparent text-sm font-semibold leading-snug text-slate-900 border-b border-slate-200 pb-1 focus:border-[#238264] focus:outline-none"
                   />
                   <button
                     type="button"
                     onClick={() => removeService(item.id)}
                     aria-label="Xóa dòng dịch vụ"
-                    className="text-gray-400 hover:text-red-400 text-sm px-2 py-1 shrink-0"
+                    className="text-slate-600 hover:text-red-700 text-sm px-2 py-1 shrink-0"
                   >
                     ✕
                   </button>
@@ -1042,36 +1042,36 @@ export default function CreateQuotePage() {
 
                 <div className="grid grid-cols-2 gap-2.5">
                   <div>
-                    <label className="block text-[10px] text-gray-500 mb-1">Đơn giá (VNĐ)</label>
+                    <label className="block text-[10px] text-slate-500 mb-1">Đơn giá (VNĐ)</label>
                     <input
                       type="number"
                       step="50000"
                       value={item.price}
                       onChange={(e) => updateService(item.id, "price", Number(e.target.value))}
-                      className="w-full bg-[#0d1017] border border-gray-700 rounded-lg px-2.5 py-2 font-mono text-gray-200 focus:outline-none focus:border-[#d4af37]"
+                      className="w-full bg-white border border-slate-300 rounded-lg px-2.5 py-2 font-mono text-slate-800 focus:outline-none focus:border-[#238264]"
                     />
                   </div>
                   <div>
-                    <label className="block text-[10px] text-gray-500 mb-1">Số lượng</label>
+                    <label className="block text-[10px] text-slate-500 mb-1">Số lượng</label>
                     <input
                       type="number"
                       min="1"
                       value={item.quantity}
                       onChange={(e) => updateService(item.id, "quantity", Number(e.target.value) || 1)}
-                      className="w-full bg-[#0d1017] border border-gray-700 rounded-lg px-2.5 py-2 font-mono text-center text-gray-200 focus:outline-none focus:border-[#d4af37]"
+                      className="w-full bg-white border border-slate-300 rounded-lg px-2.5 py-2 font-mono text-center text-slate-800 focus:outline-none focus:border-[#238264]"
                     />
                   </div>
                 </div>
 
-                <div className="flex items-center justify-between gap-3 pt-1 border-t border-white/5">
+                <div className="flex items-center justify-between gap-3 pt-1 border-t border-slate-200">
                   <input
                     type="text"
                     value={item.note || ""}
                     onChange={(e) => updateService(item.id, "note", e.target.value)}
                     placeholder="Ghi chú..."
-                    className="flex-1 min-w-0 bg-transparent text-gray-400 focus:outline-none"
+                    className="flex-1 min-w-0 bg-transparent text-slate-600 focus:outline-none"
                   />
-                  <span className="font-mono font-bold text-emerald-400 shrink-0">
+                  <span className="font-mono font-bold text-emerald-700 shrink-0">
                     {formatMoney(item.price * item.quantity)}
                   </span>
                 </div>
@@ -1082,13 +1082,13 @@ export default function CreateQuotePage() {
 
         {/* Desktop Selected Services Table */}
         <div
-          className="mx-6 hidden md:block quanly-table-scroll border border-gray-800 rounded-xl bg-[#0e1219]"
+          className="mx-6 hidden md:block quanly-table-scroll border border-slate-200 rounded-xl bg-white"
           tabIndex={0}
           role="region"
           aria-label="Bảng dịch vụ báo giá"
         >
-          <table className="w-full min-w-[680px] text-left text-xs text-gray-300">
-            <thead className="uppercase bg-black/40 text-gray-500 border-b border-gray-800">
+          <table className="w-full min-w-[680px] text-left text-xs text-slate-700">
+            <thead className="uppercase bg-slate-100 text-slate-500 border-b border-slate-200">
               <tr>
                 <th className="px-4 py-2.5">Tên dịch vụ</th>
                 <th className="px-4 py-2.5 w-36 whitespace-nowrap">Đơn giá (VNĐ)</th>
@@ -1098,10 +1098,10 @@ export default function CreateQuotePage() {
                 <th className="px-4 py-2.5 w-12"></th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-gray-800/60">
+            <tbody className="divide-y divide-slate-200/60">
               {selectedServices.length === 0 ? (
                 <tr>
-                  <td colSpan={6} className="text-center py-8 text-gray-500">
+                  <td colSpan={6} className="text-center py-8 text-slate-500">
                     <span className="block text-2xl mb-2">🧾</span>
                     Chưa có dịch vụ nào. Anh/chị hãy chọn từ danh mục phía trên.
                   </td>
@@ -1109,7 +1109,7 @@ export default function CreateQuotePage() {
               ) : (
                 selectedServices.map((item) => (
                   <tr key={item.id} className="hover:bg-white/[0.02]">
-                    <td className="px-4 py-2.5 font-medium text-white">
+                    <td className="px-4 py-2.5 font-medium text-slate-900">
                       <input
                         type="text"
                         value={item.name}
@@ -1123,7 +1123,7 @@ export default function CreateQuotePage() {
                         step="50000"
                         value={item.price}
                         onChange={(e) => updateService(item.id, "price", Number(e.target.value))}
-                        className="w-full bg-[#0d1017] border border-gray-700 rounded px-2 py-1 font-mono text-gray-200 focus:outline-none focus:border-[#d4af37]"
+                        className="w-full bg-white border border-slate-300 rounded px-2 py-1 font-mono text-slate-800 focus:outline-none focus:border-[#238264]"
                       />
                     </td>
                     <td className="px-4 py-2.5 text-center">
@@ -1132,10 +1132,10 @@ export default function CreateQuotePage() {
                         min="1"
                         value={item.quantity}
                         onChange={(e) => updateService(item.id, "quantity", Number(e.target.value) || 1)}
-                        className="w-16 bg-[#0d1017] border border-gray-700 rounded px-2 py-1 font-mono text-center text-gray-200 focus:outline-none focus:border-[#d4af37]"
+                        className="w-16 bg-white border border-slate-300 rounded px-2 py-1 font-mono text-center text-slate-800 focus:outline-none focus:border-[#238264]"
                       />
                     </td>
-                    <td className="px-4 py-2.5 text-right font-mono font-bold text-emerald-400 whitespace-nowrap">
+                    <td className="px-4 py-2.5 text-right font-mono font-bold text-emerald-700 whitespace-nowrap">
                       {formatMoney(item.price * item.quantity)}
                     </td>
                     <td className="px-4 py-2.5">
@@ -1144,14 +1144,14 @@ export default function CreateQuotePage() {
                         value={item.note || ""}
                         onChange={(e) => updateService(item.id, "note", e.target.value)}
                         placeholder="Ghi chú chi tiết..."
-                        className="w-full bg-transparent border-b border-transparent focus:border-gray-500 text-gray-400 focus:outline-none"
+                        className="w-full bg-transparent border-b border-transparent focus:border-gray-500 text-slate-600 focus:outline-none"
                       />
                     </td>
                     <td className="px-4 py-2.5 text-right">
                       <button
                         type="button"
                         onClick={() => removeService(item.id)}
-                        className="text-gray-500 hover:text-red-400 text-sm"
+                        className="text-slate-500 hover:text-red-700 text-sm"
                         title="Xóa dòng này"
                       >
                         ✕
@@ -1165,13 +1165,13 @@ export default function CreateQuotePage() {
         </div>
 
         {/* Pricing Summary */}
-        <div className="flex flex-col sm:flex-row justify-between items-stretch sm:items-end gap-4 px-4 sm:px-6 py-4 sm:py-5 border-t border-gray-800 bg-black/15">
+        <div className="flex flex-col sm:flex-row justify-between items-stretch sm:items-end gap-4 px-4 sm:px-6 py-4 sm:py-5 border-t border-slate-200 bg-black/15">
           <div className="flex flex-wrap items-center gap-3 text-xs">
-            <span className="text-gray-400">Thuế GTGT (VAT):</span>
+            <span className="text-slate-600">Thuế GTGT (VAT):</span>
             <select
               value={vatRate}
               onChange={(e) => setVatRate(Number(e.target.value))}
-              className="bg-[#0d1017] border border-gray-700 rounded-lg px-3 py-2 text-xs text-gray-200 focus:outline-none"
+              className="bg-white border border-slate-300 rounded-lg px-3 py-2 text-xs text-slate-800 focus:outline-none"
             >
               <option value={0}>0% (Không chịu thuế)</option>
               <option value={8}>8% (VAT ưu đãi)</option>
@@ -1180,19 +1180,19 @@ export default function CreateQuotePage() {
           </div>
 
           <div className="w-full sm:w-auto text-left sm:text-right space-y-1.5">
-            <div className="text-xs text-gray-400 flex items-center justify-between sm:justify-end gap-3">
+            <div className="text-xs text-slate-600 flex items-center justify-between sm:justify-end gap-3">
               <span>Tổng tiền dịch vụ:</span>
-              <span className="font-mono tabular-nums text-white">{formatMoney(subtotal)}</span>
+              <span className="font-mono tabular-nums text-slate-900">{formatMoney(subtotal)}</span>
             </div>
             {vatRate > 0 && (
-              <div className="text-xs text-gray-400 flex items-center justify-between sm:justify-end gap-3">
+              <div className="text-xs text-slate-600 flex items-center justify-between sm:justify-end gap-3">
                 <span>Tiền thuế VAT ({vatRate}%):</span>
-                <span className="font-mono tabular-nums text-white">{formatMoney(vatAmount)}</span>
+                <span className="font-mono tabular-nums text-slate-900">{formatMoney(vatAmount)}</span>
               </div>
             )}
-            <div className="text-base font-bold text-white pt-2 mt-2 border-t border-gray-700 flex items-baseline justify-between sm:justify-end gap-3">
+            <div className="text-base font-bold text-slate-900 pt-2 mt-2 border-t border-slate-300 flex items-baseline justify-between sm:justify-end gap-3">
               <span>TỔNG CỘNG:</span>
-              <span className="text-xl sm:text-2xl font-mono tabular-nums text-emerald-400">
+              <span className="text-xl sm:text-2xl font-mono tabular-nums text-emerald-700">
                 {formatMoney(totalAmount)}
               </span>
             </div>
@@ -1202,12 +1202,12 @@ export default function CreateQuotePage() {
 
       {/* Section 4: Documents Checklist */}
       <div className="quanly-card space-y-4">
-        <div className="quanly-section-head pb-2.5 border-b border-gray-800">
+        <div className="quanly-section-head pb-2.5 border-b border-slate-200">
           <div className="min-w-0">
-            <h2 className="text-base font-bold text-[#d4af37]">
+            <h2 className="text-base font-bold text-[#17624b]">
               4. Hồ sơ thủ tục cần chuẩn bị (Đính kèm báo giá)
             </h2>
-            <p className="text-[11px] text-gray-400 mt-0.5">
+            <p className="text-[11px] text-slate-600 mt-0.5">
               Chọn từ danh mục chuẩn hoặc bấm &ldquo;+ Dòng nhập tay&rdquo; cho giấy tờ ngoài danh mục
             </p>
           </div>
@@ -1225,7 +1225,7 @@ export default function CreateQuotePage() {
             aria-label="Chọn giấy tờ đính kèm báo giá từ danh mục chuẩn"
             value={selectedDocCatalogId}
             onChange={(e) => setSelectedDocCatalogId(e.target.value)}
-            className="w-full sm:flex-1 min-w-0 bg-[#0d1017] border border-gray-700 rounded-lg px-3 py-2 text-xs text-gray-200 focus:outline-none focus:border-[#d4af37]"
+            className="w-full sm:flex-1 min-w-0 bg-white border border-slate-300 rounded-lg px-3 py-2 text-xs text-slate-800 focus:outline-none focus:border-[#238264]"
           >
             <option value="">-- Chọn giấy tờ từ danh mục chuẩn --</option>
             {STANDARD_DOCUMENT_CATALOG.map((item) => {
@@ -1257,10 +1257,10 @@ export default function CreateQuotePage() {
           {documents.map((doc, idx) => (
             <div
               key={doc.id}
-              className="flex flex-col md:flex-row md:items-center gap-2.5 p-3 rounded-xl bg-[#0d1017] border border-gray-800 text-xs"
+              className="flex flex-col md:flex-row md:items-center gap-2.5 p-3 rounded-xl bg-white border border-slate-200 text-xs"
             >
               <div className="flex items-center gap-2 flex-1 min-w-0">
-                <span className="text-gray-500 font-mono w-5 shrink-0">{idx + 1}.</span>
+                <span className="text-slate-500 font-mono w-5 shrink-0">{idx + 1}.</span>
                 <input
                   type="text"
                   value={doc.name}
@@ -1270,13 +1270,13 @@ export default function CreateQuotePage() {
                     );
                   }}
                   placeholder="Nhập tên giấy tờ yêu cầu..."
-                  className="flex-1 min-w-0 bg-transparent font-medium text-gray-100 focus:outline-none border-b border-transparent focus:border-[#d4af37] pb-0.5"
+                  className="flex-1 min-w-0 bg-transparent font-medium text-slate-900 focus:outline-none border-b border-transparent focus:border-[#238264] pb-0.5"
                 />
                 <button
                   type="button"
                   onClick={() => removeDocument(doc.id)}
                   aria-label="Xóa giấy tờ"
-                  className="md:hidden text-gray-500 hover:text-red-400 p-1 shrink-0"
+                  className="md:hidden text-slate-500 hover:text-red-700 p-1 shrink-0"
                 >
                   ✕
                 </button>
@@ -1284,7 +1284,7 @@ export default function CreateQuotePage() {
 
               <div className="flex items-center gap-2.5 pl-7 md:pl-0">
                 <div className="flex items-center gap-1.5 shrink-0">
-                  <span className="text-gray-500 text-[11px]">SL:</span>
+                  <span className="text-slate-500 text-[11px]">SL:</span>
                   <input
                     type="number"
                     min="1"
@@ -1294,7 +1294,7 @@ export default function CreateQuotePage() {
                         documents.map((d) => (d.id === doc.id ? { ...d, quantity: Number(e.target.value) || 1 } : d))
                       );
                     }}
-                    className="w-12 bg-black/40 border border-gray-700 rounded text-center text-gray-200 py-1 focus:outline-none"
+                    className="w-12 bg-slate-100 border border-slate-300 rounded text-center text-slate-800 py-1 focus:outline-none"
                   />
                 </div>
                 <input
@@ -1306,13 +1306,13 @@ export default function CreateQuotePage() {
                     );
                   }}
                   placeholder="Ghi chú (bản chính / công chứng)..."
-                  className="flex-1 md:w-48 md:flex-none min-w-0 bg-transparent text-gray-400 text-xs focus:outline-none border-b border-gray-800/70 focus:border-gray-600 pb-0.5"
+                  className="flex-1 md:w-48 md:flex-none min-w-0 bg-transparent text-slate-600 text-xs focus:outline-none border-b border-slate-200/70 focus:border-gray-600 pb-0.5"
                 />
                 <button
                   type="button"
                   onClick={() => removeDocument(doc.id)}
                   aria-label="Xóa giấy tờ"
-                  className="hidden md:inline-flex text-gray-500 hover:text-red-400 p-1 shrink-0"
+                  className="hidden md:inline-flex text-slate-500 hover:text-red-700 p-1 shrink-0"
                 >
                   ✕
                 </button>
@@ -1322,18 +1322,18 @@ export default function CreateQuotePage() {
         </div>
 
         <div>
-          <label className="block text-gray-400 mb-1 text-xs">Điều khoản &amp; Ghi chú chung ở cuối báo giá</label>
+          <label className="block text-slate-600 mb-1 text-xs">Điều khoản &amp; Ghi chú chung ở cuối báo giá</label>
           <textarea
             rows={2}
             value={quoteNotes}
             onChange={(e) => setQuoteNotes(e.target.value)}
-            className="w-full bg-[#0d1017] border border-gray-700 rounded-lg p-2.5 text-xs text-gray-200 focus:outline-none focus:border-[#d4af37]"
+            className="w-full bg-white border border-slate-300 rounded-lg p-2.5 text-xs text-slate-800 focus:outline-none focus:border-[#238264]"
           />
         </div>
       </div>
 
       {/* Action Footer */}
-      <div className="flex justify-end pt-4 border-t border-gray-800">
+      <div className="flex justify-end pt-4 border-t border-slate-200">
         <div className="quanly-action-bar">
           <Link href="/quanly/quotes" className="quanly-btn-secondary">
             Hủy bỏ
@@ -1382,17 +1382,17 @@ export default function CreateQuotePage() {
       {showPreview && (
         <div className="quote-preview-modal-overlay fixed inset-0 z-50 overflow-y-auto bg-black/80 p-3 pb-8 backdrop-blur-sm sm:p-6">
           <div className="mx-auto max-w-5xl">
-            <div className="print:hidden sticky top-2 z-10 mb-3 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-white/10 bg-[#141923]/95 px-4 py-3 shadow-xl backdrop-blur">
+            <div className="print:hidden sticky top-2 z-10 mb-3 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-slate-200 bg-white/95 px-4 py-3 shadow-xl backdrop-blur">
               <div className="min-w-0">
-                <div className="text-sm font-bold text-white">Xem trước báo giá</div>
-                <div className="text-xs text-gray-400">
+                <div className="text-sm font-bold text-slate-900">Xem trước báo giá</div>
+                <div className="text-xs text-slate-600">
                   Chọn Bản màu để lưu ảnh gửi Zalo hoặc Bản trắng đen để in giấy A4.
                 </div>
               </div>
               <button
                 type="button"
                 onClick={() => setShowPreview(false)}
-                className="rounded-lg border border-gray-700 px-3 py-1.5 text-sm text-gray-300 hover:bg-white/5 shrink-0"
+                className="rounded-lg border border-slate-300 px-3 py-1.5 text-sm text-slate-700 hover:bg-emerald-50 shrink-0"
               >
                 Đóng
               </button>

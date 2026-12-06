@@ -23,9 +23,9 @@ interface InvoiceSummary {
 }
 
 const statusConfig = {
-  issued: { label: "Đã phát hành", bg: "bg-blue-500/10", text: "text-blue-400", border: "border-blue-500/30" },
-  draft: { label: "Bản nháp", bg: "bg-gray-500/10", text: "text-gray-400", border: "border-gray-500/30" },
-  cancelled: { label: "Đã hủy", bg: "bg-rose-500/10", text: "text-rose-400", border: "border-rose-500/30" },
+  issued: { label: "Đã phát hành", bg: "bg-blue-500/10", text: "text-blue-700", border: "border-blue-500/30" },
+  draft: { label: "Bản nháp", bg: "bg-gray-500/10", text: "text-slate-600", border: "border-gray-500/30" },
+  cancelled: { label: "Đã hủy", bg: "bg-rose-500/10", text: "text-rose-700", border: "border-rose-500/30" },
 };
 
 function formatMoney(amount: number): string {
@@ -89,10 +89,10 @@ export default function InvoicesListPage() {
   const totalDebt = Math.max(0, totalIssued - totalPaid);
 
   const filterButtons = [
-    { value: "", label: `Tất cả (${invoices.length})`, activeClass: "bg-[#1c2233] text-white", idleClass: "text-gray-400 hover:text-white" },
-    { value: "issued", label: "Đã phát hành", activeClass: "bg-blue-900/40 text-blue-300", idleClass: "text-gray-400 hover:text-blue-400" },
-    { value: "draft", label: "Bản nháp", activeClass: "bg-gray-800 text-gray-200", idleClass: "text-gray-400 hover:text-gray-200" },
-    { value: "cancelled", label: "Đã hủy", activeClass: "bg-rose-900/40 text-rose-300", idleClass: "text-gray-400 hover:text-rose-400" },
+    { value: "", label: `Tất cả (${invoices.length})`, activeClass: "bg-white text-slate-900", idleClass: "text-slate-600 hover:text-slate-900" },
+    { value: "issued", label: "Đã phát hành", activeClass: "bg-blue-50/40 text-blue-700", idleClass: "text-slate-600 hover:text-blue-700" },
+    { value: "draft", label: "Bản nháp", activeClass: "bg-slate-100 text-slate-800", idleClass: "text-slate-600 hover:text-slate-800" },
+    { value: "cancelled", label: "Đã hủy", activeClass: "bg-rose-50/40 text-rose-700", idleClass: "text-slate-600 hover:text-rose-700" },
   ];
 
   return (
@@ -100,10 +100,10 @@ export default function InvoicesListPage() {
       {/* Top Header */}
       <div className="quanly-page-header">
         <div className="quanly-page-title-group">
-          <h1 className="text-xl sm:text-2xl font-bold text-white tracking-tight flex items-center gap-2">
+          <h1 className="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight flex items-center gap-2">
             🧾 Phiếu Thanh toán / Biên nhận Dịch vụ
           </h1>
-          <p className="text-xs sm:text-sm text-gray-400 mt-1">
+          <p className="text-xs sm:text-sm text-slate-600 mt-1">
             Quản lý phiếu biên nhận thanh toán dịch vụ xe, ghi nhận tiền đặt cọc và theo dõi công nợ
           </p>
         </div>
@@ -119,24 +119,24 @@ export default function InvoicesListPage() {
       {/* Financial Metrics Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5 sm:gap-4">
         <div className="quanly-kpi-card">
-          <div className="text-[11px] text-gray-400">Tổng doanh thu phát hành</div>
-          <div className="text-xl font-bold font-mono tabular-nums text-blue-400 mt-1">
+          <div className="text-[11px] text-slate-600">Tổng doanh thu phát hành</div>
+          <div className="text-xl font-bold font-mono tabular-nums text-blue-700 mt-1">
             {formatMoney(totalIssued)}
           </div>
-          <div className="text-[10px] text-gray-500 mt-0.5">Các phiếu có hiệu lực</div>
+          <div className="text-[10px] text-slate-500 mt-0.5">Các phiếu có hiệu lực</div>
         </div>
 
         <div className="quanly-kpi-card">
-          <div className="text-[11px] text-gray-400">Tiền thực tế đã thu</div>
-          <div className="text-xl font-bold font-mono tabular-nums text-emerald-400 mt-1">
+          <div className="text-[11px] text-slate-600">Tiền thực tế đã thu</div>
+          <div className="text-xl font-bold font-mono tabular-nums text-emerald-700 mt-1">
             {formatMoney(totalPaid)}
           </div>
           <div className="text-[10px] text-emerald-500/80 mt-0.5">Tiền mặt &amp; Chuyển khoản</div>
         </div>
 
         <div className="quanly-kpi-card">
-          <div className="text-[11px] text-gray-400">Công nợ còn lại cần thu</div>
-          <div className="text-xl font-bold font-mono tabular-nums text-amber-400 mt-1">
+          <div className="text-[11px] text-slate-600">Công nợ còn lại cần thu</div>
+          <div className="text-xl font-bold font-mono tabular-nums text-amber-700 mt-1">
             {formatMoney(totalDebt)}
           </div>
           <div className="text-[10px] text-amber-500/80 mt-0.5">Khách chưa hoàn tất</div>
@@ -145,7 +145,7 @@ export default function InvoicesListPage() {
 
       {/* Filter Tabs & Search */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
-        <div className="bg-[#121620] p-1 rounded-xl border border-gray-800 min-w-0">
+        <div className="bg-white p-1 rounded-xl border border-slate-200 min-w-0">
           <div className="quanly-scroll-tabs" role="group" aria-label="Lọc trạng thái phiếu thanh toán">
             {filterButtons.map((btn) => {
               const active = statusFilter === btn.value;
@@ -170,20 +170,20 @@ export default function InvoicesListPage() {
         </div>
 
         <div className="relative w-full md:w-72 lg:w-80">
-          <span className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-500 text-xs">🔍</span>
+          <span className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-500 text-xs">🔍</span>
           <input
             type="text"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Tìm số phiếu PT, mã HS, tên khách, SĐT..."
-            className="w-full bg-[#121620] border border-gray-800 rounded-xl pl-8 pr-8 py-2.5 text-xs text-gray-200 placeholder-gray-500 focus:outline-none focus:border-[#d4af37]"
+            className="w-full bg-white border border-slate-200 rounded-xl pl-8 pr-8 py-2.5 text-xs text-slate-800 placeholder-gray-500 focus:outline-none focus:border-[#238264]"
           />
           {searchQuery && (
             <button
               type="button"
               onClick={() => setSearchQuery("")}
               aria-label="Xóa từ khóa"
-              className="absolute right-2.5 top-1/2 -translate-y-1/2 text-gray-500 hover:text-white text-xs p-1"
+              className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-500 hover:text-slate-900 text-xs p-1"
             >
               ✕
             </button>
@@ -194,11 +194,11 @@ export default function InvoicesListPage() {
       {/* Mobile Cards List */}
       <div className="space-y-3 md:hidden">
         {loading ? (
-          <div className="quanly-card text-center py-10 text-xs text-gray-500">
+          <div className="quanly-card text-center py-10 text-xs text-slate-500">
             Đang tải danh sách phiếu thanh toán...
           </div>
         ) : invoices.length === 0 ? (
-          <div className="quanly-card text-center py-10 text-xs text-gray-500">
+          <div className="quanly-card text-center py-10 text-xs text-slate-500">
             Chưa có phiếu thanh toán nào phù hợp với bộ lọc.
           </div>
         ) : (
@@ -210,14 +210,14 @@ export default function InvoicesListPage() {
                   <div className="min-w-0">
                     <Link
                       href={`/quanly/invoices/${inv.id}`}
-                      className="font-mono text-sm font-bold text-[#d4af37] hover:underline"
+                      className="font-mono text-sm font-bold text-[#17624b] hover:underline"
                     >
                       {inv.invoice_number}
                     </Link>
                     {inv.case_number && (
                       <Link
                         href={`/quanly/cases/${inv.case_id}`}
-                        className="ml-2 text-[11px] font-mono text-gray-400 hover:text-white"
+                        className="ml-2 text-[11px] font-mono text-slate-600 hover:text-slate-900"
                       >
                         ({inv.case_number})
                       </Link>
@@ -231,29 +231,29 @@ export default function InvoicesListPage() {
                 </div>
 
                 <div className="text-xs">
-                  <div className="font-semibold text-white truncate">{inv.customer.name}</div>
-                  <div className="text-[11px] text-gray-400 font-mono mt-0.5">
+                  <div className="font-semibold text-slate-900 truncate">{inv.customer.name}</div>
+                  <div className="text-[11px] text-slate-600 font-mono mt-0.5">
                     {inv.customer.phone} · {formatDate(inv.issued_at || inv.created_at)}
                   </div>
                   {inv.customer.company_name && (
-                    <div className="text-[11px] text-gray-500 truncate mt-0.5">
+                    <div className="text-[11px] text-slate-500 truncate mt-0.5">
                       🏢 {inv.customer.company_name}
                     </div>
                   )}
                 </div>
 
-                <div className="grid grid-cols-3 gap-2 pt-2 border-t border-white/5 text-xs">
+                <div className="grid grid-cols-3 gap-2 pt-2 border-t border-slate-200 text-xs">
                   <div>
-                    <span className="text-[10px] text-gray-500 block">Tổng tiền</span>
-                    <span className="font-mono tabular-nums font-bold text-white">{formatMoney(inv.total_amount)}</span>
+                    <span className="text-[10px] text-slate-500 block">Tổng tiền</span>
+                    <span className="font-mono tabular-nums font-bold text-slate-900">{formatMoney(inv.total_amount)}</span>
                   </div>
                   <div>
-                    <span className="text-[10px] text-gray-500 block">Đã thu</span>
-                    <span className="font-mono tabular-nums font-semibold text-emerald-400">{formatMoney(inv.paid_amount)}</span>
+                    <span className="text-[10px] text-slate-500 block">Đã thu</span>
+                    <span className="font-mono tabular-nums font-semibold text-emerald-700">{formatMoney(inv.paid_amount)}</span>
                   </div>
                   <div className="text-right">
-                    <span className="text-[10px] text-gray-500 block">Còn nợ</span>
-                    <span className={`font-mono tabular-nums font-bold ${inv.balance > 0 ? "text-amber-400" : "text-gray-500"}`}>
+                    <span className="text-[10px] text-slate-500 block">Còn nợ</span>
+                    <span className={`font-mono tabular-nums font-bold ${inv.balance > 0 ? "text-amber-700" : "text-slate-500"}`}>
                       {formatMoney(inv.balance)}
                     </span>
                   </div>
@@ -273,8 +273,8 @@ export default function InvoicesListPage() {
       {/* Desktop Invoices Table */}
       <div className="quanly-card !p-0 overflow-hidden hidden md:block">
         <div className="quanly-table-scroll" tabIndex={0} role="region" aria-label="Danh sách phiếu thanh toán">
-          <table className="w-full min-w-[920px] text-left text-sm text-gray-300">
-            <thead className="text-xs uppercase text-gray-500 bg-black/40 border-b border-gray-800">
+          <table className="w-full min-w-[920px] text-left text-sm text-slate-700">
+            <thead className="text-xs uppercase text-slate-500 bg-slate-100 border-b border-slate-200">
               <tr>
                 <th className="px-5 py-3.5 whitespace-nowrap">Mã phiếu</th>
                 <th className="px-5 py-3.5 whitespace-nowrap">Hồ sơ liên quan</th>
@@ -287,16 +287,16 @@ export default function InvoicesListPage() {
                 <th className="px-5 py-3.5 text-right whitespace-nowrap">Thao tác</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-gray-800/60 text-xs">
+            <tbody className="divide-y divide-slate-200/60 text-xs">
               {loading ? (
                 <tr>
-                  <td colSpan={9} className="text-center py-12 text-gray-500">
+                  <td colSpan={9} className="text-center py-12 text-slate-500">
                     Đang tải danh sách phiếu thanh toán...
                   </td>
                 </tr>
               ) : invoices.length === 0 ? (
                 <tr>
-                  <td colSpan={9} className="text-center py-12 text-gray-500">
+                  <td colSpan={9} className="text-center py-12 text-slate-500">
                     Chưa có phiếu thanh toán nào phù hợp với bộ lọc.
                   </td>
                 </tr>
@@ -306,18 +306,18 @@ export default function InvoicesListPage() {
                   const isFullyPaid = inv.balance === 0 && inv.total_amount > 0;
 
                   return (
-                    <tr key={inv.id} className="hover:bg-gray-800/20 transition">
+                    <tr key={inv.id} className="hover:bg-slate-100/20 transition">
                       <td className="px-5 py-4 font-mono font-bold text-xs whitespace-nowrap">
-                        <Link href={`/quanly/invoices/${inv.id}`} className="text-[#d4af37] hover:underline">
+                        <Link href={`/quanly/invoices/${inv.id}`} className="text-[#17624b] hover:underline">
                           {inv.invoice_number}
                         </Link>
                       </td>
 
-                      <td className="px-5 py-4 font-mono text-gray-400 text-xs whitespace-nowrap">
+                      <td className="px-5 py-4 font-mono text-slate-600 text-xs whitespace-nowrap">
                         {inv.case_number ? (
                           <Link
                             href={`/quanly/cases/${inv.case_id}`}
-                            className="text-gray-300 hover:text-white hover:underline"
+                            className="text-slate-700 hover:text-slate-900 hover:underline"
                           >
                             {inv.case_number}
                           </Link>
@@ -327,10 +327,10 @@ export default function InvoicesListPage() {
                       </td>
 
                       <td className="px-5 py-4">
-                        <div className="font-semibold text-white">{inv.customer.name}</div>
-                        <div className="text-[11px] text-gray-400 font-mono">{inv.customer.phone}</div>
+                        <div className="font-semibold text-slate-900">{inv.customer.name}</div>
+                        <div className="text-[11px] text-slate-600 font-mono">{inv.customer.phone}</div>
                         {inv.customer.company_name && (
-                          <div className="text-[10px] text-gray-500 truncate max-w-[160px]">
+                          <div className="text-[10px] text-slate-500 truncate max-w-[160px]">
                             🏢 {inv.customer.company_name}
                           </div>
                         )}
@@ -344,11 +344,11 @@ export default function InvoicesListPage() {
                         </span>
                       </td>
 
-                      <td className="px-5 py-4 font-mono tabular-nums font-bold text-white whitespace-nowrap">
+                      <td className="px-5 py-4 font-mono tabular-nums font-bold text-slate-900 whitespace-nowrap">
                         {formatMoney(inv.total_amount)}
                       </td>
 
-                      <td className="px-5 py-4 font-mono tabular-nums font-semibold text-emerald-400 whitespace-nowrap">
+                      <td className="px-5 py-4 font-mono tabular-nums font-semibold text-emerald-700 whitespace-nowrap">
                         {formatMoney(inv.paid_amount)}
                         {isFullyPaid && (
                           <span className="block text-[10px] text-emerald-500 font-normal">✓ Đã thu đủ</span>
@@ -357,20 +357,20 @@ export default function InvoicesListPage() {
 
                       <td className="px-5 py-4 font-mono tabular-nums font-bold whitespace-nowrap">
                         {inv.balance > 0 ? (
-                          <span className="text-amber-400">{formatMoney(inv.balance)}</span>
+                          <span className="text-amber-700">{formatMoney(inv.balance)}</span>
                         ) : (
-                          <span className="text-gray-500">0đ</span>
+                          <span className="text-slate-500">0đ</span>
                         )}
                       </td>
 
-                      <td className="px-5 py-4 text-gray-400 whitespace-nowrap">
+                      <td className="px-5 py-4 text-slate-600 whitespace-nowrap">
                         {formatDate(inv.issued_at || inv.created_at)}
                       </td>
 
                       <td className="px-5 py-4 text-right whitespace-nowrap">
                         <Link
                           href={`/quanly/invoices/${inv.id}`}
-                          className="inline-flex px-2.5 py-1.5 rounded-lg bg-gray-800 text-gray-200 hover:text-white hover:bg-gray-700 transition"
+                          className="inline-flex px-2.5 py-1.5 rounded-lg bg-slate-100 text-slate-800 hover:text-slate-900 hover:bg-slate-200 transition"
                         >
                           Xem / Thu tiền →
                         </Link>

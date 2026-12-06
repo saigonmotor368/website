@@ -19,11 +19,11 @@ interface QuoteListItem {
 }
 
 const statusBadges: Record<string, { label: string; bg: string; text: string }> = {
-  issued: { label: "Đã phát hành", bg: "bg-emerald-950/60", text: "text-emerald-400" },
-  draft: { label: "Bản nháp", bg: "bg-gray-800", text: "text-gray-300" },
-  accepted: { label: "Đã chấp nhận", bg: "bg-blue-950/60", text: "text-blue-400" },
-  rejected: { label: "Từ chối", bg: "bg-rose-950/60", text: "text-rose-400" },
-  expired: { label: "Hết hạn", bg: "bg-amber-950/60", text: "text-amber-400" },
+  issued: { label: "Đã phát hành", bg: "bg-emerald-50/60", text: "text-emerald-700" },
+  draft: { label: "Bản nháp", bg: "bg-slate-100", text: "text-slate-700" },
+  accepted: { label: "Đã chấp nhận", bg: "bg-blue-50/60", text: "text-blue-700" },
+  rejected: { label: "Từ chối", bg: "bg-rose-50/60", text: "text-rose-700" },
+  expired: { label: "Hết hạn", bg: "bg-amber-50/60", text: "text-amber-700" },
 };
 
 export default function QuanlyQuotesPage() {
@@ -139,14 +139,15 @@ export default function QuanlyQuotesPage() {
       {/* Header */}
       <div className="quanly-page-header">
         <div className="quanly-page-title-group">
-          <h1 className="text-xl sm:text-2xl font-bold text-white tracking-tight">
+          <h1 className="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">
             📝 Quản lý Báo giá Dịch vụ
           </h1>
-          <p className="text-gray-400 text-xs sm:text-sm mt-1">
+          <p className="text-slate-600 text-xs sm:text-sm mt-1">
             Lập, xem trước khổ A4, phát hành và theo dõi phản hồi của khách hàng.
           </p>
         </div>
-        <div className="quanly-action-bar quanly-action-bar-single">
+        <div className="quanly-action-bar">
+          <Link href="/quanly/quick-quote" className="quanly-btn-primary">Báo giá nhanh</Link>
           <Link href="/quanly/quotes/create" className="quanly-btn-gold">
             <span>+ Tạo Báo Giá Mới</span>
           </Link>
@@ -156,21 +157,21 @@ export default function QuanlyQuotesPage() {
       {/* Filter Toolbar */}
       <div className="quanly-card !p-3.5 sm:!p-4">
         <div className="flex flex-col sm:flex-row gap-3">
-          <div className="flex-1 flex items-center bg-[#0d1017] border border-gray-800 rounded-xl px-3 py-2.5 min-w-0">
-            <span className="text-gray-500 mr-2 shrink-0">🔍</span>
+          <div className="flex-1 flex items-center bg-white border border-slate-200 rounded-xl px-3 py-2.5 min-w-0">
+            <span className="text-slate-500 mr-2 shrink-0">🔍</span>
             <input
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Tìm theo số báo giá, tên khách, SĐT, biển số xe..."
-              className="bg-transparent w-full min-w-0 text-xs text-gray-200 placeholder-gray-500 focus:outline-none"
+              className="bg-transparent w-full min-w-0 text-xs text-slate-800 placeholder-gray-500 focus:outline-none"
             />
             {searchQuery && (
               <button
                 type="button"
                 onClick={() => setSearchQuery("")}
                 aria-label="Xóa từ khóa"
-                className="text-gray-500 hover:text-white text-xs shrink-0 pl-2"
+                className="text-slate-500 hover:text-slate-900 text-xs shrink-0 pl-2"
               >
                 ✕
               </button>
@@ -180,7 +181,7 @@ export default function QuanlyQuotesPage() {
           <select
             value={statusFilter}
             onChange={(e) => setStatusFilter(e.target.value)}
-            className="w-full sm:w-52 bg-[#0d1017] border border-gray-800 rounded-xl px-3 py-2.5 text-xs text-gray-200 focus:outline-none focus:border-[#d4af37]"
+            className="w-full sm:w-52 bg-white border border-slate-200 rounded-xl px-3 py-2.5 text-xs text-slate-800 focus:outline-none focus:border-[#238264]"
           >
             <option value="">Tất cả trạng thái</option>
             <option value="issued">Đã phát hành</option>
@@ -194,12 +195,12 @@ export default function QuanlyQuotesPage() {
       {/* Mobile Cards List */}
       <div className="space-y-3 md:hidden">
         {loading ? (
-          <div className="quanly-card text-center py-10 text-xs text-gray-500">
+          <div className="quanly-card text-center py-10 text-xs text-slate-500">
             Đang tải danh sách báo giá...
           </div>
         ) : loadError ? (
           <div className="quanly-card text-center py-8 space-y-3">
-            <div className="font-semibold text-rose-300 text-xs">{loadError}</div>
+            <div className="font-semibold text-rose-700 text-xs">{loadError}</div>
             <button
               type="button"
               onClick={() => void loadQuotes(statusFilter, searchQuery)}
@@ -209,7 +210,7 @@ export default function QuanlyQuotesPage() {
             </button>
           </div>
         ) : quotes.length === 0 ? (
-          <div className="quanly-card text-center py-10 text-xs text-gray-500">
+          <div className="quanly-card text-center py-10 text-xs text-slate-500">
             Chưa có báo giá nào phù hợp với bộ lọc.
           </div>
         ) : (
@@ -220,7 +221,7 @@ export default function QuanlyQuotesPage() {
                 <div className="flex items-start justify-between gap-2">
                   <Link
                     href={`/quanly/quotes/create?edit=${q.id}`}
-                    className="font-mono text-sm font-bold text-[#d4af37] hover:underline truncate"
+                    className="font-mono text-sm font-bold text-[#17624b] hover:underline truncate"
                   >
                     {q.quote_number}
                   </Link>
@@ -233,30 +234,30 @@ export default function QuanlyQuotesPage() {
 
                 <div className="flex items-start justify-between gap-3 text-xs">
                   <div className="min-w-0 flex-1">
-                    <div className="font-semibold text-white truncate">{q.customer_name}</div>
-                    <div className="text-[11px] text-gray-400 font-mono mt-0.5">{q.customer_phone}</div>
+                    <div className="font-semibold text-slate-900 truncate">{q.customer_name}</div>
+                    <div className="text-[11px] text-slate-600 font-mono mt-0.5">{q.customer_phone}</div>
                     {q.company_name && (
-                      <div className="text-[11px] text-purple-300 truncate mt-0.5">{q.company_name}</div>
+                      <div className="text-[11px] text-purple-700 truncate mt-0.5">{q.company_name}</div>
                     )}
                   </div>
                   <div className="text-right shrink-0">
-                    <div className="font-mono tabular-nums font-bold text-emerald-400 text-sm">
+                    <div className="font-mono tabular-nums font-bold text-emerald-700 text-sm">
                       {formatMoney(q.total_amount)}
                     </div>
-                    <div className="text-[10px] text-gray-500">
+                    <div className="text-[10px] text-slate-500">
                       {q.services_count} dịch vụ · {formatDate(q.created_at)}
                     </div>
                   </div>
                 </div>
 
-                <div className="text-[11px] text-gray-400 pt-2 border-t border-white/5 flex items-center justify-between gap-2">
+                <div className="text-[11px] text-slate-600 pt-2 border-t border-slate-200 flex items-center justify-between gap-2">
                   <span>Phương tiện:</span>
                   {q.vehicle_plate ? (
-                    <span className="font-mono px-2 py-0.5 rounded bg-black/40 border border-gray-700 text-gray-200">
+                    <span className="font-mono px-2 py-0.5 rounded bg-slate-100 border border-slate-300 text-slate-800">
                       {q.vehicle_plate}
                     </span>
                   ) : (
-                    <span className="text-gray-500 italic">Không có xe cụ thể</span>
+                    <span className="text-slate-500 italic">Không có xe cụ thể</span>
                   )}
                 </div>
 
@@ -281,7 +282,7 @@ export default function QuanlyQuotesPage() {
                         type="button"
                         disabled={updatingId === q.id}
                         onClick={() => handleUpdateStatus(q.id, "accepted")}
-                        className="quanly-btn-secondary !py-2 !text-xs !border-blue-800/50 !text-blue-300 disabled:opacity-50"
+                        className="quanly-btn-secondary !py-2 !text-xs !border-blue-800/50 !text-blue-700 disabled:opacity-50"
                       >
                         ✓ Chấp nhận
                       </button>
@@ -316,8 +317,8 @@ export default function QuanlyQuotesPage() {
       {/* Desktop Quotes Table */}
       <div className="quanly-card !p-0 overflow-hidden hidden md:block">
         <div className="quanly-table-scroll" tabIndex={0} role="region" aria-label="Danh sách báo giá">
-          <table className="w-full min-w-[900px] text-left text-sm text-gray-300">
-            <thead className="text-xs uppercase text-gray-500 bg-black/30 border-b border-gray-800">
+          <table className="w-full min-w-[900px] text-left text-sm text-slate-700">
+            <thead className="text-xs uppercase text-slate-500 bg-slate-50 border-b border-slate-200">
               <tr>
                 <th className="px-5 py-3.5 whitespace-nowrap">Mã báo giá</th>
                 <th className="px-5 py-3.5">Khách hàng</th>
@@ -328,21 +329,21 @@ export default function QuanlyQuotesPage() {
                 <th className="px-5 py-3.5 text-right whitespace-nowrap">Thao tác</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-gray-800/60">
+            <tbody className="divide-y divide-slate-200/60">
               {loading ? (
                 <tr>
-                  <td colSpan={7} className="text-center py-12 text-gray-500">
+                  <td colSpan={7} className="text-center py-12 text-slate-500">
                     Đang tải danh sách báo giá...
                   </td>
                 </tr>
               ) : loadError ? (
                 <tr>
                   <td colSpan={7} className="px-5 py-10 text-center">
-                    <div className="font-semibold text-rose-300">{loadError}</div>
+                    <div className="font-semibold text-rose-700">{loadError}</div>
                     <button
                       type="button"
                       onClick={() => void loadQuotes(statusFilter, searchQuery)}
-                      className="mt-3 rounded-lg border border-rose-500/30 px-3 py-1.5 text-xs text-rose-200 transition hover:bg-rose-500/10"
+                      className="mt-3 rounded-lg border border-rose-500/30 px-3 py-1.5 text-xs text-rose-700 transition hover:bg-rose-500/10"
                     >
                       Tải lại danh sách
                     </button>
@@ -350,7 +351,7 @@ export default function QuanlyQuotesPage() {
                 </tr>
               ) : quotes.length === 0 ? (
                 <tr>
-                  <td colSpan={7} className="text-center py-12 text-gray-500">
+                  <td colSpan={7} className="text-center py-12 text-slate-500">
                     Chưa có báo giá nào phù hợp với bộ lọc.
                   </td>
                 </tr>
@@ -362,7 +363,7 @@ export default function QuanlyQuotesPage() {
                       <td className="px-5 py-4 font-mono font-bold whitespace-nowrap">
                         <Link
                           href={`/quanly/quotes/create?edit=${q.id}`}
-                          className="inline-flex whitespace-nowrap rounded text-[#d4af37] underline-offset-4 transition hover:text-[#f1cf55] hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#d4af37]/70"
+                          className="inline-flex whitespace-nowrap rounded text-[#17624b] underline-offset-4 transition hover:text-[#f1cf55] hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#d4af37]/70"
                           title={`Mở chi tiết báo giá ${q.quote_number}`}
                           aria-label={`Mở chi tiết báo giá ${q.quote_number}`}
                         >
@@ -370,10 +371,10 @@ export default function QuanlyQuotesPage() {
                         </Link>
                       </td>
                       <td className="px-5 py-4">
-                        <div className="font-semibold text-white">{q.customer_name}</div>
-                        <div className="text-xs text-gray-400 font-mono">{q.customer_phone}</div>
+                        <div className="font-semibold text-slate-900">{q.customer_name}</div>
+                        <div className="text-xs text-slate-600 font-mono">{q.customer_phone}</div>
                         {q.company_name && (
-                          <div className="text-[11px] text-purple-300 truncate max-w-xs">
+                          <div className="text-[11px] text-purple-700 truncate max-w-xs">
                             {q.company_name}
                           </div>
                         )}
@@ -381,15 +382,15 @@ export default function QuanlyQuotesPage() {
                       <td className="px-5 py-4 text-xs">
                         {q.vehicle_plate ? (
                           <>
-                            <span className="inline-flex whitespace-nowrap font-mono px-2 py-0.5 rounded bg-black/40 border border-gray-700 text-gray-200">
+                            <span className="inline-flex whitespace-nowrap font-mono px-2 py-0.5 rounded bg-slate-100 border border-slate-300 text-slate-800">
                               {q.vehicle_plate}
                             </span>
                             {q.vehicle_desc && (
-                              <div className="text-gray-500 text-[11px] mt-0.5">{q.vehicle_desc}</div>
+                              <div className="text-slate-500 text-[11px] mt-0.5">{q.vehicle_desc}</div>
                             )}
                           </>
                         ) : (
-                          <span className="text-gray-500 italic">Không có xe cụ thể</span>
+                          <span className="text-slate-500 italic">Không có xe cụ thể</span>
                         )}
                       </td>
                       <td className="px-5 py-4 text-xs whitespace-nowrap">
@@ -399,13 +400,13 @@ export default function QuanlyQuotesPage() {
                           {badge.label}
                         </span>
                       </td>
-                      <td className="px-5 py-4 font-mono tabular-nums font-bold text-emerald-400 whitespace-nowrap">
+                      <td className="px-5 py-4 font-mono tabular-nums font-bold text-emerald-700 whitespace-nowrap">
                         {formatMoney(q.total_amount)}
-                        <div className="text-[10px] text-gray-500 font-normal">
+                        <div className="text-[10px] text-slate-500 font-normal">
                           {q.services_count} dịch vụ
                         </div>
                       </td>
-                      <td className="px-5 py-4 text-xs text-gray-400 whitespace-nowrap">
+                      <td className="px-5 py-4 text-xs text-slate-600 whitespace-nowrap">
                         {formatDate(q.created_at)}
                       </td>
                       <td className="px-5 py-4 text-right whitespace-nowrap">
@@ -413,7 +414,7 @@ export default function QuanlyQuotesPage() {
                           {q.case_id ? (
                             <Link
                               href={`/quanly/cases/${q.case_id}`}
-                              className="text-xs px-2.5 py-1.5 rounded bg-blue-950/60 border border-blue-800/40 text-blue-300 hover:bg-blue-900/60 flex items-center gap-1"
+                              className="text-xs px-2.5 py-1.5 rounded bg-blue-50/60 border border-blue-800/40 text-blue-700 hover:bg-blue-50/60 flex items-center gap-1"
                               title="Xem hồ sơ thực hiện liên kết"
                             >
                               📂 Hồ sơ
@@ -421,7 +422,7 @@ export default function QuanlyQuotesPage() {
                           ) : (
                             <Link
                               href={`/quanly/cases/create?quoteId=${q.id}`}
-                              className="text-xs px-2.5 py-1.5 rounded bg-teal-950/60 border border-teal-800/40 text-teal-300 hover:bg-teal-900/60"
+                              className="text-xs px-2.5 py-1.5 rounded bg-teal-50/60 border border-teal-800/40 text-teal-700 hover:bg-teal-50/60"
                               title="Chuyển báo giá này thành hồ sơ xử lý thực tế"
                             >
                               Lập hồ sơ →
@@ -434,7 +435,7 @@ export default function QuanlyQuotesPage() {
                                 type="button"
                                 disabled={updatingId === q.id}
                                 onClick={() => handleUpdateStatus(q.id, "accepted")}
-                                className="text-[11px] px-2.5 py-1.5 rounded bg-blue-950/40 border border-blue-800/40 text-blue-300 hover:bg-blue-900/60 disabled:opacity-50"
+                                className="text-[11px] px-2.5 py-1.5 rounded bg-blue-50/40 border border-blue-800/40 text-blue-700 hover:bg-blue-50/60 disabled:opacity-50"
                                 title="Đánh dấu khách hàng đã đồng ý"
                               >
                                 ✓ Chấp nhận
@@ -443,7 +444,7 @@ export default function QuanlyQuotesPage() {
                                 type="button"
                                 disabled={updatingId === q.id}
                                 onClick={() => handleUpdateStatus(q.id, "rejected")}
-                                className="text-[11px] px-2.5 py-1.5 rounded bg-rose-950/40 border border-rose-800/40 text-rose-300 hover:bg-rose-900/60 disabled:opacity-50"
+                                className="text-[11px] px-2.5 py-1.5 rounded bg-rose-50/40 border border-rose-800/40 text-rose-700 hover:bg-rose-50/60 disabled:opacity-50"
                                 title="Đánh dấu khách hàng từ chối"
                               >
                                 ✕ Từ chối
@@ -455,7 +456,7 @@ export default function QuanlyQuotesPage() {
                               type="button"
                               disabled={deletingId === q.id || Boolean(q.case_id)}
                               onClick={() => void handleDeleteRejectedQuote(q)}
-                              className="text-[11px] px-2.5 py-1.5 rounded bg-rose-950/40 border border-rose-800/40 text-rose-300 hover:bg-rose-900/60 disabled:cursor-not-allowed disabled:opacity-50"
+                              className="text-[11px] px-2.5 py-1.5 rounded bg-rose-50/40 border border-rose-800/40 text-rose-700 hover:bg-rose-50/60 disabled:cursor-not-allowed disabled:opacity-50"
                               title={q.case_id ? "Báo giá đã gắn với hồ sơ, không thể xóa" : "Xóa báo giá bị khách từ chối"}
                             >
                               {deletingId === q.id ? "Đang xóa..." : "🗑 Xóa"}

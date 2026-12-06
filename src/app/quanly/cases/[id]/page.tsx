@@ -537,7 +537,7 @@ export default function CaseDetailPage({ params }: { params: Promise<{ id: strin
 
   if (loading) {
     return (
-      <div className="quanly-content-container text-center py-24 text-gray-400">
+      <div className="quanly-content-container text-center py-24 text-slate-600">
         Đang tải thông tin hồ sơ...
       </div>
     );
@@ -546,7 +546,7 @@ export default function CaseDetailPage({ params }: { params: Promise<{ id: strin
   if (error || !caseData) {
     return (
       <div className="quanly-content-container py-12 text-center space-y-4">
-        <div className="text-red-400 text-sm">⚠️ {error || "Hồ sơ không tồn tại"}</div>
+        <div className="text-red-700 text-sm">⚠️ {error || "Hồ sơ không tồn tại"}</div>
         <Link href="/quanly/cases" className="quanly-btn-secondary inline-flex">
           ← Quay lại danh sách hồ sơ
         </Link>
@@ -568,32 +568,32 @@ export default function CaseDetailPage({ params }: { params: Promise<{ id: strin
           <div className="flex flex-wrap items-center gap-2">
             <Link
               href="/quanly/cases"
-              className="text-xs text-gray-300 hover:text-white px-2.5 py-1.5 rounded-lg bg-gray-900 border border-gray-800 inline-flex items-center"
+              className="text-xs text-slate-700 hover:text-slate-900 px-2.5 py-1.5 rounded-lg bg-slate-50 border border-slate-200 inline-flex items-center"
             >
               ← Danh sách hồ sơ
             </Link>
-            <span className="font-mono text-sm font-bold text-[#d4af37]">
+            <span className="font-mono text-sm font-bold text-[#17624b]">
               {caseData.case_number}
             </span>
             {caseData.is_locked && (
-              <span className="text-[11px] px-2 py-0.5 rounded bg-purple-950/60 text-purple-300 border border-purple-800/40">
+              <span className="text-[11px] px-2 py-0.5 rounded bg-purple-50/60 text-purple-700 border border-purple-800/40">
                 🔒 Đã khóa nghiệm thu
               </span>
             )}
           </div>
 
-          <h1 className="text-xl sm:text-2xl font-bold text-white tracking-tight mt-2.5 flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
+          <h1 className="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight mt-2.5 flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
             <span>{caseData.customer.name}</span>
-            <span className="text-xs font-normal text-gray-400 font-mono">
+            <span className="text-xs font-normal text-slate-600 font-mono">
               ({caseData.customer.phone})
             </span>
             {caseData.customer.company_name && (
-              <span className="text-xs text-amber-400 font-normal">
+              <span className="text-xs text-amber-700 font-normal">
                 · {caseData.customer.company_name}
               </span>
             )}
           </h1>
-          <p className="text-xs text-gray-400 mt-1">
+          <p className="text-xs text-slate-600 mt-1">
             Ngày tiếp nhận: {formatDate(caseData.received_at)} • Người phụ trách:{" "}
             {caseData.assigned_name || "Phạm Xuân Định"}
           </p>
@@ -631,7 +631,7 @@ export default function CaseDetailPage({ params }: { params: Promise<{ id: strin
             type="button"
             onClick={handleToggleLock}
             className={`quanly-btn-secondary ${
-              caseData.is_locked ? "!border-purple-700/60 !bg-purple-950/40 !text-purple-200" : ""
+              caseData.is_locked ? "!border-purple-700/60 !bg-purple-50/40 !text-purple-700" : ""
             }`}
             title="Khóa/Mở khóa số liệu nghiệm thu (Chỉ Owner)"
           >
@@ -641,49 +641,49 @@ export default function CaseDetailPage({ params }: { params: Promise<{ id: strin
       </div>
 
       {/* Stepper Pipeline */}
-      <div className="bg-[#121620] border border-gray-800 rounded-xl p-4">
+      <div className="bg-white border border-slate-200 rounded-xl p-4">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-0 text-xs">
           <div className="flex items-center gap-2.5">
             <span
               className={`w-6 h-6 shrink-0 rounded-full flex items-center justify-center font-bold text-xs ${
                 caseData.status === "new"
                   ? "bg-blue-500 text-black shadow-md shadow-blue-500/30"
-                  : "bg-gray-800 text-gray-400"
+                  : "bg-slate-100 text-slate-600"
               }`}
             >
               1
             </span>
-            <span className={caseData.status === "new" ? "text-blue-400 font-bold" : "text-gray-400"}>
+            <span className={caseData.status === "new" ? "text-blue-700 font-bold" : "text-slate-600"}>
               Mới tiếp nhận
             </span>
           </div>
-          <div className="hidden sm:block flex-1 h-0.5 mx-3 bg-gray-800" />
+          <div className="hidden sm:block flex-1 h-0.5 mx-3 bg-slate-100" />
           <div className="flex items-center gap-2.5">
             <span
               className={`w-6 h-6 shrink-0 rounded-full flex items-center justify-center font-bold text-xs ${
                 caseData.status === "processing"
                   ? "bg-amber-500 text-black shadow-md shadow-amber-500/30"
-                  : "bg-gray-800 text-gray-400"
+                  : "bg-slate-100 text-slate-600"
               }`}
             >
               2
             </span>
-            <span className={caseData.status === "processing" ? "text-amber-400 font-bold" : "text-gray-400"}>
+            <span className={caseData.status === "processing" ? "text-amber-700 font-bold" : "text-slate-600"}>
               Đang xử lý hồ sơ
             </span>
           </div>
-          <div className="hidden sm:block flex-1 h-0.5 mx-3 bg-gray-800" />
+          <div className="hidden sm:block flex-1 h-0.5 mx-3 bg-slate-100" />
           <div className="flex items-center gap-2.5">
             <span
               className={`w-6 h-6 shrink-0 rounded-full flex items-center justify-center font-bold text-xs ${
                 caseData.status === "completed"
                   ? "bg-emerald-500 text-black shadow-md shadow-emerald-500/30"
-                  : "bg-gray-800 text-gray-400"
+                  : "bg-slate-100 text-slate-600"
               }`}
             >
               3
             </span>
-            <span className={caseData.status === "completed" ? "text-emerald-400 font-bold" : "text-gray-400"}>
+            <span className={caseData.status === "completed" ? "text-emerald-700 font-bold" : "text-slate-600"}>
               Hoàn thành &amp; Nghiệm thu
             </span>
           </div>
@@ -693,16 +693,16 @@ export default function CaseDetailPage({ params }: { params: Promise<{ id: strin
       {/* 4 Financial KPI Summary Cards */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
         <div className="quanly-kpi-card">
-          <div className="text-[11px] text-gray-400">Giá báo ban đầu</div>
-          <div className="text-sm sm:text-base font-bold font-mono tabular-nums text-gray-300 mt-1">
+          <div className="text-[11px] text-slate-600">Giá báo ban đầu</div>
+          <div className="text-sm sm:text-base font-bold font-mono tabular-nums text-slate-700 mt-1">
             {formatMoney(caseData.estimated_amount)}
           </div>
-          <div className="text-[10px] text-gray-500 mt-0.5">Giá theo báo giá</div>
+          <div className="text-[10px] text-slate-500 mt-0.5">Giá theo báo giá</div>
         </div>
 
         <div className="quanly-kpi-card">
-          <div className="text-[11px] text-gray-400">Giá chốt nghiệm thu</div>
-          <div className="text-sm sm:text-base font-bold font-mono tabular-nums text-emerald-400 mt-1">
+          <div className="text-[11px] text-slate-600">Giá chốt nghiệm thu</div>
+          <div className="text-sm sm:text-base font-bold font-mono tabular-nums text-emerald-700 mt-1">
             {formatMoney(caseData.final_amount)}
           </div>
           <div className="text-[10px] text-emerald-500/80 mt-0.5">
@@ -711,16 +711,16 @@ export default function CaseDetailPage({ params }: { params: Promise<{ id: strin
         </div>
 
         <div className="quanly-kpi-card">
-          <div className="text-[11px] text-gray-400">Chi phí đã duyệt</div>
-          <div className="text-sm sm:text-base font-bold font-mono tabular-nums text-rose-400 mt-1">
+          <div className="text-[11px] text-slate-600">Chi phí đã duyệt</div>
+          <div className="text-sm sm:text-base font-bold font-mono tabular-nums text-rose-700 mt-1">
             {formatMoney(approvedCosts)}
           </div>
-          <div className="text-[10px] text-gray-500 mt-0.5">Lệ phí &amp; Công tác phí</div>
+          <div className="text-[10px] text-slate-500 mt-0.5">Lệ phí &amp; Công tác phí</div>
         </div>
 
         <div className="quanly-kpi-card">
-          <div className="text-[11px] text-gray-400">Lợi nhuận gộp ước tính</div>
-          <div className="text-sm sm:text-base font-bold font-mono tabular-nums text-[#d4af37] mt-1">
+          <div className="text-[11px] text-slate-600">Lợi nhuận gộp ước tính</div>
+          <div className="text-sm sm:text-base font-bold font-mono tabular-nums text-[#17624b] mt-1">
             {formatMoney(netEstimated)}
           </div>
           <div className="text-[10px] text-amber-500/80 mt-0.5">
@@ -730,7 +730,7 @@ export default function CaseDetailPage({ params }: { params: Promise<{ id: strin
       </div>
 
       {/* Tabs Navigation */}
-      <div className="border-b border-gray-800">
+      <div className="border-b border-slate-200">
         <div className="quanly-scroll-tabs" role="tablist" aria-label="Chi tiết hồ sơ">
           <button
             type="button"
@@ -741,7 +741,7 @@ export default function CaseDetailPage({ params }: { params: Promise<{ id: strin
               e.currentTarget.scrollIntoView({ block: "nearest", inline: "nearest" });
             }}
             className={`px-3.5 py-2.5 text-xs font-semibold transition ${
-              activeTab === "services" ? "text-[#d4af37]" : "text-gray-400 hover:text-white"
+              activeTab === "services" ? "text-[#17624b]" : "text-slate-600 hover:text-slate-900"
             }`}
           >
             📋 Dịch vụ &amp; Điều chỉnh giá ({caseData.items.length})
@@ -756,7 +756,7 @@ export default function CaseDetailPage({ params }: { params: Promise<{ id: strin
               e.currentTarget.scrollIntoView({ block: "nearest", inline: "nearest" });
             }}
             className={`px-3.5 py-2.5 text-xs font-semibold transition ${
-              activeTab === "documents" ? "text-[#d4af37]" : "text-gray-400 hover:text-white"
+              activeTab === "documents" ? "text-[#17624b]" : "text-slate-600 hover:text-slate-900"
             }`}
           >
             📑 Checklist Giấy tờ ({caseData.documents.filter((d) => d.status === "received").length}/
@@ -772,7 +772,7 @@ export default function CaseDetailPage({ params }: { params: Promise<{ id: strin
               e.currentTarget.scrollIntoView({ block: "nearest", inline: "nearest" });
             }}
             className={`px-3.5 py-2.5 text-xs font-semibold transition ${
-              activeTab === "costs" ? "text-[#d4af37]" : "text-gray-400 hover:text-white"
+              activeTab === "costs" ? "text-[#17624b]" : "text-slate-600 hover:text-slate-900"
             }`}
           >
             💰 Chi phí phát sinh ({caseData.costs?.length || 0})
@@ -787,7 +787,7 @@ export default function CaseDetailPage({ params }: { params: Promise<{ id: strin
               e.currentTarget.scrollIntoView({ block: "nearest", inline: "nearest" });
             }}
             className={`px-3.5 py-2.5 text-xs font-semibold transition ${
-              activeTab === "timeline" ? "text-[#d4af37]" : "text-gray-400 hover:text-white"
+              activeTab === "timeline" ? "text-[#17624b]" : "text-slate-600 hover:text-slate-900"
             }`}
           >
             ⏱ Nhật ký xử lý ({caseData.audit_logs?.length || 0})
@@ -804,25 +804,25 @@ export default function CaseDetailPage({ params }: { params: Promise<{ id: strin
               const isChanged = item.adjusted_price !== item.quoted_price;
               return (
                 <article key={item.id} className="quanly-mobile-card">
-                  <div className="font-semibold text-sm text-white">{item.service_name}</div>
-                  <div className="grid grid-cols-3 gap-2 text-xs pt-2 border-t border-white/5">
+                  <div className="font-semibold text-sm text-slate-900">{item.service_name}</div>
+                  <div className="grid grid-cols-3 gap-2 text-xs pt-2 border-t border-slate-200">
                     <div>
-                      <span className="text-[10px] text-gray-500 block">Giá báo</span>
-                      <span className="font-mono text-gray-300">{formatMoney(item.quoted_price)}</span>
+                      <span className="text-[10px] text-slate-500 block">Giá báo</span>
+                      <span className="font-mono text-slate-700">{formatMoney(item.quoted_price)}</span>
                     </div>
                     <div>
-                      <span className="text-[10px] text-gray-500 block">Điều chỉnh</span>
-                      <span className={`font-mono ${isChanged ? "text-amber-400 font-bold" : "text-gray-300"}`}>
+                      <span className="text-[10px] text-slate-500 block">Điều chỉnh</span>
+                      <span className={`font-mono ${isChanged ? "text-amber-700 font-bold" : "text-slate-700"}`}>
                         {formatMoney(item.adjusted_price)}
                       </span>
                     </div>
                     <div className="text-right">
-                      <span className="text-[10px] text-gray-500 block">SL {item.quantity} · Thành tiền</span>
-                      <span className="font-mono font-bold text-emerald-400">{formatMoney(item.final_price)}</span>
+                      <span className="text-[10px] text-slate-500 block">SL {item.quantity} · Thành tiền</span>
+                      <span className="font-mono font-bold text-emerald-700">{formatMoney(item.final_price)}</span>
                     </div>
                   </div>
                   {item.adjustment_reason && (
-                    <div className="text-[11px] text-gray-400 italic">Lý do: {item.adjustment_reason}</div>
+                    <div className="text-[11px] text-slate-600 italic">Lý do: {item.adjustment_reason}</div>
                   )}
                   <button
                     type="button"
@@ -845,8 +845,8 @@ export default function CaseDetailPage({ params }: { params: Promise<{ id: strin
           {/* Desktop Services Table */}
           <div className="quanly-card !p-0 overflow-hidden hidden md:block">
             <div className="quanly-table-scroll" tabIndex={0} role="region" aria-label="Bảng dịch vụ hồ sơ">
-              <table className="w-full min-w-[780px] text-left text-sm text-gray-300">
-                <thead className="text-xs uppercase text-gray-500 bg-black/40 border-b border-gray-800">
+              <table className="w-full min-w-[780px] text-left text-sm text-slate-700">
+                <thead className="text-xs uppercase text-slate-500 bg-slate-100 border-b border-slate-200">
                   <tr>
                     <th className="px-5 py-3">Tên dịch vụ</th>
                     <th className="px-5 py-3 font-mono whitespace-nowrap">Giá báo ban đầu</th>
@@ -857,25 +857,25 @@ export default function CaseDetailPage({ params }: { params: Promise<{ id: strin
                     <th className="px-5 py-3 text-right whitespace-nowrap">Thao tác</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-gray-800/60 text-xs">
+                <tbody className="divide-y divide-slate-200/60 text-xs">
                   {caseData.items.map((item) => {
                     const isChanged = item.adjusted_price !== item.quoted_price;
                     return (
-                      <tr key={item.id} className="hover:bg-gray-800/20">
-                        <td className="px-5 py-3.5 font-medium text-white">{item.service_name}</td>
-                        <td className="px-5 py-3.5 font-mono text-gray-400 whitespace-nowrap">
+                      <tr key={item.id} className="hover:bg-slate-100/20">
+                        <td className="px-5 py-3.5 font-medium text-slate-900">{item.service_name}</td>
+                        <td className="px-5 py-3.5 font-mono text-slate-600 whitespace-nowrap">
                           {formatMoney(item.quoted_price)}
                         </td>
                         <td className="px-5 py-3.5 font-mono whitespace-nowrap">
-                          <span className={isChanged ? "text-amber-400 font-bold" : "text-gray-300"}>
+                          <span className={isChanged ? "text-amber-700 font-bold" : "text-slate-700"}>
                             {formatMoney(item.adjusted_price)}
                           </span>
                         </td>
                         <td className="px-5 py-3.5 text-center font-mono">{item.quantity}</td>
-                        <td className="px-5 py-3.5 font-mono font-bold text-emerald-400 whitespace-nowrap">
+                        <td className="px-5 py-3.5 font-mono font-bold text-emerald-700 whitespace-nowrap">
                           {formatMoney(item.final_price)}
                         </td>
-                        <td className="px-5 py-3.5 text-gray-400 italic">
+                        <td className="px-5 py-3.5 text-slate-600 italic">
                           {item.adjustment_reason || "-"}
                         </td>
                         <td className="px-5 py-3.5 text-right whitespace-nowrap">
@@ -888,7 +888,7 @@ export default function CaseDetailPage({ params }: { params: Promise<{ id: strin
                               setNewAdjustmentReason(item.adjustment_reason || "");
                               setAdjustModalOpen(true);
                             }}
-                            className="px-2.5 py-1.5 rounded bg-gray-800 text-gray-300 hover:text-white hover:bg-gray-700 disabled:opacity-40 text-xs"
+                            className="px-2.5 py-1.5 rounded bg-slate-100 text-slate-700 hover:text-slate-900 hover:bg-slate-200 disabled:opacity-40 text-xs"
                           >
                             Điều chỉnh giá
                           </button>
@@ -903,12 +903,12 @@ export default function CaseDetailPage({ params }: { params: Promise<{ id: strin
 
           {/* Vehicle summary card */}
           <div className="quanly-card">
-            <div className="quanly-section-head mb-3 border-b border-gray-800/60 pb-3">
+            <div className="quanly-section-head mb-3 border-b border-slate-200/60 pb-3">
               <div>
-                <h3 className="text-xs font-bold uppercase text-gray-300 flex items-center gap-2">
+                <h3 className="text-xs font-bold uppercase text-slate-700 flex items-center gap-2">
                   <span>🚗</span> Phương tiện xử lý trong hồ sơ
                 </h3>
-                <p className="text-[11px] text-gray-400 mt-0.5">
+                <p className="text-[11px] text-slate-600 mt-0.5">
                   Dữ liệu xe chính thức phục vụ sang tên / rút hồ sơ / đổi biển
                 </p>
               </div>
@@ -916,65 +916,65 @@ export default function CaseDetailPage({ params }: { params: Promise<{ id: strin
                 type="button"
                 disabled={caseData.is_locked}
                 onClick={handleOpenOcrModal}
-                className="quanly-btn-secondary w-full sm:w-auto text-xs hover:border-[#d4af37] disabled:opacity-40"
+                className="quanly-btn-secondary w-full sm:w-auto text-xs hover:border-[#238264] disabled:opacity-40"
               >
                 <span>📸</span> Quét Cà vẹt AI / Cập nhật xe
               </button>
             </div>
 
             {primaryVehicle && (primaryVehicle.license_plate || primaryVehicle.owner_name || primaryVehicle.brand) ? (
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 text-xs text-gray-300">
-                <div className="p-2.5 bg-black/40 border border-gray-800/80 rounded-lg">
-                  <span className="text-[10px] text-gray-400 block mb-0.5">Biển số xe:</span>
-                  <span className="font-mono font-bold text-white bg-gray-900 px-2 py-0.5 rounded border border-gray-700 inline-block">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 text-xs text-slate-700">
+                <div className="p-2.5 bg-slate-100 border border-slate-200/80 rounded-lg">
+                  <span className="text-[10px] text-slate-600 block mb-0.5">Biển số xe:</span>
+                  <span className="font-mono font-bold text-slate-900 bg-slate-50 px-2 py-0.5 rounded border border-slate-300 inline-block">
                     {primaryVehicle.license_plate || "Chưa có"}
                   </span>
                 </div>
 
-                <div className="p-2.5 bg-black/40 border border-gray-800/80 rounded-lg">
-                  <span className="text-[10px] text-gray-400 block mb-0.5">Chủ xe trên Cà vẹt:</span>
-                  <span className="font-semibold text-white">{primaryVehicle.owner_name || "Chưa có"}</span>
+                <div className="p-2.5 bg-slate-100 border border-slate-200/80 rounded-lg">
+                  <span className="text-[10px] text-slate-600 block mb-0.5">Chủ xe trên Cà vẹt:</span>
+                  <span className="font-semibold text-slate-900">{primaryVehicle.owner_name || "Chưa có"}</span>
                 </div>
 
-                <div className="p-2.5 bg-black/40 border border-gray-800/80 rounded-lg">
-                  <span className="text-[10px] text-gray-400 block mb-0.5">Nhãn hiệu / Dòng xe:</span>
-                  <span className="text-white font-medium">
+                <div className="p-2.5 bg-slate-100 border border-slate-200/80 rounded-lg">
+                  <span className="text-[10px] text-slate-600 block mb-0.5">Nhãn hiệu / Dòng xe:</span>
+                  <span className="text-slate-900 font-medium">
                     {primaryVehicle.brand || ""} {primaryVehicle.model || ""}
                   </span>
                 </div>
 
                 {primaryVehicle.chassis_number && (
-                  <div className="p-2.5 bg-black/40 border border-gray-800/80 rounded-lg">
-                    <span className="text-[10px] text-gray-400 block mb-0.5">Số khung:</span>
-                    <span className="font-mono text-gray-200 break-all">{primaryVehicle.chassis_number}</span>
+                  <div className="p-2.5 bg-slate-100 border border-slate-200/80 rounded-lg">
+                    <span className="text-[10px] text-slate-600 block mb-0.5">Số khung:</span>
+                    <span className="font-mono text-slate-800 break-all">{primaryVehicle.chassis_number}</span>
                   </div>
                 )}
 
                 {primaryVehicle.engine_number && (
-                  <div className="p-2.5 bg-black/40 border border-gray-800/80 rounded-lg">
-                    <span className="text-[10px] text-gray-400 block mb-0.5">Số máy:</span>
-                    <span className="font-mono text-gray-200 break-all">{primaryVehicle.engine_number}</span>
+                  <div className="p-2.5 bg-slate-100 border border-slate-200/80 rounded-lg">
+                    <span className="text-[10px] text-slate-600 block mb-0.5">Số máy:</span>
+                    <span className="font-mono text-slate-800 break-all">{primaryVehicle.engine_number}</span>
                   </div>
                 )}
 
                 {primaryVehicle.address && (
-                  <div className="p-2.5 bg-black/40 border border-gray-800/80 rounded-lg sm:col-span-2 lg:col-span-3">
-                    <span className="text-[10px] text-gray-400 block mb-0.5">Địa chỉ đăng ký:</span>
-                    <span className="text-gray-200">{primaryVehicle.address}</span>
+                  <div className="p-2.5 bg-slate-100 border border-slate-200/80 rounded-lg sm:col-span-2 lg:col-span-3">
+                    <span className="text-[10px] text-slate-600 block mb-0.5">Địa chỉ đăng ký:</span>
+                    <span className="text-slate-800">{primaryVehicle.address}</span>
                   </div>
                 )}
 
                 {primaryVehicle.fleet_description && (
-                  <div className="p-2.5 bg-black/40 border border-gray-800/80 rounded-lg sm:col-span-2">
-                    <span className="text-[10px] text-amber-400 block mb-0.5">Hồ sơ đội xe:</span>
-                    <span className="text-amber-200">
+                  <div className="p-2.5 bg-slate-100 border border-slate-200/80 rounded-lg sm:col-span-2">
+                    <span className="text-[10px] text-amber-700 block mb-0.5">Hồ sơ đội xe:</span>
+                    <span className="text-amber-700">
                       {primaryVehicle.fleet_description} ({primaryVehicle.vehicle_count} xe)
                     </span>
                   </div>
                 )}
               </div>
             ) : (
-              <div className="text-xs text-gray-500 py-3 italic">
+              <div className="text-xs text-slate-500 py-3 italic">
                 Chưa có thông tin xe. Bấm nút phía trên để tải ảnh Cà vẹt quét tự động bằng AI hoặc nhập tay.
               </div>
             )}
@@ -988,8 +988,8 @@ export default function CaseDetailPage({ params }: { params: Promise<{ id: strin
           <div className="quanly-card space-y-4">
             <div className="quanly-section-head">
               <div>
-                <h3 className="text-sm font-bold text-white">📑 Danh mục Giấy tờ bàn giao</h3>
-                <p className="text-[11px] text-gray-400 mt-0.5">
+                <h3 className="text-sm font-bold text-slate-900">📑 Danh mục Giấy tờ bàn giao</h3>
+                <p className="text-[11px] text-slate-600 mt-0.5">
                   Chọn trạng thái nhanh hoặc thêm giấy tờ từ danh mục chuẩn / nhập tay
                 </p>
               </div>
@@ -997,14 +997,14 @@ export default function CaseDetailPage({ params }: { params: Promise<{ id: strin
 
             {/* Catalog Dropdown + Manual Add Controls */}
             {!caseData.is_locked && (
-              <div className="space-y-3 border-y border-white/5 py-3">
+              <div className="space-y-3 border-y border-slate-200 py-3">
                 <div className="flex flex-col sm:flex-row gap-2">
                   <select
                     aria-label="Chọn giấy tờ cần thêm vào hồ sơ"
                     value={selectedDocCatalogId}
                     onChange={(e) => setSelectedDocCatalogId(e.target.value)}
                     disabled={docSaving}
-                    className="w-full sm:flex-1 min-w-0 bg-[#0d1017] border border-gray-800 rounded-lg px-3 py-2 text-xs text-gray-200 focus:outline-none focus:border-[#d4af37]"
+                    className="w-full sm:flex-1 min-w-0 bg-white border border-slate-200 rounded-lg px-3 py-2 text-xs text-slate-800 focus:outline-none focus:border-[#238264]"
                   >
                     <option value="">-- Chọn giấy tờ từ danh mục chuẩn --</option>
                     {STANDARD_DOCUMENT_CATALOG.map((item) => {
@@ -1049,9 +1049,9 @@ export default function CaseDetailPage({ params }: { params: Promise<{ id: strin
                 {selectedDocCatalogId === CUSTOM_DOCUMENT_OPTION && (
                   <form
                     onSubmit={handleAddDocument}
-                    className="rounded-xl border border-[#d4af37]/35 bg-[#d4af37]/5 p-3 space-y-2.5"
+                    className="rounded-xl border border-[#238264]/35 bg-[#dceee4]/5 p-3 space-y-2.5"
                   >
-                    <div className="text-[11px] font-bold text-[#e8c766]">
+                    <div className="text-[11px] font-bold text-[#114c3a]">
                       Thêm giấy tờ nhập tay (ngoài danh mục)
                     </div>
                     <input
@@ -1062,7 +1062,7 @@ export default function CaseDetailPage({ params }: { params: Promise<{ id: strin
                       value={customDocName}
                       onChange={(e) => setCustomDocName(e.target.value)}
                       placeholder="Nhập tên giấy tờ cần thu..."
-                      className="w-full bg-[#0d1017] border border-gray-700 rounded-lg px-3 py-2 text-xs text-white focus:outline-none focus:border-[#d4af37]"
+                      className="w-full bg-white border border-slate-300 rounded-lg px-3 py-2 text-xs text-slate-900 focus:outline-none focus:border-[#238264]"
                     />
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                       <input
@@ -1070,14 +1070,14 @@ export default function CaseDetailPage({ params }: { params: Promise<{ id: strin
                         value={customDocNote}
                         onChange={(e) => setCustomDocNote(e.target.value)}
                         placeholder="Ghi chú (bản gốc / công chứng...)"
-                        className="w-full bg-[#0d1017] border border-gray-800 rounded-lg px-3 py-2 text-xs text-gray-200 focus:outline-none focus:border-[#d4af37]"
+                        className="w-full bg-white border border-slate-200 rounded-lg px-3 py-2 text-xs text-slate-800 focus:outline-none focus:border-[#238264]"
                       />
                       <select
                         value={customDocStatus}
                         onChange={(e) =>
                           setCustomDocStatus(e.target.value as "required" | "received" | "missing")
                         }
-                        className="w-full bg-[#0d1017] border border-gray-800 rounded-lg px-3 py-2 text-xs text-gray-200 focus:outline-none focus:border-[#d4af37]"
+                        className="w-full bg-white border border-slate-200 rounded-lg px-3 py-2 text-xs text-slate-800 focus:outline-none focus:border-[#238264]"
                       >
                         <option value="required">Trạng thái: Cần thu</option>
                         <option value="received">Trạng thái: Đã nhận</option>
@@ -1111,34 +1111,34 @@ export default function CaseDetailPage({ params }: { params: Promise<{ id: strin
 
             <div className="space-y-3">
               {caseData.documents.length === 0 ? (
-                <div className="text-center py-6 text-xs text-gray-500">
+                <div className="text-center py-6 text-xs text-slate-500">
                   Chưa có giấy tờ nào trong checklist. Hãy chọn từ danh mục hoặc nhập tay ở trên.
                 </div>
               ) : (
                 caseData.documents.map((doc) => (
                   <div
                     key={doc.id}
-                    className="p-3.5 bg-black/40 border border-gray-800 rounded-xl flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+                    className="p-3.5 bg-slate-100 border border-slate-200 rounded-xl flex flex-col sm:flex-row sm:items-center justify-between gap-3"
                   >
                     <div className="min-w-0 flex-1">
-                      <div className="font-semibold text-white text-xs flex flex-wrap items-center gap-2">
+                      <div className="font-semibold text-slate-900 text-xs flex flex-wrap items-center gap-2">
                         <span>{doc.document_name}</span>
                         {doc.status === "received" && (
-                          <span className="text-[10px] px-2 py-0.5 rounded bg-emerald-950/60 text-emerald-300 border border-emerald-800/40 whitespace-nowrap">
+                          <span className="text-[10px] px-2 py-0.5 rounded bg-emerald-50/60 text-emerald-700 border border-emerald-800/40 whitespace-nowrap">
                             ✓ Đã nhận
                           </span>
                         )}
                         {doc.status === "missing" && (
-                          <span className="text-[10px] px-2 py-0.5 rounded bg-rose-950/60 text-rose-300 border border-rose-800/40 whitespace-nowrap">
+                          <span className="text-[10px] px-2 py-0.5 rounded bg-rose-50/60 text-rose-700 border border-rose-800/40 whitespace-nowrap">
                             ⚠️ Thiếu/Bổ sung sau
                           </span>
                         )}
                       </div>
                       {doc.note && (
-                        <div className="text-[11px] text-gray-400 mt-1 italic">Ghi chú: {doc.note}</div>
+                        <div className="text-[11px] text-slate-600 mt-1 italic">Ghi chú: {doc.note}</div>
                       )}
                       {doc.verified_by && (
-                        <div className="text-[10px] text-gray-500 mt-0.5">
+                        <div className="text-[10px] text-slate-500 mt-0.5">
                           Xác nhận bởi {doc.verified_by} lúc {formatDate(doc.verified_at)}
                         </div>
                       )}
@@ -1153,7 +1153,7 @@ export default function CaseDetailPage({ params }: { params: Promise<{ id: strin
                           className={`min-h-[38px] sm:min-h-0 px-2.5 py-1.5 rounded-lg text-xs transition ${
                             doc.status === "received"
                               ? "bg-emerald-600 text-white font-bold"
-                              : "bg-gray-800 text-gray-300 hover:text-white"
+                              : "bg-slate-100 text-slate-700 hover:text-slate-900"
                           }`}
                         >
                           Đã nhận
@@ -1165,7 +1165,7 @@ export default function CaseDetailPage({ params }: { params: Promise<{ id: strin
                           className={`min-h-[38px] sm:min-h-0 px-2.5 py-1.5 rounded-lg text-xs transition ${
                             doc.status === "missing"
                               ? "bg-rose-600 text-white font-bold"
-                              : "bg-gray-800 text-gray-300 hover:text-white"
+                              : "bg-slate-100 text-slate-700 hover:text-slate-900"
                           }`}
                         >
                           Bổ sung sau
@@ -1177,7 +1177,7 @@ export default function CaseDetailPage({ params }: { params: Promise<{ id: strin
                           className={`min-h-[38px] sm:min-h-0 px-2.5 py-1.5 rounded-lg text-xs transition ${
                             doc.status === "required"
                               ? "bg-amber-600 text-white font-bold"
-                              : "bg-gray-800 text-gray-300 hover:text-white"
+                              : "bg-slate-100 text-slate-700 hover:text-slate-900"
                           }`}
                         >
                           Cần thu
@@ -1189,7 +1189,7 @@ export default function CaseDetailPage({ params }: { params: Promise<{ id: strin
                           disabled={docSaving}
                           onClick={() => void handleDeleteDocument(doc.id, doc.document_name)}
                           aria-label={`Xóa ${doc.document_name}`}
-                          className="min-w-[36px] min-h-[36px] sm:min-w-[30px] sm:min-h-[30px] grid place-items-center rounded-lg border border-gray-800 bg-gray-900/70 text-gray-400 hover:text-rose-400 hover:border-rose-800/60 shrink-0 text-xs"
+                          className="min-w-[36px] min-h-[36px] sm:min-w-[30px] sm:min-h-[30px] grid place-items-center rounded-lg border border-slate-200 bg-slate-50/70 text-slate-600 hover:text-rose-700 hover:border-rose-800/60 shrink-0 text-xs"
                         >
                           ✕
                         </button>
@@ -1207,7 +1207,7 @@ export default function CaseDetailPage({ params }: { params: Promise<{ id: strin
       {activeTab === "costs" && (
         <div className="space-y-4">
           <div className="quanly-section-head">
-            <h3 className="text-sm font-bold text-white">💰 Chi phí thực hiện dịch vụ</h3>
+            <h3 className="text-sm font-bold text-slate-900">💰 Chi phí thực hiện dịch vụ</h3>
             <button
               type="button"
               disabled={caseData.is_locked}
@@ -1221,7 +1221,7 @@ export default function CaseDetailPage({ params }: { params: Promise<{ id: strin
           {/* Mobile Cost Cards */}
           <div className="space-y-3 md:hidden">
             {!caseData.costs || caseData.costs.length === 0 ? (
-              <div className="quanly-card text-center py-8 text-xs text-gray-500">
+              <div className="quanly-card text-center py-8 text-xs text-slate-500">
                 Chưa phát sinh chi phí nào cho hồ sơ này.
               </div>
             ) : (
@@ -1229,24 +1229,24 @@ export default function CaseDetailPage({ params }: { params: Promise<{ id: strin
                 <article key={c.id} className="quanly-mobile-card">
                   <div className="flex items-start justify-between gap-2">
                     <div className="min-w-0">
-                      <span className="text-[11px] text-gray-400">{c.cost_group}</span>
-                      <div className="font-semibold text-sm text-white mt-0.5">{c.description}</div>
+                      <span className="text-[11px] text-slate-600">{c.cost_group}</span>
+                      <div className="font-semibold text-sm text-slate-900 mt-0.5">{c.description}</div>
                     </div>
                     <span
                       className={`shrink-0 px-2 py-0.5 rounded text-[10px] font-semibold whitespace-nowrap ${
                         c.status === "approved"
-                          ? "bg-emerald-950/60 text-emerald-300 border border-emerald-800/40"
+                          ? "bg-emerald-50/60 text-emerald-700 border border-emerald-800/40"
                           : c.status === "rejected"
-                          ? "bg-rose-950/60 text-rose-300 border border-rose-800/40"
-                          : "bg-amber-950/60 text-amber-300 border border-amber-800/40"
+                          ? "bg-rose-50/60 text-rose-700 border border-rose-800/40"
+                          : "bg-amber-50/60 text-amber-700 border border-amber-800/40"
                       }`}
                     >
                       {c.status === "approved" ? "✓ Đã duyệt" : c.status === "rejected" ? "✕ Từ chối" : "Bản nháp"}
                     </span>
                   </div>
-                  <div className="flex items-center justify-between text-xs pt-2 border-t border-white/5">
-                    <span className="text-gray-400">{c.incurred_date}</span>
-                    <span className="font-mono font-bold text-rose-400 text-sm">{formatMoney(c.amount)}</span>
+                  <div className="flex items-center justify-between text-xs pt-2 border-t border-slate-200">
+                    <span className="text-slate-600">{c.incurred_date}</span>
+                    <span className="font-mono font-bold text-rose-700 text-sm">{formatMoney(c.amount)}</span>
                   </div>
                   {c.status !== "approved" && (
                     <div className="quanly-action-bar pt-1">
@@ -1276,8 +1276,8 @@ export default function CaseDetailPage({ params }: { params: Promise<{ id: strin
           {/* Desktop Cost Table */}
           <div className="quanly-card !p-0 overflow-hidden hidden md:block">
             <div className="quanly-table-scroll" tabIndex={0} role="region" aria-label="Bảng chi phí phát sinh">
-              <table className="w-full min-w-[780px] text-left text-sm text-gray-300">
-                <thead className="text-xs uppercase text-gray-500 bg-black/40 border-b border-gray-800">
+              <table className="w-full min-w-[780px] text-left text-sm text-slate-700">
+                <thead className="text-xs uppercase text-slate-500 bg-slate-100 border-b border-slate-200">
                   <tr>
                     <th className="px-5 py-3">Nhóm chi phí</th>
                     <th className="px-5 py-3">Mô tả</th>
@@ -1288,30 +1288,30 @@ export default function CaseDetailPage({ params }: { params: Promise<{ id: strin
                     <th className="px-5 py-3 text-right whitespace-nowrap">Duyệt</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-gray-800/60 text-xs">
+                <tbody className="divide-y divide-slate-200/60 text-xs">
                   {!caseData.costs || caseData.costs.length === 0 ? (
                     <tr>
-                      <td colSpan={7} className="text-center py-8 text-gray-500">
+                      <td colSpan={7} className="text-center py-8 text-slate-500">
                         Chưa phát sinh chi phí nào cho hồ sơ này.
                       </td>
                     </tr>
                   ) : (
                     caseData.costs.map((c) => (
-                      <tr key={c.id} className="hover:bg-gray-800/20">
-                        <td className="px-5 py-3.5 text-gray-400 whitespace-nowrap">{c.cost_group}</td>
-                        <td className="px-5 py-3.5 font-medium text-white">{c.description}</td>
-                        <td className="px-5 py-3.5 font-mono font-bold text-rose-400 whitespace-nowrap">
+                      <tr key={c.id} className="hover:bg-slate-100/20">
+                        <td className="px-5 py-3.5 text-slate-600 whitespace-nowrap">{c.cost_group}</td>
+                        <td className="px-5 py-3.5 font-medium text-slate-900">{c.description}</td>
+                        <td className="px-5 py-3.5 font-mono font-bold text-rose-700 whitespace-nowrap">
                           {formatMoney(c.amount)}
                         </td>
-                        <td className="px-5 py-3.5 text-gray-400 whitespace-nowrap">{c.incurred_date}</td>
+                        <td className="px-5 py-3.5 text-slate-600 whitespace-nowrap">{c.incurred_date}</td>
                         <td className="px-5 py-3.5 whitespace-nowrap">
                           <span
                             className={`px-2 py-0.5 rounded text-[10px] font-semibold ${
                               c.status === "approved"
-                                ? "bg-emerald-950/60 text-emerald-300 border border-emerald-800/40"
+                                ? "bg-emerald-50/60 text-emerald-700 border border-emerald-800/40"
                                 : c.status === "rejected"
-                                ? "bg-rose-950/60 text-rose-300 border border-rose-800/40"
-                                : "bg-amber-950/60 text-amber-300 border border-amber-800/40"
+                                ? "bg-rose-50/60 text-rose-700 border border-rose-800/40"
+                                : "bg-amber-50/60 text-amber-700 border border-amber-800/40"
                             }`}
                           >
                             {c.status === "approved"
@@ -1321,7 +1321,7 @@ export default function CaseDetailPage({ params }: { params: Promise<{ id: strin
                               : "Bản nháp"}
                           </span>
                         </td>
-                        <td className="px-5 py-3.5 text-gray-400 text-[11px]">
+                        <td className="px-5 py-3.5 text-slate-600 text-[11px]">
                           <div>Nhập: {c.submitted_by || "Nhân viên"}</div>
                           {c.approved_by && <div>Duyệt: {c.approved_by}</div>}
                         </td>
@@ -1332,7 +1332,7 @@ export default function CaseDetailPage({ params }: { params: Promise<{ id: strin
                                 type="button"
                                 disabled={caseData.is_locked}
                                 onClick={() => handleApproveCost(c.id, "approved")}
-                                className="px-2.5 py-1 bg-emerald-950/60 border border-emerald-800/40 text-emerald-300 rounded text-[11px] hover:bg-emerald-900/60"
+                                className="px-2.5 py-1 bg-emerald-50/60 border border-emerald-800/40 text-emerald-700 rounded text-[11px] hover:bg-emerald-50/60"
                               >
                                 Duyệt
                               </button>
@@ -1340,7 +1340,7 @@ export default function CaseDetailPage({ params }: { params: Promise<{ id: strin
                                 type="button"
                                 disabled={caseData.is_locked}
                                 onClick={() => handleApproveCost(c.id, "rejected")}
-                                className="px-2.5 py-1 bg-rose-950/60 border border-rose-800/40 text-rose-300 rounded text-[11px] hover:bg-rose-900/60"
+                                className="px-2.5 py-1 bg-rose-50/60 border border-rose-800/40 text-rose-700 rounded text-[11px] hover:bg-rose-50/60"
                               >
                                 Hủy
                               </button>
@@ -1360,20 +1360,20 @@ export default function CaseDetailPage({ params }: { params: Promise<{ id: strin
       {/* TAB 4: Timeline / Audit logs */}
       {activeTab === "timeline" && (
         <div className="quanly-card space-y-4">
-          <h3 className="text-sm font-bold text-white mb-2">⏱ Lịch sử Thao tác &amp; Nhật ký Xử lý</h3>
+          <h3 className="text-sm font-bold text-slate-900 mb-2">⏱ Lịch sử Thao tác &amp; Nhật ký Xử lý</h3>
           <div className="space-y-3">
             {caseData.audit_logs?.map((log) => (
               <div
                 key={log.id}
-                className="p-3 bg-black/40 border border-gray-800 rounded-lg flex flex-col sm:flex-row sm:items-start justify-between gap-1.5 sm:gap-4 text-xs"
+                className="p-3 bg-slate-100 border border-slate-200 rounded-lg flex flex-col sm:flex-row sm:items-start justify-between gap-1.5 sm:gap-4 text-xs"
               >
                 <div className="min-w-0">
-                  <div className="font-semibold text-white">{log.details || log.action}</div>
-                  <div className="text-[10px] text-gray-500 mt-1">
-                    Thực hiện bởi: <span className="text-gray-300">{log.actor_name}</span>
+                  <div className="font-semibold text-slate-900">{log.details || log.action}</div>
+                  <div className="text-[10px] text-slate-500 mt-1">
+                    Thực hiện bởi: <span className="text-slate-700">{log.actor_name}</span>
                   </div>
                 </div>
-                <div className="text-[10px] text-gray-500 font-mono whitespace-nowrap shrink-0">
+                <div className="text-[10px] text-slate-500 font-mono whitespace-nowrap shrink-0">
                   {formatDate(log.timestamp)}
                 </div>
               </div>
@@ -1387,40 +1387,40 @@ export default function CaseDetailPage({ params }: { params: Promise<{ id: strin
         <div className="fixed inset-0 bg-black/75 backdrop-blur-sm z-50 flex items-center justify-center p-4">
           <form
             onSubmit={handleSaveAdjustment}
-            className="bg-[#121620] border border-gray-800 rounded-2xl max-w-md w-full p-5 sm:p-6 space-y-4 shadow-2xl max-h-[90dvh] overflow-y-auto"
+            className="bg-white border border-slate-200 rounded-2xl max-w-md w-full p-5 sm:p-6 space-y-4 shadow-2xl max-h-[90dvh] overflow-y-auto"
           >
-            <h3 className="text-base font-bold text-white">⚙️ Điều chỉnh Đơn giá Dịch vụ</h3>
-            <p className="text-xs text-gray-400">
+            <h3 className="text-base font-bold text-slate-900">⚙️ Điều chỉnh Đơn giá Dịch vụ</h3>
+            <p className="text-xs text-slate-600">
               Quy tắc hệ thống: Khi giá điều chỉnh khác giá báo ban đầu, bắt buộc ghi rõ lý do để lưu vết kiểm toán.
             </p>
 
             {adjustError && (
-              <div role="alert" className="p-2.5 bg-red-950/40 border border-red-800/60 rounded-lg text-xs text-red-300">
+              <div role="alert" className="p-2.5 bg-red-50/40 border border-red-800/60 rounded-lg text-xs text-red-700">
                 ⚠️ {adjustError}
               </div>
             )}
 
             <div>
-              <label className="block text-xs text-gray-300 mb-1">Đơn giá mới (VNĐ) *</label>
+              <label className="block text-xs text-slate-700 mb-1">Đơn giá mới (VNĐ) *</label>
               <input
                 type="number"
                 min={0}
                 required
                 value={newAdjustedPrice}
                 onChange={(e) => setNewAdjustedPrice(parseInt(e.target.value) || 0)}
-                className="w-full bg-[#0d1017] border border-gray-800 rounded-lg px-3 py-2 text-sm text-white font-mono focus:outline-none focus:border-[#d4af37]"
+                className="w-full bg-white border border-slate-200 rounded-lg px-3 py-2 text-sm text-slate-900 font-mono focus:outline-none focus:border-[#238264]"
               />
             </div>
 
             <div>
-              <label className="block text-xs text-gray-300 mb-1">Lý do điều chỉnh giá *</label>
+              <label className="block text-xs text-slate-700 mb-1">Lý do điều chỉnh giá *</label>
               <textarea
                 rows={3}
                 required
                 value={newAdjustmentReason}
                 onChange={(e) => setNewAdjustmentReason(e.target.value)}
                 placeholder="Ví dụ: Giảm giá do khách làm nhiều xe / Tăng phí do phát sinh cà số máy khó..."
-                className="w-full bg-[#0d1017] border border-gray-800 rounded-lg p-2.5 text-xs text-white focus:outline-none focus:border-[#d4af37]"
+                className="w-full bg-white border border-slate-200 rounded-lg p-2.5 text-xs text-slate-900 focus:outline-none focus:border-[#238264]"
               />
             </div>
 
@@ -1449,19 +1449,19 @@ export default function CaseDetailPage({ params }: { params: Promise<{ id: strin
         <div className="fixed inset-0 bg-black/75 backdrop-blur-sm z-50 flex items-center justify-center p-4">
           <form
             onSubmit={handleAddCost}
-            className="bg-[#121620] border border-gray-800 rounded-2xl max-w-md w-full p-5 sm:p-6 space-y-4 shadow-2xl max-h-[90dvh] overflow-y-auto"
+            className="bg-white border border-slate-200 rounded-2xl max-w-md w-full p-5 sm:p-6 space-y-4 shadow-2xl max-h-[90dvh] overflow-y-auto"
           >
-            <h3 className="text-base font-bold text-white">💰 Nhập Chi phí Phát sinh</h3>
-            <p className="text-xs text-gray-400">
+            <h3 className="text-base font-bold text-slate-900">💰 Nhập Chi phí Phát sinh</h3>
+            <p className="text-xs text-slate-600">
               Nhập lệ phí nhà nước, công tác phí hoặc các chi phí liên quan đến hồ sơ.
             </p>
 
             <div>
-              <label className="block text-xs text-gray-300 mb-1">Nhóm chi phí</label>
+              <label className="block text-xs text-slate-700 mb-1">Nhóm chi phí</label>
               <select
                 value={costGroup}
                 onChange={(e) => setCostGroup(e.target.value)}
-                className="w-full bg-[#0d1017] border border-gray-800 rounded-lg px-3 py-2 text-xs text-white focus:outline-none focus:border-[#d4af37]"
+                className="w-full bg-white border border-slate-200 rounded-lg px-3 py-2 text-xs text-slate-900 focus:outline-none focus:border-[#238264]"
               >
                 <option value="Lệ phí nhà nước">Lệ phí nhà nước (CSGT, Thuế, Đăng kiểm)</option>
                 <option value="Công tác phí">Công tác phí (Xăng xe, di chuyển, cà số)</option>
@@ -1471,19 +1471,19 @@ export default function CaseDetailPage({ params }: { params: Promise<{ id: strin
             </div>
 
             <div>
-              <label className="block text-xs text-gray-300 mb-1">Mô tả chi phí *</label>
+              <label className="block text-xs text-slate-700 mb-1">Mô tả chi phí *</label>
               <input
                 type="text"
                 required
                 value={costDescription}
                 onChange={(e) => setCostDescription(e.target.value)}
                 placeholder="Ví dụ: Lệ phí biển số tại CSGT Rạch Chiếc"
-                className="w-full bg-[#0d1017] border border-gray-800 rounded-lg px-3 py-2 text-xs text-white focus:outline-none focus:border-[#d4af37]"
+                className="w-full bg-white border border-slate-200 rounded-lg px-3 py-2 text-xs text-slate-900 focus:outline-none focus:border-[#238264]"
               />
             </div>
 
             <div>
-              <label className="block text-xs text-gray-300 mb-1">Số tiền (VNĐ) *</label>
+              <label className="block text-xs text-slate-700 mb-1">Số tiền (VNĐ) *</label>
               <input
                 type="number"
                 min={1}
@@ -1491,7 +1491,7 @@ export default function CaseDetailPage({ params }: { params: Promise<{ id: strin
                 value={costAmount || ""}
                 onChange={(e) => setCostAmount(parseInt(e.target.value) || 0)}
                 placeholder="150000"
-                className="w-full bg-[#0d1017] border border-gray-800 rounded-lg px-3 py-2 text-sm text-white font-mono focus:outline-none focus:border-[#d4af37]"
+                className="w-full bg-white border border-slate-200 rounded-lg px-3 py-2 text-sm text-slate-900 font-mono focus:outline-none focus:border-[#238264]"
               />
             </div>
 
@@ -1518,13 +1518,13 @@ export default function CaseDetailPage({ params }: { params: Promise<{ id: strin
       {/* MODAL: Gemini Cavet OCR & Review */}
       {ocrModalOpen && (
         <div className="fixed inset-0 bg-black/75 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-          <div className="bg-[#121620] border border-gray-800 rounded-2xl max-w-2xl w-full p-5 sm:p-6 space-y-5 shadow-2xl max-h-[90dvh] overflow-y-auto">
-            <div className="flex items-start justify-between gap-3 border-b border-gray-800 pb-3">
+          <div className="bg-white border border-slate-200 rounded-2xl max-w-2xl w-full p-5 sm:p-6 space-y-5 shadow-2xl max-h-[90dvh] overflow-y-auto">
+            <div className="flex items-start justify-between gap-3 border-b border-slate-200 pb-3">
               <div className="min-w-0">
-                <h3 className="text-base font-bold text-white flex items-center gap-2">
+                <h3 className="text-base font-bold text-slate-900 flex items-center gap-2">
                   <span>📸</span> Quét Cà vẹt bằng Google Gemini AI
                 </h3>
-                <p className="text-xs text-gray-400 mt-0.5">
+                <p className="text-xs text-slate-600 mt-0.5">
                   AI trích xuất thông tin đăng ký xe. Nhân viên kiểm tra và xác nhận trước khi lưu.
                 </p>
               </div>
@@ -1532,20 +1532,20 @@ export default function CaseDetailPage({ params }: { params: Promise<{ id: strin
                 type="button"
                 onClick={() => setOcrModalOpen(false)}
                 aria-label="Đóng hộp thoại"
-                className="text-gray-400 hover:text-white text-lg p-1 shrink-0"
+                className="text-slate-600 hover:text-slate-900 text-lg p-1 shrink-0"
               >
                 ✕
               </button>
             </div>
 
             {ocrError && (
-              <div role="alert" className="p-3 bg-red-950/40 border border-red-800/60 rounded-xl text-xs text-red-300">
+              <div role="alert" className="p-3 bg-red-50/40 border border-red-800/60 rounded-xl text-xs text-red-700">
                 ⚠️ {ocrError}
               </div>
             )}
 
-            <div className="p-4 bg-black/40 border border-gray-800 rounded-xl space-y-3">
-              <label className="block text-xs font-semibold text-gray-300">
+            <div className="p-4 bg-slate-100 border border-slate-200 rounded-xl space-y-3">
+              <label className="block text-xs font-semibold text-slate-700">
                 1. Chọn ảnh Cà vẹt xe (mặt trước hoặc mặt sau)
               </label>
               <div className="flex flex-col sm:flex-row sm:items-center gap-3">
@@ -1553,7 +1553,7 @@ export default function CaseDetailPage({ params }: { params: Promise<{ id: strin
                   type="file"
                   accept="image/*"
                   onChange={handleOcrFileSelect}
-                  className="w-full max-w-full min-w-0 text-xs text-gray-400 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-gray-800 file:text-gray-200 hover:file:bg-gray-700"
+                  className="w-full max-w-full min-w-0 text-xs text-slate-600 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-slate-100 file:text-slate-800 hover:file:bg-slate-200"
                 />
 
                 {ocrImagePreview && (
@@ -1578,35 +1578,35 @@ export default function CaseDetailPage({ params }: { params: Promise<{ id: strin
 
               <div className="flex flex-wrap items-center gap-2 pt-1">
                 {ocrStatus === "idle" && (
-                  <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] bg-gray-800 text-gray-400 border border-gray-700">
+                  <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] bg-slate-100 text-slate-600 border border-slate-300">
                     ⚪ Chờ tải ảnh Cà vẹt
                   </span>
                 )}
                 {ocrStatus === "ready" && (
-                  <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] bg-blue-950/60 text-blue-300 border border-blue-800">
+                  <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] bg-blue-50/60 text-blue-700 border border-blue-800">
                     🔵 Ảnh sẵn sàng • Bấm &quot;Phân tích bằng Gemini AI&quot;
                   </span>
                 )}
                 {ocrStatus === "scanning" && (
-                  <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] bg-amber-950/60 text-amber-300 border border-amber-800 animate-pulse">
+                  <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] bg-amber-50/60 text-amber-700 border border-amber-800 animate-pulse">
                     ⚡ Đang quét AI Gemini 2.5 Flash...
                   </span>
                 )}
                 {ocrStatus === "success" && (
-                  <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] bg-emerald-950/60 text-emerald-300 border border-emerald-800">
+                  <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] bg-emerald-50/60 text-emerald-700 border border-emerald-800">
                     ✓ Đã nhận diện thành công ({ocrConfidence === "high" ? "Độ tin cậy cao 95%" : "Độ tin cậy 75%"})
                     {ocrStoragePath ? ` • Lưu trữ: ${ocrStoragePath.slice(0, 24)}...` : ""}
                   </span>
                 )}
                 {ocrStatus === "error" && (
-                  <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] bg-amber-950/60 text-amber-300 border border-amber-800">
+                  <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] bg-amber-50/60 text-amber-700 border border-amber-800">
                     ⚠️ Nhận diện tự động gặp sự cố • Hãy nhập thủ công bên dưới
                   </span>
                 )}
               </div>
 
               {ocrImagePreview && (
-                <div className="mt-2 border border-gray-800 rounded-lg overflow-hidden max-h-48 flex items-center justify-center bg-black/60">
+                <div className="mt-2 border border-slate-200 rounded-lg overflow-hidden max-h-48 flex items-center justify-center bg-black/60">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img src={ocrImagePreview} alt="Xem trước Cà vẹt" className="max-h-48 object-contain" />
                 </div>
@@ -1615,93 +1615,93 @@ export default function CaseDetailPage({ params }: { params: Promise<{ id: strin
 
             <form onSubmit={handleSaveVehicle} className="space-y-4">
               <div>
-                <label className="text-xs font-semibold text-[#d4af37]">
+                <label className="text-xs font-semibold text-[#17624b]">
                   2. Kiểm tra &amp; chỉnh sửa dữ liệu trích xuất
                 </label>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-[11px] text-gray-400 mb-1">Biển số xe *</label>
+                  <label className="block text-[11px] text-slate-600 mb-1">Biển số xe *</label>
                   <input
                     type="text"
                     required
                     value={ocrForm.licensePlate}
                     onChange={(e) => setOcrForm({ ...ocrForm, licensePlate: e.target.value })}
                     placeholder="51K-123.45"
-                    className="w-full bg-[#0d1017] border border-gray-800 rounded-lg px-3 py-2 text-xs text-white font-mono uppercase focus:outline-none focus:border-[#d4af37]"
+                    className="w-full bg-white border border-slate-200 rounded-lg px-3 py-2 text-xs text-slate-900 font-mono uppercase focus:outline-none focus:border-[#238264]"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-[11px] text-gray-400 mb-1">Chủ xe trên Cà vẹt *</label>
+                  <label className="block text-[11px] text-slate-600 mb-1">Chủ xe trên Cà vẹt *</label>
                   <input
                     type="text"
                     required
                     value={ocrForm.ownerName}
                     onChange={(e) => setOcrForm({ ...ocrForm, ownerName: e.target.value })}
                     placeholder="NGUYỄN VĂN A"
-                    className="w-full bg-[#0d1017] border border-gray-800 rounded-lg px-3 py-2 text-xs text-white uppercase focus:outline-none focus:border-[#d4af37]"
+                    className="w-full bg-white border border-slate-200 rounded-lg px-3 py-2 text-xs text-slate-900 uppercase focus:outline-none focus:border-[#238264]"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-[11px] text-gray-400 mb-1">Nhãn hiệu</label>
+                  <label className="block text-[11px] text-slate-600 mb-1">Nhãn hiệu</label>
                   <input
                     type="text"
                     value={ocrForm.brand}
                     onChange={(e) => setOcrForm({ ...ocrForm, brand: e.target.value })}
                     placeholder="TOYOTA"
-                    className="w-full bg-[#0d1017] border border-gray-800 rounded-lg px-3 py-2 text-xs text-white uppercase focus:outline-none focus:border-[#d4af37]"
+                    className="w-full bg-white border border-slate-200 rounded-lg px-3 py-2 text-xs text-slate-900 uppercase focus:outline-none focus:border-[#238264]"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-[11px] text-gray-400 mb-1">Số loại / Model</label>
+                  <label className="block text-[11px] text-slate-600 mb-1">Số loại / Model</label>
                   <input
                     type="text"
                     value={ocrForm.model}
                     onChange={(e) => setOcrForm({ ...ocrForm, model: e.target.value })}
                     placeholder="INNOVA"
-                    className="w-full bg-[#0d1017] border border-gray-800 rounded-lg px-3 py-2 text-xs text-white uppercase focus:outline-none focus:border-[#d4af37]"
+                    className="w-full bg-white border border-slate-200 rounded-lg px-3 py-2 text-xs text-slate-900 uppercase focus:outline-none focus:border-[#238264]"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-[11px] text-gray-400 mb-1">Số khung</label>
+                  <label className="block text-[11px] text-slate-600 mb-1">Số khung</label>
                   <input
                     type="text"
                     value={ocrForm.chassisNumber}
                     onChange={(e) => setOcrForm({ ...ocrForm, chassisNumber: e.target.value })}
                     placeholder="RL4..."
-                    className="w-full bg-[#0d1017] border border-gray-800 rounded-lg px-3 py-2 text-xs text-white font-mono uppercase focus:outline-none focus:border-[#d4af37]"
+                    className="w-full bg-white border border-slate-200 rounded-lg px-3 py-2 text-xs text-slate-900 font-mono uppercase focus:outline-none focus:border-[#238264]"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-[11px] text-gray-400 mb-1">Số máy</label>
+                  <label className="block text-[11px] text-slate-600 mb-1">Số máy</label>
                   <input
                     type="text"
                     value={ocrForm.engineNumber}
                     onChange={(e) => setOcrForm({ ...ocrForm, engineNumber: e.target.value })}
                     placeholder="2TR..."
-                    className="w-full bg-[#0d1017] border border-gray-800 rounded-lg px-3 py-2 text-xs text-white font-mono uppercase focus:outline-none focus:border-[#d4af37]"
+                    className="w-full bg-white border border-slate-200 rounded-lg px-3 py-2 text-xs text-slate-900 font-mono uppercase focus:outline-none focus:border-[#238264]"
                   />
                 </div>
 
                 <div className="sm:col-span-2">
-                  <label className="block text-[11px] text-gray-400 mb-1">Địa chỉ đăng ký</label>
+                  <label className="block text-[11px] text-slate-600 mb-1">Địa chỉ đăng ký</label>
                   <input
                     type="text"
                     value={ocrForm.address}
                     onChange={(e) => setOcrForm({ ...ocrForm, address: e.target.value })}
                     placeholder="Số 123 Đường ABC, Phường X, Quận Y, TP.HCM"
-                    className="w-full bg-[#0d1017] border border-gray-800 rounded-lg px-3 py-2 text-xs text-white focus:outline-none focus:border-[#d4af37]"
+                    className="w-full bg-white border border-slate-200 rounded-lg px-3 py-2 text-xs text-slate-900 focus:outline-none focus:border-[#238264]"
                   />
                 </div>
               </div>
 
-              <div className="quanly-action-bar pt-3 border-t border-gray-800">
+              <div className="quanly-action-bar pt-3 border-t border-slate-200">
                 <button
                   type="button"
                   onClick={() => setOcrModalOpen(false)}

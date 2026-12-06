@@ -39,9 +39,9 @@ interface CaseSummary {
 }
 
 const statusConfig = {
-  new: { label: "Mới tiếp nhận", bg: "bg-blue-500/10", text: "text-blue-400", border: "border-blue-500/30" },
-  processing: { label: "Đang xử lý", bg: "bg-amber-500/10", text: "text-amber-400", border: "border-amber-500/30" },
-  completed: { label: "Hoàn thành", bg: "bg-emerald-500/10", text: "text-emerald-400", border: "border-emerald-500/30" },
+  new: { label: "Mới tiếp nhận", bg: "bg-blue-500/10", text: "text-blue-700", border: "border-blue-500/30" },
+  processing: { label: "Đang xử lý", bg: "bg-amber-500/10", text: "text-amber-700", border: "border-amber-500/30" },
+  completed: { label: "Hoàn thành", bg: "bg-emerald-500/10", text: "text-emerald-700", border: "border-emerald-500/30" },
 };
 
 function formatMoney(amount: number): string {
@@ -104,26 +104,26 @@ export default function CasesListPage() {
     {
       value: "",
       label: `Tất cả (${countAll})`,
-      activeClass: "bg-[#1c2233] text-white shadow-sm",
-      idleClass: "text-gray-400 hover:text-gray-200",
+      activeClass: "bg-white text-slate-900 shadow-sm",
+      idleClass: "text-slate-600 hover:text-slate-800",
     },
     {
       value: "new",
       label: `Mới tiếp nhận (${countNew})`,
-      activeClass: "bg-blue-900/40 text-blue-300 shadow-sm",
-      idleClass: "text-gray-400 hover:text-blue-400",
+      activeClass: "bg-blue-50/40 text-blue-700 shadow-sm",
+      idleClass: "text-slate-600 hover:text-blue-700",
     },
     {
       value: "processing",
       label: `Đang xử lý (${countProcessing})`,
-      activeClass: "bg-amber-900/40 text-amber-300 shadow-sm",
-      idleClass: "text-gray-400 hover:text-amber-400",
+      activeClass: "bg-amber-50/40 text-amber-700 shadow-sm",
+      idleClass: "text-slate-600 hover:text-amber-700",
     },
     {
       value: "completed",
       label: `Hoàn thành (${countCompleted})`,
-      activeClass: "bg-emerald-900/40 text-emerald-300 shadow-sm",
-      idleClass: "text-gray-400 hover:text-emerald-400",
+      activeClass: "bg-emerald-50/40 text-emerald-700 shadow-sm",
+      idleClass: "text-slate-600 hover:text-emerald-700",
     },
   ];
 
@@ -132,10 +132,10 @@ export default function CasesListPage() {
       {/* Top Header */}
       <div className="quanly-page-header">
         <div className="quanly-page-title-group">
-          <h1 className="text-xl sm:text-2xl font-bold text-white tracking-tight flex items-center gap-2">
+          <h1 className="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight flex items-center gap-2">
             📂 Quản lý Hồ sơ Thực hiện
           </h1>
-          <p className="text-xs sm:text-sm text-gray-400 mt-1">
+          <p className="text-xs sm:text-sm text-slate-600 mt-1">
             Theo dõi tiến độ thực hiện dịch vụ xe, kiểm tra checklist giấy tờ và nghiệm thu giá
           </p>
         </div>
@@ -150,7 +150,7 @@ export default function CasesListPage() {
 
       {/* Filter Tabs & Search Bar */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
-        <div className="bg-[#121620] p-1 rounded-xl border border-gray-800 min-w-0">
+        <div className="bg-white p-1 rounded-xl border border-slate-200 min-w-0">
           <div className="quanly-scroll-tabs" role="group" aria-label="Lọc trạng thái hồ sơ">
             {filterButtons.map((btn) => {
               const active = statusFilter === btn.value;
@@ -175,20 +175,20 @@ export default function CasesListPage() {
         </div>
 
         <div className="relative w-full md:w-72 lg:w-80">
-          <span className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-500 text-xs">🔍</span>
+          <span className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-500 text-xs">🔍</span>
           <input
             type="text"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Tìm mã HS, tên khách, SĐT, biển số..."
-            className="w-full bg-[#121620] border border-gray-800 rounded-xl pl-8 pr-8 py-2.5 text-xs text-gray-200 placeholder-gray-500 focus:outline-none focus:border-[#d4af37]"
+            className="w-full bg-white border border-slate-200 rounded-xl pl-8 pr-8 py-2.5 text-xs text-slate-800 placeholder-gray-500 focus:outline-none focus:border-[#238264]"
           />
           {searchQuery && (
             <button
               type="button"
               onClick={() => setSearchQuery("")}
               aria-label="Xóa từ khóa"
-              className="absolute right-2.5 top-1/2 -translate-y-1/2 text-gray-500 hover:text-white text-xs p-1"
+              className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-500 hover:text-slate-900 text-xs p-1"
             >
               ✕
             </button>
@@ -199,11 +199,11 @@ export default function CasesListPage() {
       {/* Mobile Cards List */}
       <div className="space-y-3 md:hidden">
         {loading ? (
-          <div className="quanly-card text-center py-10 text-xs text-gray-500">
+          <div className="quanly-card text-center py-10 text-xs text-slate-500">
             Đang tải danh sách hồ sơ...
           </div>
         ) : cases.length === 0 ? (
-          <div className="quanly-card text-center py-10 text-xs text-gray-500">
+          <div className="quanly-card text-center py-10 text-xs text-slate-500">
             Chưa có hồ sơ nào phù hợp với bộ lọc tìm kiếm.
           </div>
         ) : (
@@ -220,12 +220,12 @@ export default function CasesListPage() {
                   <div className="min-w-0">
                     <Link
                       href={`/quanly/cases/${c.id}`}
-                      className="font-mono text-sm font-bold text-[#d4af37] hover:underline"
+                      className="font-mono text-sm font-bold text-[#17624b] hover:underline"
                     >
                       {c.case_number}
                     </Link>
                     {c.is_locked && (
-                      <span className="ml-2 inline-block text-[10px] px-1.5 py-0.5 rounded bg-purple-950/60 text-purple-300 border border-purple-800/50">
+                      <span className="ml-2 inline-block text-[10px] px-1.5 py-0.5 rounded bg-purple-50/60 text-purple-700 border border-purple-800/50">
                         🔒 Đã khóa
                       </span>
                     )}
@@ -239,51 +239,51 @@ export default function CasesListPage() {
 
                 <div className="flex items-start justify-between gap-3 text-xs">
                   <div className="min-w-0 flex-1">
-                    <div className="font-semibold text-white truncate">{c.customer.name}</div>
-                    <div className="text-[11px] text-gray-400 font-mono mt-0.5 truncate">
+                    <div className="font-semibold text-slate-900 truncate">{c.customer.name}</div>
+                    <div className="text-[11px] text-slate-600 font-mono mt-0.5 truncate">
                       {c.customer.phone}
                       {c.customer.zalo_name ? ` (${c.customer.zalo_name})` : ""}
                     </div>
                     {c.customer.company_name && (
-                      <div className="text-[11px] text-gray-500 truncate mt-0.5">
+                      <div className="text-[11px] text-slate-500 truncate mt-0.5">
                         🏢 {c.customer.company_name}
                       </div>
                     )}
                   </div>
                   <div className="text-right shrink-0">
-                    <div className="font-mono tabular-nums font-bold text-emerald-400 text-sm">
+                    <div className="font-mono tabular-nums font-bold text-emerald-700 text-sm">
                       {formatMoney(c.final_amount)}
                     </div>
                     {isAdjusted ? (
-                      <div className="text-[10px] text-amber-400/80 line-through">
+                      <div className="text-[10px] text-amber-700/80 line-through">
                         {formatMoney(c.estimated_amount)}
                       </div>
                     ) : (
-                      <div className="text-[10px] text-gray-500">{c.items.length} dịch vụ</div>
+                      <div className="text-[10px] text-slate-500">{c.items.length} dịch vụ</div>
                     )}
                   </div>
                 </div>
 
-                <div className="grid grid-cols-2 gap-2 pt-2 border-t border-white/5 text-[11px]">
+                <div className="grid grid-cols-2 gap-2 pt-2 border-t border-slate-200 text-[11px]">
                   <div className="min-w-0">
-                    <span className="text-gray-500 block">Phương tiện</span>
+                    <span className="text-slate-500 block">Phương tiện</span>
                     {primaryVehicle?.license_plate ? (
-                      <span className="font-mono font-bold text-gray-200 inline-block mt-0.5">
+                      <span className="font-mono font-bold text-slate-800 inline-block mt-0.5">
                         {primaryVehicle.license_plate}
                       </span>
                     ) : primaryVehicle?.fleet_description ? (
-                      <span className="text-amber-300 truncate block mt-0.5">
+                      <span className="text-amber-700 truncate block mt-0.5">
                         🚚 {primaryVehicle.fleet_description}
                       </span>
                     ) : (
-                      <span className="text-gray-500 italic">Chưa có</span>
+                      <span className="text-slate-500 italic">Chưa có</span>
                     )}
                   </div>
                   <div>
-                    <span className="text-gray-500 block">
+                    <span className="text-slate-500 block">
                       Giấy tờ ({receivedDocs}/{totalDocs}) · {formatDate(c.received_at)}
                     </span>
-                    <div className="w-full bg-gray-800 rounded-full h-1.5 mt-1.5 overflow-hidden">
+                    <div className="w-full bg-slate-100 rounded-full h-1.5 mt-1.5 overflow-hidden">
                       <div
                         className={`h-full rounded-full ${
                           receivedDocs === totalDocs && totalDocs > 0 ? "bg-emerald-500" : "bg-amber-500"
@@ -322,8 +322,8 @@ export default function CasesListPage() {
       {/* Desktop Cases Table */}
       <div className="quanly-card !p-0 overflow-hidden hidden md:block">
         <div className="quanly-table-scroll" tabIndex={0} role="region" aria-label="Danh sách hồ sơ">
-          <table className="w-full min-w-[920px] text-left text-sm text-gray-300">
-            <thead className="text-xs uppercase text-gray-500 bg-black/40 border-b border-gray-800">
+          <table className="w-full min-w-[920px] text-left text-sm text-slate-700">
+            <thead className="text-xs uppercase text-slate-500 bg-slate-100 border-b border-slate-200">
               <tr>
                 <th className="px-5 py-3.5 whitespace-nowrap">Mã hồ sơ</th>
                 <th className="px-5 py-3.5">Khách hàng</th>
@@ -335,16 +335,16 @@ export default function CasesListPage() {
                 <th className="px-5 py-3.5 text-right whitespace-nowrap">Thao tác</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-gray-800/60">
+            <tbody className="divide-y divide-slate-200/60">
               {loading ? (
                 <tr>
-                  <td colSpan={8} className="text-center py-12 text-gray-500">
+                  <td colSpan={8} className="text-center py-12 text-slate-500">
                     Đang tải danh sách hồ sơ...
                   </td>
                 </tr>
               ) : cases.length === 0 ? (
                 <tr>
-                  <td colSpan={8} className="text-center py-12 text-gray-500">
+                  <td colSpan={8} className="text-center py-12 text-slate-500">
                     Chưa có hồ sơ nào phù hợp với bộ lọc tìm kiếm.
                   </td>
                 </tr>
@@ -357,31 +357,31 @@ export default function CasesListPage() {
                   const isAdjusted = c.final_amount !== c.estimated_amount;
 
                   return (
-                    <tr key={c.id} className="hover:bg-gray-800/20 transition">
-                      <td className="px-5 py-4 font-mono font-medium text-white text-xs whitespace-nowrap">
+                    <tr key={c.id} className="hover:bg-slate-100/20 transition">
+                      <td className="px-5 py-4 font-mono font-medium text-slate-900 text-xs whitespace-nowrap">
                         <Link
                           href={`/quanly/cases/${c.id}`}
-                          className="text-[#d4af37] hover:underline flex items-center gap-1.5 font-bold"
+                          className="text-[#17624b] hover:underline flex items-center gap-1.5 font-bold"
                         >
                           {c.case_number}
                         </Link>
                         {c.is_locked && (
-                          <span className="inline-block mt-1 text-[10px] px-1.5 py-0.5 rounded bg-purple-950/60 text-purple-400 border border-purple-800/50">
+                          <span className="inline-block mt-1 text-[10px] px-1.5 py-0.5 rounded bg-purple-50/60 text-purple-700 border border-purple-800/50">
                             🔒 Đã khóa nghiệm thu
                           </span>
                         )}
                       </td>
 
                       <td className="px-5 py-4">
-                        <div className="font-semibold text-white text-xs">{c.customer.name}</div>
-                        <div className="text-[11px] text-gray-400 font-mono mt-0.5">
+                        <div className="font-semibold text-slate-900 text-xs">{c.customer.name}</div>
+                        <div className="text-[11px] text-slate-600 font-mono mt-0.5">
                           {c.customer.phone}
                           {c.customer.zalo_name && (
                             <span className="text-[#38bdf8] ml-1">({c.customer.zalo_name})</span>
                           )}
                         </div>
                         {c.customer.company_name && (
-                          <div className="text-[10px] text-gray-500 truncate max-w-[180px]">
+                          <div className="text-[10px] text-slate-500 truncate max-w-[180px]">
                             🏢 {c.customer.company_name}
                           </div>
                         )}
@@ -390,24 +390,24 @@ export default function CasesListPage() {
                       <td className="px-5 py-4 text-xs">
                         {primaryVehicle?.license_plate ? (
                           <div>
-                            <span className="font-mono font-bold text-gray-200 bg-gray-900 px-2 py-0.5 rounded border border-gray-700 whitespace-nowrap">
+                            <span className="font-mono font-bold text-slate-800 bg-slate-50 px-2 py-0.5 rounded border border-slate-300 whitespace-nowrap">
                               {primaryVehicle.license_plate}
                             </span>
-                            <div className="text-[11px] text-gray-400 mt-1">
+                            <div className="text-[11px] text-slate-600 mt-1">
                               {primaryVehicle.brand} {primaryVehicle.model}
                             </div>
                           </div>
                         ) : primaryVehicle?.fleet_description ? (
                           <div>
-                            <span className="font-medium text-amber-300">
+                            <span className="font-medium text-amber-700">
                               🚚 {primaryVehicle.fleet_description}
                             </span>
-                            <div className="text-[11px] text-gray-400 mt-0.5">
+                            <div className="text-[11px] text-slate-600 mt-0.5">
                               Số lượng: {primaryVehicle.vehicle_count || 1} xe
                             </div>
                           </div>
                         ) : (
-                          <span className="text-gray-500 italic">Chưa có thông tin xe</span>
+                          <span className="text-slate-500 italic">Chưa có thông tin xe</span>
                         )}
                       </td>
 
@@ -415,14 +415,14 @@ export default function CasesListPage() {
                         <div className="flex items-center gap-1.5">
                           <span
                             className={`font-semibold ${
-                              receivedDocs === totalDocs && totalDocs > 0 ? "text-emerald-400" : "text-amber-400"
+                              receivedDocs === totalDocs && totalDocs > 0 ? "text-emerald-700" : "text-amber-700"
                             }`}
                           >
                             {receivedDocs}/{totalDocs}
                           </span>
-                          <span className="text-gray-500 text-[11px]">đã nhận</span>
+                          <span className="text-slate-500 text-[11px]">đã nhận</span>
                         </div>
-                        <div className="w-20 bg-gray-800 rounded-full h-1.5 mt-1.5 overflow-hidden">
+                        <div className="w-20 bg-slate-100 rounded-full h-1.5 mt-1.5 overflow-hidden">
                           <div
                             className={`h-full rounded-full ${
                               receivedDocs === totalDocs && totalDocs > 0 ? "bg-emerald-500" : "bg-amber-500"
@@ -441,21 +441,21 @@ export default function CasesListPage() {
                       </td>
 
                       <td className="px-5 py-4 font-mono tabular-nums text-xs whitespace-nowrap">
-                        <div className="font-bold text-emerald-400 text-sm">
+                        <div className="font-bold text-emerald-700 text-sm">
                           {formatMoney(c.final_amount)}
                         </div>
                         {isAdjusted ? (
-                          <div className="text-[10px] text-amber-400/80 line-through">
+                          <div className="text-[10px] text-amber-700/80 line-through">
                             Gốc: {formatMoney(c.estimated_amount)}
                           </div>
                         ) : (
-                          <div className="text-[10px] text-gray-500">{c.items.length} dịch vụ</div>
+                          <div className="text-[10px] text-slate-500">{c.items.length} dịch vụ</div>
                         )}
                       </td>
 
-                      <td className="px-5 py-4 text-xs text-gray-400 whitespace-nowrap">
+                      <td className="px-5 py-4 text-xs text-slate-600 whitespace-nowrap">
                         <div>{formatDate(c.received_at)}</div>
-                        <div className="text-[10px] text-gray-500">
+                        <div className="text-[10px] text-slate-500">
                           {c.assigned_name || "Phạm Xuân Định"}
                         </div>
                       </td>
@@ -464,14 +464,14 @@ export default function CasesListPage() {
                         <div className="flex items-center justify-end gap-2">
                           <Link
                             href={`/quanly/cases/${c.id}`}
-                            className="text-xs px-2.5 py-1.5 rounded-lg bg-gray-800 text-gray-200 hover:text-white hover:bg-gray-700 transition"
+                            className="text-xs px-2.5 py-1.5 rounded-lg bg-slate-100 text-slate-800 hover:text-slate-900 hover:bg-slate-200 transition"
                           >
                             Xử lý →
                           </Link>
                           {c.status === "completed" && (
                             <Link
                               href={`/quanly/invoices/create?caseId=${c.id}`}
-                              className="text-xs px-2.5 py-1.5 rounded-lg bg-emerald-950/60 border border-emerald-800/40 text-emerald-300 hover:bg-emerald-900/60 transition"
+                              className="text-xs px-2.5 py-1.5 rounded-lg bg-emerald-50/60 border border-emerald-800/40 text-emerald-700 hover:bg-emerald-50/60 transition"
                               title="Xuất phiếu thanh toán cho khách"
                             >
                               Tạo phiếu

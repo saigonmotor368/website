@@ -151,7 +151,7 @@ function InvoiceCreateForm() {
 
   if (initLoading) {
     return (
-      <div className="quanly-content-container text-center py-20 text-gray-400">
+      <div className="quanly-content-container text-center py-20 text-slate-600">
         Đang nạp dữ liệu từ hồ sơ...
       </div>
     );
@@ -165,20 +165,20 @@ function InvoiceCreateForm() {
           <div className="flex flex-wrap items-center gap-2">
             <Link
               href="/quanly/invoices"
-              className="text-xs text-gray-300 hover:text-white px-2.5 py-1.5 rounded-lg bg-gray-900 border border-gray-800 inline-flex items-center"
+              className="text-xs text-slate-700 hover:text-slate-900 px-2.5 py-1.5 rounded-lg bg-slate-50 border border-slate-200 inline-flex items-center"
             >
               ← Danh sách phiếu
             </Link>
             {caseNumber && (
-              <span className="text-[11px] px-2.5 py-1 rounded-lg bg-emerald-950/60 text-emerald-300 border border-emerald-800/40">
+              <span className="text-[11px] px-2.5 py-1 rounded-lg bg-emerald-50/60 text-emerald-700 border border-emerald-800/40">
                 Từ hồ sơ: {caseNumber}
               </span>
             )}
           </div>
-          <h1 className="text-xl sm:text-2xl font-bold text-white tracking-tight mt-2.5">
+          <h1 className="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight mt-2.5">
             🧾 Lập Phiếu Thanh toán / Biên nhận Dịch vụ
           </h1>
-          <p className="text-xs sm:text-sm text-gray-400 mt-1">
+          <p className="text-xs sm:text-sm text-slate-600 mt-1">
             Xuất phiếu biên nhận thu tiền dịch vụ xe cho khách hàng và theo dõi công nợ
           </p>
         </div>
@@ -191,75 +191,75 @@ function InvoiceCreateForm() {
       </div>
 
       {error && (
-        <div role="alert" className="p-3 bg-red-950/40 border border-red-800/60 rounded-xl text-xs text-red-300">
+        <div role="alert" className="p-3 bg-red-50/40 border border-red-800/60 rounded-xl text-xs text-red-700">
           ⚠️ {error}
         </div>
       )}
 
       {/* Customer Info Card */}
       <div className="quanly-card space-y-3">
-        <h2 className="text-sm font-bold text-white flex items-center gap-2">
+        <h2 className="text-sm font-bold text-slate-900 flex items-center gap-2">
           <span>👤</span> Thông tin khách hàng thanh toán
         </h2>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
-            <label className="block text-[11px] text-gray-400 mb-1">Tên khách hàng / Đại diện *</label>
+            <label className="block text-[11px] text-slate-600 mb-1">Tên khách hàng / Đại diện *</label>
             <input
               type="text"
               required
               value={customerName}
               onChange={(e) => setCustomerName(e.target.value)}
-              className="w-full bg-[#0d1017] border border-gray-800 rounded-lg px-3 py-2 text-xs text-white focus:outline-none focus:border-[#d4af37]"
+              className="w-full bg-white border border-slate-200 rounded-lg px-3 py-2 text-xs text-slate-900 focus:outline-none focus:border-[#238264]"
             />
           </div>
           <div>
-            <label className="block text-[11px] text-gray-400 mb-1">Số điện thoại liên hệ *</label>
+            <label className="block text-[11px] text-slate-600 mb-1">Số điện thoại liên hệ *</label>
             <input
               type="tel"
               required
               value={customerPhone}
               onChange={(e) => setCustomerPhone(e.target.value)}
-              className="w-full bg-[#0d1017] border border-gray-800 rounded-lg px-3 py-2 text-xs text-white focus:outline-none focus:border-[#d4af37]"
+              className="w-full bg-white border border-slate-200 rounded-lg px-3 py-2 text-xs text-slate-900 focus:outline-none focus:border-[#238264]"
             />
           </div>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
-            <label className="block text-[11px] text-gray-400 mb-1">Tên công ty (nếu có)</label>
+            <label className="block text-[11px] text-slate-600 mb-1">Tên công ty (nếu có)</label>
             <input
               type="text"
               value={companyName}
               onChange={(e) => setCompanyName(e.target.value)}
               placeholder="Công ty CP / TNHH..."
-              className="w-full bg-[#0d1017] border border-gray-800 rounded-lg px-3 py-2 text-xs text-white focus:outline-none focus:border-[#d4af37]"
+              className="w-full bg-white border border-slate-200 rounded-lg px-3 py-2 text-xs text-slate-900 focus:outline-none focus:border-[#238264]"
             />
           </div>
           <div>
-            <label className="block text-[11px] text-gray-400 mb-1">Mã số thuế (MST)</label>
+            <label className="block text-[11px] text-slate-600 mb-1">Mã số thuế (MST)</label>
             <input
               type="text"
               value={taxId}
               onChange={(e) => setTaxId(e.target.value)}
               placeholder="03xxxxxxxx"
-              className="w-full bg-[#0d1017] border border-gray-800 rounded-lg px-3 py-2 text-xs text-white focus:outline-none focus:border-[#d4af37]"
+              className="w-full bg-white border border-slate-200 rounded-lg px-3 py-2 text-xs text-slate-900 focus:outline-none focus:border-[#238264]"
             />
           </div>
         </div>
 
         <div>
-          <label className="block text-[11px] text-gray-400 mb-1">Địa chỉ</label>
+          <label className="block text-[11px] text-slate-600 mb-1">Địa chỉ</label>
           <input
             type="text"
             value={customerAddress}
             onChange={(e) => setCustomerAddress(e.target.value)}
-            className="w-full bg-[#0d1017] border border-gray-800 rounded-lg px-3 py-2 text-xs text-white focus:outline-none focus:border-[#d4af37]"
+            className="w-full bg-white border border-slate-200 rounded-lg px-3 py-2 text-xs text-slate-900 focus:outline-none focus:border-[#238264]"
           />
         </div>
 
         {(companyName.trim() || taxId.trim()) && vatRate === 0 && (
-          <div className="p-3 rounded-xl border border-[#d4af37]/35 bg-[#d4af37]/10 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 text-xs">
+          <div className="p-3 rounded-xl border border-[#238264]/35 bg-[#dceee4]/10 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 text-xs">
             <span className="text-[#f3d27a]">
               💡 Khách doanh nghiệp: Anh/chị có thể chọn mức thuế VAT 8% hoặc 10% ở mục thanh toán bên dưới.
             </span>
@@ -267,14 +267,14 @@ function InvoiceCreateForm() {
               <button
                 type="button"
                 onClick={() => setVatRate(8)}
-                className="px-2.5 py-1.5 rounded-lg border border-[#d4af37]/50 bg-[#0d1017] text-[#f3d27a] font-semibold hover:bg-[#d4af37]/20 whitespace-nowrap"
+                className="px-2.5 py-1.5 rounded-lg border border-[#238264]/50 bg-white text-[#f3d27a] font-semibold hover:bg-[#dceee4]/20 whitespace-nowrap"
               >
                 Chọn VAT 8%
               </button>
               <button
                 type="button"
                 onClick={() => setVatRate(10)}
-                className="px-2.5 py-1.5 rounded-lg border border-[#d4af37]/50 bg-[#0d1017] text-[#f3d27a] font-semibold hover:bg-[#d4af37]/20 whitespace-nowrap"
+                className="px-2.5 py-1.5 rounded-lg border border-[#238264]/50 bg-white text-[#f3d27a] font-semibold hover:bg-[#dceee4]/20 whitespace-nowrap"
               >
                 Chọn VAT 10%
               </button>
@@ -286,10 +286,10 @@ function InvoiceCreateForm() {
       {/* Services Items Card */}
       <div className="quanly-card space-y-4">
         <div className="quanly-section-head">
-          <h2 className="text-sm font-bold text-white flex items-center gap-2">
+          <h2 className="text-sm font-bold text-slate-900 flex items-center gap-2">
             <span>📋</span> Nội dung thanh toán dịch vụ
           </h2>
-          <span className="font-mono tabular-nums text-sm font-bold text-emerald-400 shrink-0">
+          <span className="font-mono tabular-nums text-sm font-bold text-emerald-700 shrink-0">
             Tổng cộng: {totalAmount.toLocaleString("vi-VN")}đ
           </span>
         </div>
@@ -298,7 +298,7 @@ function InvoiceCreateForm() {
           {items.map((item, idx) => (
             <div
               key={idx}
-              className="p-3 bg-black/40 border border-gray-800 rounded-xl space-y-2.5"
+              className="p-3 bg-slate-100 border border-slate-200 rounded-xl space-y-2.5"
             >
               <div className="flex items-center justify-between gap-2">
                 <input
@@ -306,13 +306,13 @@ function InvoiceCreateForm() {
                   required
                   value={item.item_name}
                   onChange={(e) => handleUpdateItem(idx, "item_name", e.target.value)}
-                  className="flex-1 min-w-0 bg-transparent text-xs font-semibold text-white focus:outline-none border-b border-gray-800/80 pb-1 focus:border-[#d4af37]"
+                  className="flex-1 min-w-0 bg-transparent text-xs font-semibold text-slate-900 focus:outline-none border-b border-slate-200/80 pb-1 focus:border-[#238264]"
                 />
                 <button
                   type="button"
                   onClick={() => handleRemoveItem(idx)}
                   aria-label="Xóa dòng dịch vụ"
-                  className="text-gray-500 hover:text-red-400 text-xs px-1.5 py-1 shrink-0"
+                  className="text-slate-500 hover:text-red-700 text-xs px-1.5 py-1 shrink-0"
                 >
                   ✕
                 </button>
@@ -320,19 +320,19 @@ function InvoiceCreateForm() {
 
               <div className="grid grid-cols-2 sm:flex sm:items-center gap-2.5">
                 <div className="flex items-center gap-1.5 min-w-0">
-                  <span className="text-[11px] text-gray-500 shrink-0">Đơn giá:</span>
+                  <span className="text-[11px] text-slate-500 shrink-0">Đơn giá:</span>
                   <input
                     type="number"
                     value={item.unit_price}
                     onChange={(e) =>
                       handleUpdateItem(idx, "unit_price", parseInt(e.target.value) || 0)
                     }
-                    className="w-full sm:w-28 min-w-0 bg-[#0d1017] border border-gray-800 rounded px-2 py-1.5 text-xs text-white font-mono"
+                    className="w-full sm:w-28 min-w-0 bg-white border border-slate-200 rounded px-2 py-1.5 text-xs text-slate-900 font-mono"
                   />
                 </div>
 
                 <div className="flex items-center gap-1.5 min-w-0">
-                  <span className="text-[11px] text-gray-500 shrink-0">SL:</span>
+                  <span className="text-[11px] text-slate-500 shrink-0">SL:</span>
                   <input
                     type="number"
                     min={1}
@@ -340,11 +340,11 @@ function InvoiceCreateForm() {
                     onChange={(e) =>
                       handleUpdateItem(idx, "quantity", parseInt(e.target.value) || 1)
                     }
-                    className="w-full sm:w-16 min-w-0 bg-[#0d1017] border border-gray-800 rounded px-2 py-1.5 text-xs text-white font-mono text-center"
+                    className="w-full sm:w-16 min-w-0 bg-white border border-slate-200 rounded px-2 py-1.5 text-xs text-slate-900 font-mono text-center"
                   />
                 </div>
 
-                <span className="col-span-2 sm:col-span-1 sm:ml-auto text-xs font-mono tabular-nums font-bold text-emerald-400 text-right">
+                <span className="col-span-2 sm:col-span-1 sm:ml-auto text-xs font-mono tabular-nums font-bold text-emerald-700 text-right">
                   {(item.unit_price * item.quantity).toLocaleString("vi-VN")}đ
                 </span>
               </div>
@@ -354,16 +354,16 @@ function InvoiceCreateForm() {
           <button
             type="button"
             onClick={handleAddItem}
-            className="w-full py-2.5 border border-dashed border-gray-800 rounded-lg text-xs text-gray-400 hover:text-white hover:border-gray-600 transition"
+            className="w-full py-2.5 border border-dashed border-slate-200 rounded-lg text-xs text-slate-600 hover:text-slate-900 hover:border-gray-600 transition"
           >
             ＋ Thêm dòng dịch vụ
           </button>
         </div>
 
         {/* VAT Selector & Financial Breakdown */}
-        <div className="pt-4 mt-4 border-t border-gray-800 flex flex-col sm:flex-row justify-between items-stretch sm:items-end gap-4">
+        <div className="pt-4 mt-4 border-t border-slate-200 flex flex-col sm:flex-row justify-between items-stretch sm:items-end gap-4">
           <div className="space-y-2">
-            <span className="block text-xs font-semibold text-gray-300">
+            <span className="block text-xs font-semibold text-slate-700">
               Thuế GTGT (VAT) xuất phiếu công ty / khách hàng:
             </span>
             <div className="grid grid-cols-3 gap-2" role="group" aria-label="Chọn mức thuế VAT">
@@ -373,8 +373,8 @@ function InvoiceCreateForm() {
                 onClick={() => setVatRate(0)}
                 className={`min-h-[38px] px-2 py-2 rounded-lg border text-[11px] sm:text-xs font-semibold transition whitespace-nowrap ${
                   vatRate === 0
-                    ? "border-[#d4af37] bg-[#d4af37]/15 text-[#f3d27a]"
-                    : "border-gray-800 bg-[#0d1017] text-gray-400 hover:text-white"
+                    ? "border-[#238264] bg-[#dceee4]/15 text-[#f3d27a]"
+                    : "border-slate-200 bg-white text-slate-600 hover:text-slate-900"
                 }`}
               >
                 Không VAT
@@ -385,8 +385,8 @@ function InvoiceCreateForm() {
                 onClick={() => setVatRate(8)}
                 className={`min-h-[38px] px-2 py-2 rounded-lg border text-[11px] sm:text-xs font-semibold transition whitespace-nowrap ${
                   vatRate === 8
-                    ? "border-[#d4af37] bg-[#d4af37]/20 text-[#f3d27a]"
-                    : "border-gray-800 bg-[#0d1017] text-gray-400 hover:text-white"
+                    ? "border-[#238264] bg-[#dceee4]/20 text-[#f3d27a]"
+                    : "border-slate-200 bg-white text-slate-600 hover:text-slate-900"
                 }`}
               >
                 ✓ VAT 8%
@@ -397,8 +397,8 @@ function InvoiceCreateForm() {
                 onClick={() => setVatRate(10)}
                 className={`min-h-[38px] px-2 py-2 rounded-lg border text-[11px] sm:text-xs font-semibold transition whitespace-nowrap ${
                   vatRate === 10
-                    ? "border-[#d4af37] bg-[#d4af37]/20 text-[#f3d27a]"
-                    : "border-gray-800 bg-[#0d1017] text-gray-400 hover:text-white"
+                    ? "border-[#238264] bg-[#dceee4]/20 text-[#f3d27a]"
+                    : "border-slate-200 bg-white text-slate-600 hover:text-slate-900"
                 }`}
               >
                 ✓ VAT 10%
@@ -407,9 +407,9 @@ function InvoiceCreateForm() {
           </div>
 
           <div className="w-full sm:w-auto text-left sm:text-right space-y-1.5 text-xs">
-            <div className="flex items-center justify-between sm:justify-end gap-4 text-gray-400">
+            <div className="flex items-center justify-between sm:justify-end gap-4 text-slate-600">
               <span>Cộng tiền dịch vụ:</span>
-              <span className="font-mono tabular-nums text-white font-semibold">
+              <span className="font-mono tabular-nums text-slate-900 font-semibold">
                 {subtotalAmount.toLocaleString("vi-VN")}đ
               </span>
             </div>
@@ -421,9 +421,9 @@ function InvoiceCreateForm() {
                 </span>
               </div>
             )}
-            <div className="pt-2 mt-1.5 border-t border-gray-800 flex items-baseline justify-between sm:justify-end gap-4 text-sm font-bold text-white">
+            <div className="pt-2 mt-1.5 border-t border-slate-200 flex items-baseline justify-between sm:justify-end gap-4 text-sm font-bold text-slate-900">
               <span>TỔNG CỘNG THANH TOÁN:</span>
-              <span className="text-lg sm:text-xl font-mono tabular-nums text-emerald-400">
+              <span className="text-lg sm:text-xl font-mono tabular-nums text-emerald-700">
                 {totalAmount.toLocaleString("vi-VN")}đ
               </span>
             </div>
@@ -434,18 +434,18 @@ function InvoiceCreateForm() {
       {/* Due Date & Notes */}
       <div className="quanly-card grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div>
-          <label className="block text-xs font-bold text-white mb-1">
+          <label className="block text-xs font-bold text-slate-900 mb-1">
             📅 Hạn thanh toán (nếu có)
           </label>
           <input
             type="date"
             value={dueDate}
             onChange={(e) => setDueDate(e.target.value)}
-            className="w-full bg-[#0d1017] border border-gray-800 rounded-lg px-3 py-2 text-xs text-white focus:outline-none focus:border-[#d4af37]"
+            className="w-full bg-white border border-slate-200 rounded-lg px-3 py-2 text-xs text-slate-900 focus:outline-none focus:border-[#238264]"
           />
         </div>
         <div>
-          <label className="block text-xs font-bold text-white mb-1">
+          <label className="block text-xs font-bold text-slate-900 mb-1">
             📝 Ghi chú trên phiếu
           </label>
           <input
@@ -453,13 +453,13 @@ function InvoiceCreateForm() {
             value={notes}
             onChange={(e) => setNotes(e.target.value)}
             placeholder="Ví dụ: Đã nhận cọc 50%, thanh toán phần còn lại khi giao hồ sơ..."
-            className="w-full bg-[#0d1017] border border-gray-800 rounded-lg px-3 py-2 text-xs text-white focus:outline-none focus:border-[#d4af37]"
+            className="w-full bg-white border border-slate-200 rounded-lg px-3 py-2 text-xs text-slate-900 focus:outline-none focus:border-[#238264]"
           />
         </div>
       </div>
 
       {/* Bottom Action Footer */}
-      <div className="flex justify-end pt-4 border-t border-gray-800">
+      <div className="flex justify-end pt-4 border-t border-slate-200">
         <div className="quanly-action-bar">
           <Link href="/quanly/invoices" className="quanly-btn-secondary">
             Hủy
@@ -477,7 +477,7 @@ export default function InvoiceCreatePage() {
   return (
     <Suspense
       fallback={
-        <div className="quanly-content-container text-center py-20 text-gray-400">
+        <div className="quanly-content-container text-center py-20 text-slate-600">
           Đang tải giao diện lập phiếu thanh toán...
         </div>
       }

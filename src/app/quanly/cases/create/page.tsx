@@ -377,7 +377,7 @@ function CaseCreateForm() {
 
   if (initLoading) {
     return (
-      <div className="quanly-content-container text-center py-20 text-gray-400">
+      <div className="quanly-content-container text-center py-20 text-slate-600">
         Đang nạp dữ liệu từ báo giá...
       </div>
     );
@@ -391,20 +391,20 @@ function CaseCreateForm() {
           <div className="flex flex-wrap items-center gap-2">
             <Link
               href="/quanly/cases"
-              className="text-xs text-gray-300 hover:text-white px-2.5 py-1.5 rounded-lg bg-gray-900 border border-gray-800 inline-flex items-center"
+              className="text-xs text-slate-700 hover:text-slate-900 px-2.5 py-1.5 rounded-lg bg-slate-50 border border-slate-200 inline-flex items-center"
             >
               ← Danh sách hồ sơ
             </Link>
             {quoteId && (
-              <span className="text-[11px] px-2.5 py-1 rounded-lg bg-amber-950/60 text-amber-300 border border-amber-800/40 truncate max-w-full">
+              <span className="text-[11px] px-2.5 py-1 rounded-lg bg-amber-50/60 text-amber-700 border border-amber-800/40 truncate max-w-full">
                 Chuyển từ báo giá: {quoteId}
               </span>
             )}
           </div>
-          <h1 className="text-xl sm:text-2xl font-bold text-white tracking-tight mt-2.5">
+          <h1 className="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight mt-2.5">
             📂 Tiếp nhận Hồ sơ Xử lý Mới
           </h1>
-          <p className="text-xs sm:text-sm text-gray-400 mt-1">
+          <p className="text-xs sm:text-sm text-slate-600 mt-1">
             Khởi tạo hồ sơ, ghi nhận phương tiện, checklist giấy tờ và giá trị thực hiện
           </p>
         </div>
@@ -417,7 +417,7 @@ function CaseCreateForm() {
       </div>
 
       {error && (
-        <div role="alert" className="p-3 bg-red-950/40 border border-red-800/60 rounded-xl text-xs text-red-300">
+        <div role="alert" className="p-3 bg-red-50/40 border border-red-800/60 rounded-xl text-xs text-red-700">
           ⚠️ {error}
         </div>
       )}
@@ -428,12 +428,12 @@ function CaseCreateForm() {
         <div className="space-y-4 sm:space-y-6 min-w-0">
           {/* Section: Customer Information */}
           <div className="quanly-card">
-            <h2 className="text-sm font-bold text-white flex items-center gap-2 mb-4">
+            <h2 className="text-sm font-bold text-slate-900 flex items-center gap-2 mb-4">
               <span>👤</span> Thông tin khách hàng
             </h2>
 
             <div className="flex flex-wrap gap-4 mb-4">
-              <label className="flex items-center gap-2 text-xs text-gray-300 cursor-pointer">
+              <label className="flex items-center gap-2 text-xs text-slate-700 cursor-pointer">
                 <input
                   type="radio"
                   name="custType"
@@ -443,7 +443,7 @@ function CaseCreateForm() {
                 />
                 Cá nhân
               </label>
-              <label className="flex items-center gap-2 text-xs text-gray-300 cursor-pointer">
+              <label className="flex items-center gap-2 text-xs text-slate-700 cursor-pointer">
                 <input
                   type="radio"
                   name="custType"
@@ -457,7 +457,7 @@ function CaseCreateForm() {
 
             <div className="space-y-3">
               <div>
-                <label className="block text-[11px] text-gray-400 mb-1">
+                <label className="block text-[11px] text-slate-600 mb-1">
                   Họ tên người liên hệ / Đại diện *
                 </label>
                 <input
@@ -466,67 +466,67 @@ function CaseCreateForm() {
                   value={customerName}
                   onChange={(e) => setCustomerName(e.target.value)}
                   placeholder="Ví dụ: Nguyễn Văn Tuấn"
-                  className="w-full bg-[#0d1017] border border-gray-800 rounded-lg px-3 py-2 text-xs text-white focus:outline-none focus:border-[#d4af37]"
+                  className="w-full bg-white border border-slate-200 rounded-lg px-3 py-2 text-xs text-slate-900 focus:outline-none focus:border-[#238264]"
                 />
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-[11px] text-gray-400 mb-1">Số điện thoại *</label>
+                  <label className="block text-[11px] text-slate-600 mb-1">Số điện thoại *</label>
                   <input
                     type="tel"
                     required
                     value={customerPhone}
                     onChange={(e) => setCustomerPhone(e.target.value)}
                     placeholder="0908xxxxxx"
-                    className="w-full bg-[#0d1017] border border-gray-800 rounded-lg px-3 py-2 text-xs text-white focus:outline-none focus:border-[#d4af37]"
+                    className="w-full bg-white border border-slate-200 rounded-lg px-3 py-2 text-xs text-slate-900 focus:outline-none focus:border-[#238264]"
                   />
                 </div>
                 <div>
-                  <label className="block text-[11px] text-gray-400 mb-1">Tên Zalo (nếu có)</label>
+                  <label className="block text-[11px] text-slate-600 mb-1">Tên Zalo (nếu có)</label>
                   <input
                     type="text"
                     value={zaloName}
                     onChange={(e) => setZaloName(e.target.value)}
                     placeholder="Zalo khách"
-                    className="w-full bg-[#0d1017] border border-gray-800 rounded-lg px-3 py-2 text-xs text-white focus:outline-none focus:border-[#d4af37]"
+                    className="w-full bg-white border border-slate-200 rounded-lg px-3 py-2 text-xs text-slate-900 focus:outline-none focus:border-[#238264]"
                   />
                 </div>
               </div>
 
               {customerType === "company" && (
-                <div className="p-3 bg-black/40 border border-gray-800 rounded-lg space-y-3 mt-2">
+                <div className="p-3 bg-slate-100 border border-slate-200 rounded-lg space-y-3 mt-2">
                   <div>
-                    <label className="block text-[11px] text-gray-400 mb-1">Tên doanh nghiệp</label>
+                    <label className="block text-[11px] text-slate-600 mb-1">Tên doanh nghiệp</label>
                     <input
                       type="text"
                       value={companyName}
                       onChange={(e) => setCompanyName(e.target.value)}
                       placeholder="Công ty Cổ phần / TNHH..."
-                      className="w-full bg-[#0d1017] border border-gray-800 rounded-lg px-3 py-2 text-xs text-white focus:outline-none focus:border-[#d4af37]"
+                      className="w-full bg-white border border-slate-200 rounded-lg px-3 py-2 text-xs text-slate-900 focus:outline-none focus:border-[#238264]"
                     />
                   </div>
                   <div>
-                    <label className="block text-[11px] text-gray-400 mb-1">Mã số thuế (MST)</label>
+                    <label className="block text-[11px] text-slate-600 mb-1">Mã số thuế (MST)</label>
                     <input
                       type="text"
                       value={taxId}
                       onChange={(e) => setTaxId(e.target.value)}
                       placeholder="03xxxxxxxx"
-                      className="w-full bg-[#0d1017] border border-gray-800 rounded-lg px-3 py-2 text-xs text-white focus:outline-none focus:border-[#d4af37]"
+                      className="w-full bg-white border border-slate-200 rounded-lg px-3 py-2 text-xs text-slate-900 focus:outline-none focus:border-[#238264]"
                     />
                   </div>
                 </div>
               )}
 
               <div>
-                <label className="block text-[11px] text-gray-400 mb-1">Địa chỉ khách hàng</label>
+                <label className="block text-[11px] text-slate-600 mb-1">Địa chỉ khách hàng</label>
                 <input
                   type="text"
                   value={customerAddress}
                   onChange={(e) => setCustomerAddress(e.target.value)}
                   placeholder="Quận/Huyện, Tỉnh/TP..."
-                  className="w-full bg-[#0d1017] border border-gray-800 rounded-lg px-3 py-2 text-xs text-white focus:outline-none focus:border-[#d4af37]"
+                  className="w-full bg-white border border-slate-200 rounded-lg px-3 py-2 text-xs text-slate-900 focus:outline-none focus:border-[#238264]"
                 />
               </div>
             </div>
@@ -535,10 +535,10 @@ function CaseCreateForm() {
           {/* Section: Vehicle / Fleet Information */}
           <div className="quanly-card">
             <div className="quanly-section-head mb-3">
-              <h2 className="text-sm font-bold text-white flex items-center gap-2">
+              <h2 className="text-sm font-bold text-slate-900 flex items-center gap-2">
                 <span>🚗</span> Thông tin phương tiện tiếp nhận
               </h2>
-              <label className="cursor-pointer px-3 py-1.5 rounded-lg bg-[#d4af37]/10 border border-[#d4af37]/30 text-[#d4af37] text-[11px] font-semibold hover:bg-[#d4af37]/20 transition inline-flex items-center gap-1.5 shrink-0">
+              <label className="cursor-pointer px-3 py-1.5 rounded-lg bg-[#dceee4]/10 border border-[#238264]/30 text-[#17624b] text-[11px] font-semibold hover:bg-[#dceee4]/20 transition inline-flex items-center gap-1.5 shrink-0">
                 <input
                   type="file"
                   accept="image/*"
@@ -550,35 +550,35 @@ function CaseCreateForm() {
             </div>
 
             {ocrStatus === "scanning" && (
-              <div className="p-2.5 bg-amber-950/40 border border-amber-800/60 rounded-xl text-xs text-amber-300 flex items-center gap-2 mb-4 animate-pulse">
+              <div className="p-2.5 bg-amber-50/40 border border-amber-800/60 rounded-xl text-xs text-amber-700 flex items-center gap-2 mb-4 animate-pulse">
                 ⚡ Đang kết nối Gemini 2.5 Flash để đọc số khung, số máy, biển số và tên chủ xe...
               </div>
             )}
             {ocrStatus === "success" && (
-              <div className="p-2.5 bg-emerald-950/40 border border-emerald-800/60 rounded-xl text-xs text-emerald-300 flex flex-wrap items-center justify-between gap-2 mb-4">
+              <div className="p-2.5 bg-emerald-50/40 border border-emerald-800/60 rounded-xl text-xs text-emerald-700 flex flex-wrap items-center justify-between gap-2 mb-4">
                 <span>
                   ✓ Đã nhận diện thành công ({ocrConfidence === "high" ? "Độ tin cậy 95%" : "Độ tin cậy 75%"}) • Tự động điền dữ liệu xe
                 </span>
                 {ocrStoragePath && (
-                  <span className="text-[10px] text-emerald-400/70 font-mono">Đã lưu trữ private</span>
+                  <span className="text-[10px] text-emerald-700/70 font-mono">Đã lưu trữ private</span>
                 )}
               </div>
             )}
             {ocrStatus === "error" && (
-              <div className="p-2.5 bg-red-950/40 border border-red-800/60 rounded-xl text-xs text-red-300 flex items-center gap-2 mb-4">
+              <div className="p-2.5 bg-red-50/40 border border-red-800/60 rounded-xl text-xs text-red-700 flex items-center gap-2 mb-4">
                 ⚠️ Không thể nhận diện tự động từ ảnh. Vui lòng nhập thông tin xe thủ công bên dưới.
               </div>
             )}
 
             {ocrPreview && (
-              <div className="mb-4 border border-gray-800 rounded-lg overflow-hidden max-h-36 flex items-center justify-center bg-black/60">
+              <div className="mb-4 border border-slate-200 rounded-lg overflow-hidden max-h-36 flex items-center justify-center bg-black/60">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={ocrPreview} alt="Cà vẹt xe" className="max-h-36 object-contain" />
               </div>
             )}
 
             <div className="flex flex-wrap gap-4 mb-4">
-              <label className="flex items-center gap-2 text-xs text-gray-300 cursor-pointer">
+              <label className="flex items-center gap-2 text-xs text-slate-700 cursor-pointer">
                 <input
                   type="radio"
                   name="vMode"
@@ -588,7 +588,7 @@ function CaseCreateForm() {
                 />
                 1 xe cụ thể
               </label>
-              <label className="flex items-center gap-2 text-xs text-gray-300 cursor-pointer">
+              <label className="flex items-center gap-2 text-xs text-slate-700 cursor-pointer">
                 <input
                   type="radio"
                   name="vMode"
@@ -604,46 +604,46 @@ function CaseCreateForm() {
               <div className="space-y-3">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div>
-                    <label className="block text-[11px] text-gray-400 mb-1">Biển số xe</label>
+                    <label className="block text-[11px] text-slate-600 mb-1">Biển số xe</label>
                     <input
                       type="text"
                       value={licensePlate}
                       onChange={(e) => setLicensePlate(e.target.value)}
                       placeholder="51K-892.45"
-                      className="w-full bg-[#0d1017] border border-gray-800 rounded-lg px-3 py-2 text-xs text-white uppercase font-mono focus:outline-none focus:border-[#d4af37]"
+                      className="w-full bg-white border border-slate-200 rounded-lg px-3 py-2 text-xs text-slate-900 uppercase font-mono focus:outline-none focus:border-[#238264]"
                     />
                   </div>
                   <div>
-                    <label className="block text-[11px] text-gray-400 mb-1">Tên chủ trên cavet</label>
+                    <label className="block text-[11px] text-slate-600 mb-1">Tên chủ trên cavet</label>
                     <input
                       type="text"
                       value={ownerName}
                       onChange={(e) => setOwnerName(e.target.value)}
                       placeholder="Tên chủ xe"
-                      className="w-full bg-[#0d1017] border border-gray-800 rounded-lg px-3 py-2 text-xs text-white focus:outline-none focus:border-[#d4af37]"
+                      className="w-full bg-white border border-slate-200 rounded-lg px-3 py-2 text-xs text-slate-900 focus:outline-none focus:border-[#238264]"
                     />
                   </div>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div>
-                    <label className="block text-[11px] text-gray-400 mb-1">Hãng xe (Brand)</label>
+                    <label className="block text-[11px] text-slate-600 mb-1">Hãng xe (Brand)</label>
                     <input
                       type="text"
                       value={vehicleBrand}
                       onChange={(e) => setVehicleBrand(e.target.value)}
                       placeholder="Toyota, Ford, Hyundai..."
-                      className="w-full bg-[#0d1017] border border-gray-800 rounded-lg px-3 py-2 text-xs text-white focus:outline-none focus:border-[#d4af37]"
+                      className="w-full bg-white border border-slate-200 rounded-lg px-3 py-2 text-xs text-slate-900 focus:outline-none focus:border-[#238264]"
                     />
                   </div>
                   <div>
-                    <label className="block text-[11px] text-gray-400 mb-1">Dòng xe / Đời xe</label>
+                    <label className="block text-[11px] text-slate-600 mb-1">Dòng xe / Đời xe</label>
                     <input
                       type="text"
                       value={vehicleModel}
                       onChange={(e) => setVehicleModel(e.target.value)}
                       placeholder="Innova 2021..."
-                      className="w-full bg-[#0d1017] border border-gray-800 rounded-lg px-3 py-2 text-xs text-white focus:outline-none focus:border-[#d4af37]"
+                      className="w-full bg-white border border-slate-200 rounded-lg px-3 py-2 text-xs text-slate-900 focus:outline-none focus:border-[#238264]"
                     />
                   </div>
                 </div>
@@ -651,7 +651,7 @@ function CaseCreateForm() {
             ) : (
               <div className="space-y-3">
                 <div>
-                  <label className="block text-[11px] text-gray-400 mb-1">
+                  <label className="block text-[11px] text-slate-600 mb-1">
                     Mô tả lô xe / Đội xe
                   </label>
                   <input
@@ -659,17 +659,17 @@ function CaseCreateForm() {
                     value={fleetDesc}
                     onChange={(e) => setFleetDesc(e.target.value)}
                     placeholder="Ví dụ: Đội 5 xe tải Hino vận chuyển hàng Tân Bình"
-                    className="w-full bg-[#0d1017] border border-gray-800 rounded-lg px-3 py-2 text-xs text-white focus:outline-none focus:border-[#d4af37]"
+                    className="w-full bg-white border border-slate-200 rounded-lg px-3 py-2 text-xs text-slate-900 focus:outline-none focus:border-[#238264]"
                   />
                 </div>
                 <div>
-                  <label className="block text-[11px] text-gray-400 mb-1">Số lượng xe</label>
+                  <label className="block text-[11px] text-slate-600 mb-1">Số lượng xe</label>
                   <input
                     type="number"
                     min={1}
                     value={fleetCount}
                     onChange={(e) => setFleetCount(Math.max(1, parseInt(e.target.value) || 1))}
-                    className="w-32 bg-[#0d1017] border border-gray-800 rounded-lg px-3 py-2 text-xs text-white focus:outline-none focus:border-[#d4af37]"
+                    className="w-32 bg-white border border-slate-200 rounded-lg px-3 py-2 text-xs text-slate-900 focus:outline-none focus:border-[#238264]"
                   />
                 </div>
               </div>
@@ -682,10 +682,10 @@ function CaseCreateForm() {
           {/* Section: Services Cart */}
           <div className="quanly-card">
             <div className="quanly-section-head mb-4">
-              <h2 className="text-sm font-bold text-white flex items-center gap-2">
+              <h2 className="text-sm font-bold text-slate-900 flex items-center gap-2">
                 <span>📋</span> Dịch vụ pháp lý cần xử lý
               </h2>
-              <span className="text-xs font-mono tabular-nums font-bold text-emerald-400 shrink-0">
+              <span className="text-xs font-mono tabular-nums font-bold text-emerald-700 shrink-0">
                 Tổng: {subtotal.toLocaleString("vi-VN")}đ
               </span>
             </div>
@@ -695,7 +695,7 @@ function CaseCreateForm() {
               <select
                 value={selectedCatalogId}
                 onChange={(e) => setSelectedCatalogId(e.target.value)}
-                className="w-full sm:flex-1 min-w-0 bg-[#0d1017] border border-gray-800 rounded-lg px-3 py-2 text-xs text-gray-300 focus:outline-none focus:border-[#d4af37]"
+                className="w-full sm:flex-1 min-w-0 bg-white border border-slate-200 rounded-lg px-3 py-2 text-xs text-slate-700 focus:outline-none focus:border-[#238264]"
               >
                 <option value="">-- Chọn dịch vụ từ danh mục chuẩn --</option>
                 {catalog.map((c) => (
@@ -718,38 +718,38 @@ function CaseCreateForm() {
               {services.map((s, idx) => (
                 <div
                   key={s.id}
-                  className="p-3 bg-black/40 border border-gray-800/80 rounded-xl space-y-2.5"
+                  className="p-3 bg-slate-100 border border-slate-200/80 rounded-xl space-y-2.5"
                 >
                   <div className="flex items-center justify-between gap-2">
                     <input
                       type="text"
                       value={s.name}
                       onChange={(e) => handleUpdateService(idx, "name", e.target.value)}
-                      className="flex-1 min-w-0 bg-transparent text-xs font-semibold text-white focus:outline-none focus:border-b border-[#d4af37]"
+                      className="flex-1 min-w-0 bg-transparent text-xs font-semibold text-slate-900 focus:outline-none focus:border-b border-[#238264]"
                     />
                     <button
                       type="button"
                       onClick={() => handleRemoveService(idx)}
                       aria-label="Xóa dịch vụ"
-                      className="text-gray-500 hover:text-red-400 text-xs px-1.5 py-1 shrink-0"
+                      className="text-slate-500 hover:text-red-700 text-xs px-1.5 py-1 shrink-0"
                     >
                       ✕
                     </button>
                   </div>
                   <div className="grid grid-cols-2 sm:flex sm:items-center gap-2.5">
                     <div className="flex items-center gap-1.5 min-w-0">
-                      <span className="text-[11px] text-gray-500 shrink-0">Đơn giá:</span>
+                      <span className="text-[11px] text-slate-500 shrink-0">Đơn giá:</span>
                       <input
                         type="number"
                         value={s.price}
                         onChange={(e) =>
                           handleUpdateService(idx, "price", parseInt(e.target.value) || 0)
                         }
-                        className="w-full sm:w-28 min-w-0 bg-[#0d1017] border border-gray-800 rounded px-2 py-1.5 text-xs text-white font-mono"
+                        className="w-full sm:w-28 min-w-0 bg-white border border-slate-200 rounded px-2 py-1.5 text-xs text-slate-900 font-mono"
                       />
                     </div>
                     <div className="flex items-center gap-1.5 min-w-0">
-                      <span className="text-[11px] text-gray-500 shrink-0">SL:</span>
+                      <span className="text-[11px] text-slate-500 shrink-0">SL:</span>
                       <input
                         type="number"
                         min={1}
@@ -757,10 +757,10 @@ function CaseCreateForm() {
                         onChange={(e) =>
                           handleUpdateService(idx, "quantity", parseInt(e.target.value) || 1)
                         }
-                        className="w-full sm:w-16 min-w-0 bg-[#0d1017] border border-gray-800 rounded px-2 py-1.5 text-xs text-white font-mono text-center"
+                        className="w-full sm:w-16 min-w-0 bg-white border border-slate-200 rounded px-2 py-1.5 text-xs text-slate-900 font-mono text-center"
                       />
                     </div>
-                    <span className="col-span-2 sm:col-span-1 sm:ml-auto text-right text-xs font-mono tabular-nums font-semibold text-emerald-400">
+                    <span className="col-span-2 sm:col-span-1 sm:ml-auto text-right text-xs font-mono tabular-nums font-semibold text-emerald-700">
                       {(s.price * s.quantity).toLocaleString("vi-VN")}đ
                     </span>
                   </div>
@@ -770,7 +770,7 @@ function CaseCreateForm() {
               <button
                 type="button"
                 onClick={handleAddCustomService}
-                className="w-full py-2.5 border border-dashed border-gray-800 rounded-lg text-xs text-gray-400 hover:text-white hover:border-gray-600 transition"
+                className="w-full py-2.5 border border-dashed border-slate-200 rounded-lg text-xs text-slate-600 hover:text-slate-900 hover:border-gray-600 transition"
               >
                 + Thêm dịch vụ tùy biến khác
               </button>
@@ -780,14 +780,14 @@ function CaseCreateForm() {
           {/* Section: Document Checklist */}
           <div className="quanly-card">
             <div className="quanly-section-head mb-2">
-              <h2 className="text-sm font-bold text-white flex items-center gap-2">
+              <h2 className="text-sm font-bold text-slate-900 flex items-center gap-2">
                 <span>📑</span> Checklist Giấy tờ tiếp nhận
               </h2>
-              <span className="text-[11px] font-mono text-amber-300 shrink-0">
+              <span className="text-[11px] font-mono text-amber-700 shrink-0">
                 {documents.length} mục
               </span>
             </div>
-            <p className="text-[11px] text-gray-400 mb-3">
+            <p className="text-[11px] text-slate-600 mb-3">
               Chọn từ danh mục chuẩn, chọn &ldquo;Nhập tay...&rdquo; trong danh sách hoặc bấm thêm dòng tự nhập
             </p>
 
@@ -797,7 +797,7 @@ function CaseCreateForm() {
                 aria-label="Chọn giấy tờ từ danh mục chuẩn"
                 value={selectedDocCatalogId}
                 onChange={(e) => setSelectedDocCatalogId(e.target.value)}
-                className="w-full sm:flex-1 min-w-0 bg-[#0d1017] border border-gray-800 rounded-lg px-3 py-2 text-xs text-gray-200 focus:outline-none focus:border-[#d4af37]"
+                className="w-full sm:flex-1 min-w-0 bg-white border border-slate-200 rounded-lg px-3 py-2 text-xs text-slate-800 focus:outline-none focus:border-[#238264]"
               >
                 <option value="">-- Chọn giấy tờ từ danh mục chuẩn --</option>
                 {STANDARD_DOCUMENT_CATALOG.map((item) => {
@@ -827,9 +827,9 @@ function CaseCreateForm() {
 
             {/* Inline Custom Input when selecting custom option from dropdown */}
             {selectedDocCatalogId === CUSTOM_DOCUMENT_OPTION && (
-              <div className="mb-3 p-3 rounded-xl border border-[#d4af37]/35 bg-[#d4af37]/5 space-y-2.5">
+              <div className="mb-3 p-3 rounded-xl border border-[#238264]/35 bg-[#dceee4]/5 space-y-2.5">
                 <div className="flex items-center justify-between gap-2">
-                  <span className="text-[11px] font-bold text-[#e8c766]">
+                  <span className="text-[11px] font-bold text-[#114c3a]">
                     Nhập tay giấy tờ ngoài danh mục
                   </span>
                   <button
@@ -839,7 +839,7 @@ function CaseCreateForm() {
                       setCustomDocName("");
                       setCustomDocNote("");
                     }}
-                    className="text-[11px] text-gray-400 hover:text-white"
+                    className="text-[11px] text-slate-600 hover:text-slate-900"
                   >
                     Đóng
                   </button>
@@ -856,7 +856,7 @@ function CaseCreateForm() {
                     }
                   }}
                   placeholder="Tên giấy tờ cần thu (VD: Giấy ủy quyền viết tay...)"
-                  className="w-full bg-[#0d1017] border border-gray-700 rounded-lg px-3 py-2 text-xs text-white focus:outline-none focus:border-[#d4af37]"
+                  className="w-full bg-white border border-slate-300 rounded-lg px-3 py-2 text-xs text-slate-900 focus:outline-none focus:border-[#238264]"
                 />
                 <div className="flex flex-col sm:flex-row gap-2">
                   <input
@@ -870,7 +870,7 @@ function CaseCreateForm() {
                       }
                     }}
                     placeholder="Ghi chú (bản gốc / công chứng...)"
-                    className="w-full sm:flex-1 bg-[#0d1017] border border-gray-800 rounded-lg px-3 py-2 text-xs text-gray-200 focus:outline-none focus:border-[#d4af37]"
+                    className="w-full sm:flex-1 bg-white border border-slate-200 rounded-lg px-3 py-2 text-xs text-slate-800 focus:outline-none focus:border-[#238264]"
                   />
                   <button
                     type="button"
@@ -887,10 +887,10 @@ function CaseCreateForm() {
               {documents.map((d, idx) => (
                 <div
                   key={d.id}
-                  className="p-2.5 bg-black/40 border border-gray-800 rounded-xl space-y-2"
+                  className="p-2.5 bg-slate-100 border border-slate-200 rounded-xl space-y-2"
                 >
                   <div className="flex items-center gap-2 min-w-0">
-                    <span className="text-[11px] font-mono text-gray-500 w-4 shrink-0">
+                    <span className="text-[11px] font-mono text-slate-500 w-4 shrink-0">
                       {idx + 1}.
                     </span>
                     <input
@@ -898,13 +898,13 @@ function CaseCreateForm() {
                       value={d.name}
                       onChange={(e) => handleUpdateDocument(idx, "name", e.target.value)}
                       placeholder="Nhập tên giấy tờ cần thu..."
-                      className="flex-1 min-w-0 bg-transparent text-xs font-semibold text-gray-100 border-b border-transparent focus:border-[#d4af37] focus:outline-none pb-0.5"
+                      className="flex-1 min-w-0 bg-transparent text-xs font-semibold text-slate-900 border-b border-transparent focus:border-[#238264] focus:outline-none pb-0.5"
                     />
                     <button
                       type="button"
                       onClick={() => handleRemoveDocument(idx)}
                       aria-label="Xóa giấy tờ"
-                      className="text-gray-500 hover:text-red-400 text-xs px-1.5 py-1 shrink-0"
+                      className="text-slate-500 hover:text-red-700 text-xs px-1.5 py-1 shrink-0"
                     >
                       ✕
                     </button>
@@ -916,17 +916,17 @@ function CaseCreateForm() {
                       value={d.note || ""}
                       onChange={(e) => handleUpdateDocument(idx, "note", e.target.value)}
                       placeholder="Ghi chú (bản chính / công chứng...)"
-                      className="flex-1 min-w-0 bg-transparent text-[11px] text-gray-400 border-b border-gray-800/80 focus:border-gray-600 focus:outline-none pb-0.5"
+                      className="flex-1 min-w-0 bg-transparent text-[11px] text-slate-600 border-b border-slate-200/80 focus:border-gray-600 focus:outline-none pb-0.5"
                     />
                     <select
                       value={d.status}
                       onChange={(e) => handleUpdateDocument(idx, "status", e.target.value)}
                       className={`w-full sm:w-auto shrink-0 text-[11px] font-medium px-2.5 py-1.5 rounded-lg border focus:outline-none ${
                         d.status === "received"
-                          ? "bg-emerald-950/40 text-emerald-300 border-emerald-800/40"
+                          ? "bg-emerald-50/40 text-emerald-700 border-emerald-800/40"
                           : d.status === "missing"
-                            ? "bg-rose-950/40 text-rose-300 border-rose-800/40"
-                            : "bg-gray-900 text-gray-300 border-gray-800"
+                            ? "bg-rose-50/40 text-rose-700 border-rose-800/40"
+                            : "bg-slate-50 text-slate-700 border-slate-200"
                       }`}
                     >
                       <option value="required">Cần thu</option>
@@ -941,7 +941,7 @@ function CaseCreateForm() {
             <button
               type="button"
               onClick={handleAddCustomDocumentRow}
-              className="mt-3 w-full py-2.5 border border-dashed border-gray-800 rounded-lg text-xs text-gray-400 hover:text-white hover:border-gray-600 transition"
+              className="mt-3 w-full py-2.5 border border-dashed border-slate-200 rounded-lg text-xs text-slate-600 hover:text-slate-900 hover:border-gray-600 transition"
             >
               + Thêm dòng nhập tay
             </button>
@@ -949,7 +949,7 @@ function CaseCreateForm() {
 
           {/* Section: Notes */}
           <div className="quanly-card">
-            <label className="block text-xs font-bold text-white mb-2">
+            <label className="block text-xs font-bold text-slate-900 mb-2">
               📝 Ghi chú yêu cầu xử lý
             </label>
             <textarea
@@ -957,14 +957,14 @@ function CaseCreateForm() {
               value={notes}
               onChange={(e) => setNotes(e.target.value)}
               placeholder="Ví dụ: Khách cần gấp ngày thứ 6, đã gửi giấy ủy quyền gốc..."
-              className="w-full bg-[#0d1017] border border-gray-800 rounded-lg p-3 text-xs text-white focus:outline-none focus:border-[#d4af37]"
+              className="w-full bg-white border border-slate-200 rounded-lg p-3 text-xs text-slate-900 focus:outline-none focus:border-[#238264]"
             />
           </div>
         </div>
       </div>
 
       {/* Bottom Action Footer */}
-      <div className="pt-4 border-t border-gray-800 flex justify-end">
+      <div className="pt-4 border-t border-slate-200 flex justify-end">
         <div className="quanly-action-bar">
           <Link href="/quanly/cases" className="quanly-btn-secondary">
             Hủy
@@ -982,7 +982,7 @@ export default function CaseCreatePage() {
   return (
     <Suspense
       fallback={
-        <div className="quanly-content-container text-center py-20 text-gray-400">
+        <div className="quanly-content-container text-center py-20 text-slate-600">
           Đang tải giao diện tiếp nhận hồ sơ...
         </div>
       }

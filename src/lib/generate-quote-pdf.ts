@@ -15,7 +15,8 @@ const captureQuoteCanvas = async (elementId: string, scale = 2) => {
       scale,
       useCORS: true,
       logging: false,
-      backgroundColor: '#ffffff'
+      backgroundColor: '#ffffff',
+      windowWidth: Math.max(1024, element.scrollWidth),
     });
 
     return canvas;
@@ -29,16 +30,15 @@ const captureQuoteCanvas = async (elementId: string, scale = 2) => {
 
 export const generateQuotePdf = async (elementId: string, filename: string = 'BaoGia_SaigonMotor.pdf') => {
   try {
-    const canvas = await captureQuoteCanvas(elementId, 3);
+    const canvas = await captureQuoteCanvas(elementId, 2);
     if (!canvas) return false;
-
-    const imgData = canvas.toDataURL('image/png');
 
     // Khổ A4 (210 x 297 mm)
     const pdf = new jsPDF({
       orientation: 'portrait',
       unit: 'mm',
-      format: 'a4'
+      format: 'a4',
+      compress: true,
     });
 
     const pdfWidth = pdf.internal.pageSize.getWidth();
@@ -47,18 +47,45 @@ export const generateQuotePdf = async (elementId: string, filename: string = 'Ba
     // Margin 10mm
     const margin = 10;
     const contentWidth = pdfWidth - (margin * 2);
-    const contentHeight = (canvas.height * contentWidth) / canvas.width;
     const printableHeight = pdfHeight - margin * 2;
+    const pixelsPerMm = canvas.width / contentWidth;
+    const pagePixels = Math.floor(printableHeight * pixelsPerMm);
+    const element = document.getElementById(elementId)!;
+    const bounds = element.getBoundingClientRect();
+    const ratio = canvas.width / bounds.width;
+    const rows = Array.from(element.querySelectorAll('tr, [data-pdf-keep]')).map(row => {
+      const rect = row.getBoundingClientRect();
+      return { top: Math.floor((rect.top - bounds.top) * ratio), bottom: Math.ceil((rect.bottom - bounds.top) * ratio) };
+    });
 
+    // Crop each page so content cannot paint into adjacent pages' white margins.
+    // Move a row to the next page when it would otherwise be cut in half.
+    let offset = 0;
     let pageIndex = 0;
-    let remainingHeight = contentHeight;
-    do {
+    while (offset < canvas.height) {
+      let end = Math.min(offset + pagePixels, canvas.height);
+      const crossingRow = rows.find(row => row.top < end && row.bottom > end && row.top > offset);
+      if (crossingRow) end = crossingRow.top;
+      const pageCanvas = document.createElement('canvas');
+      pageCanvas.width = canvas.width;
+      pageCanvas.height = end - offset;
+      const context = pageCanvas.getContext('2d');
+      if (!context) return false;
+      context.drawImage(canvas, 0, offset, canvas.width, end - offset, 0, 0, canvas.width, end - offset);
       if (pageIndex > 0) pdf.addPage();
-      const y = margin - pageIndex * printableHeight;
-      pdf.addImage(imgData, 'PNG', margin, y, contentWidth, contentHeight);
-      remainingHeight -= printableHeight;
+      pdf.addImage(pageCanvas.toDataURL('image/jpeg', 0.96), 'JPEG', margin, margin, contentWidth, pageCanvas.height / pixelsPerMm);
+      offset = end;
       pageIndex += 1;
-    } while (remainingHeight > 0);
+      pageCanvas.width = pageCanvas.height = 0;
+    }
+    if (pageIndex > 1) {
+      for (let page = 1; page <= pageIndex; page += 1) {
+        pdf.setPage(page);
+        pdf.setFontSize(9);
+        pdf.setTextColor(97, 115, 107);
+        pdf.text(`${page} / ${pageIndex}`, pdfWidth / 2, pdfHeight - 5, { align: 'center' });
+      }
+    }
     
     pdf.save(filename);
     return true;

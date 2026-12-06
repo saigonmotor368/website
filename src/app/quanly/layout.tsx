@@ -10,14 +10,14 @@ export const metadata: Metadata = {
   appleWebApp: {
     capable: true,
     title: "Saigon Motor",
-    statusBarStyle: "black-translucent",
+    statusBarStyle: "default",
   },
   robots: { index: false, follow: false, noarchive: true, nocache: true },
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0b0e14",
-  colorScheme: "dark",
+  themeColor: "#f3f7f3",
+  colorScheme: "light",
   viewportFit: "cover",
 };
 

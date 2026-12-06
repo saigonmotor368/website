@@ -42,7 +42,22 @@ export default function ManagementShell({ children }: { children: React.ReactNod
     };
   }, []);
 
+  useEffect(() => {
+    if (!sidebarOpen) return;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const close = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setSidebarOpen(false);
+    };
+    document.addEventListener("keydown", close);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      document.removeEventListener("keydown", close);
+    };
+  }, [sidebarOpen]);
+
   const isMenuRouteActive =
+    pathname?.startsWith("/quanly/quotes") ||
     pathname?.startsWith("/quanly/customers") ||
     pathname?.startsWith("/quanly/costs") ||
     pathname?.startsWith("/quanly/leads") ||
@@ -78,11 +93,11 @@ export default function ManagementShell({ children }: { children: React.ReactNod
           <span>Tổng quan</span>
         </Link>
         <Link
-          href="/quanly/quotes"
-          className={pathname?.startsWith("/quanly/quotes") ? "quanly-mobile-nav-item is-active" : "quanly-mobile-nav-item"}
+          href="/quanly/quick-quote"
+          className={pathname === "/quanly/quick-quote" ? "quanly-mobile-nav-item is-active" : "quanly-mobile-nav-item"}
         >
           <IconQuotes className="w-[18px] h-[18px] shrink-0" />
-          <span>Báo giá</span>
+          <span>Báo giá nhanh</span>
         </Link>
         <Link
           href="/quanly/cases"
