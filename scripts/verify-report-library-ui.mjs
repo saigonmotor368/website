@@ -21,7 +21,7 @@ try{
  });
  const page=await context.newPage();const errors=[];page.on('pageerror',e=>errors.push(e.message));fs.mkdirSync('output/report-library-20261206',{recursive:true});
  for(const path of ['/quanly','/quanly/costs']){
-  await page.goto(base+path);await page.getByRole('region',{name:'Lọc thời gian báo cáo'}).waitFor();
+  await page.goto(base+path);if(path==='/quanly')await page.getByLabel('Chọn thời gian báo cáo',{exact:true}).click();await page.getByRole('region',{name:'Lọc thời gian báo cáo'}).waitFor();
   const today=new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Ho_Chi_Minh'}).format(new Date());assert.equal(await page.getByLabel('Từ ngày',{exact:true}).inputValue(),today.slice(0,7)+'-01');
   await page.getByRole('button',{name:'Tháng trước',exact:true}).click();await page.waitForTimeout(300);assert.equal(await page.getByRole('button',{name:'Tháng trước',exact:true}).getAttribute('aria-pressed'),'true');
   await page.getByLabel('Từ ngày',{exact:true}).fill('2026-10-05');await page.getByLabel('Đến ngày',{exact:true}).fill('2026-10-18');await page.getByRole('button',{name:'Áp dụng',exact:true}).click();await page.waitForTimeout(300);assert.match(ranges.at(-1).query,/start=2026-10-05&end=2026-10-18/);

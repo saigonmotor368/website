@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { getCurrentStaff } from "@/lib/staff-auth";
 import { getSupabaseAdmin } from "@/lib/supabase-admin";
-import { SupabaseEntities } from "@/lib/supabase-entities";
+import { periodFinancialReport } from "@/lib/financial-report";
 
 import { parseReportRange, reportBounds } from "@/lib/report-range";
 
@@ -18,7 +18,7 @@ export async function GET(request: Request) {
   const admin = getSupabaseAdmin();
 
   try {
-    const metricsPromise = SupabaseEntities.getFinancialMetrics(range);
+    const metricsPromise = periodFinancialReport(range);
     const quotesPromise = admin
       .from("quotes")
       .select("id, quote_number, status, total_amount, created_at, customer_snapshot, data")
@@ -33,7 +33,7 @@ export async function GET(request: Request) {
       .order("received_at", { ascending: false })
       .limit(5);
 
-    const [metrics, quotesResult, casesResult] = await Promise.all([
+    const [{ metrics, charts }, quotesResult, casesResult] = await Promise.all([
       metricsPromise,
       quotesPromise,
       casesPromise,
@@ -87,7 +87,7 @@ export async function GET(request: Request) {
     });
 
     return NextResponse.json(
-      { range, metrics, recentQuotes, recentCases },
+      { range, metrics, charts, recentQuotes, recentCases },
       { headers: { "Cache-Control": "private, no-store" } }
     );
   } catch (error) {

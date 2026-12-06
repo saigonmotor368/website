@@ -1,5 +1,6 @@
 import { getSupabaseAdmin } from "@/lib/supabase-admin";
 import { reportBounds, type ReportRange } from "@/lib/report-range";
+import { dashboardCharts } from "@/lib/dashboard-series";
 
 // Paginate with a stable key: Supabase's per-request row cap must not truncate totals.
 export async function reportRows<T>(query: (from: number, to: number) => PromiseLike<{ data: T[] | null; error: { message: string } | null }>): Promise<T[]> {
@@ -32,7 +33,7 @@ export function calculatePeriodFinancials(invoices: Invoice[], payments: Payment
   return { issuedRevenue, collectedMoney, pendingDebt, approvedCosts, netProfit: Math.max(0, issuedRevenue - approvedCosts) };
 }
 
-export async function periodFinancialMetrics(range: ReportRange) {
+export async function periodFinancialReport(range: ReportRange) {
   const admin = getSupabaseAdmin();
   const { startAt, endBefore } = reportBounds(range);
   const [invoices, payments, costs, cases, quotes] = await Promise.all([
@@ -43,10 +44,13 @@ export async function periodFinancialMetrics(range: ReportRange) {
     admin.from("quotes").select("id", { count: "exact", head: true }).is("data->>_entity_type", null).gte("created_at", startAt).lt("created_at", endBefore),
   ]);
   if (quotes.error) throw new Error(quotes.error.message);
-  return {
+  const metrics = {
     ...calculatePeriodFinancials(invoices, payments, costs.reduce((sum, cost) => sum + Number(cost.amount || 0), 0), range),
     totalQuotes: quotes.count || 0,
     activeCases: cases.filter(item => item.status === "new" || item.status === "processing").length,
     completedCases: cases.filter(item => item.status === "completed").length,
   };
+  return { metrics, charts: dashboardCharts(invoices, payments, cases, range) };
 }
+
+export async function periodFinancialMetrics(range: ReportRange) { return (await periodFinancialReport(range)).metrics; }
