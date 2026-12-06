@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import ManagementSidebar from "./ManagementSidebar";
 import ManagementHeader from "./ManagementHeader";
@@ -13,23 +14,28 @@ import {
   IconQuotes,
 } from "./QuanlyIcons";
 
-export default function ManagementShell({ children }: { children: React.ReactNode }) {
+type StaffInfo = { name: string | null; email: string | null; role: string | null };
+
+export default function ManagementShell({ children, initialStaff }: { children: React.ReactNode; initialStaff?: StaffInfo }) {
   const pathname = usePathname();
+  const router = useRouter();
   const [sidebarOpen, setSidebarOpen] = useState(false);
-  const [staffInfo, setStaffInfo] = useState<{
-    name: string | null;
-    email: string | null;
-    role: string | null;
-  }>({ name: null, email: null, role: null });
+  const [staffInfo, setStaffInfo] = useState<StaffInfo>(initialStaff || { name: null, email: null, role: null });
 
   useEffect(() => {
     let ignore = false;
-    fetch("/api/auth/me")
-      .then((res) => (res.ok ? res.json() : null))
+    const checkSession = () => fetch("/api/auth/me", { cache: "no-store" })
+      .then((res) => {
+        if (res.status === 401 && !ignore) {
+          router.replace(`/dang-nhap-noi-bo?next=${encodeURIComponent(pathname || "/quanly")}`);
+          router.refresh();
+        }
+        return res.ok ? res.json() : null;
+      })
       .then((data) => {
         if (!ignore && data) {
           setStaffInfo({
-            name: data.profile?.full_name || null,
+            name: data.profile?.fullName || data.profile?.full_name || null,
             email: data.user?.email || null,
             role: data.profile?.role || null,
           });
@@ -37,10 +43,19 @@ export default function ManagementShell({ children }: { children: React.ReactNod
       })
       .catch(() => {});
 
+    void checkSession();
+    const onFocus = () => { if (document.visibilityState === "visible") void checkSession(); };
+    window.addEventListener("focus", onFocus);
+    window.addEventListener("pageshow", onFocus);
+    document.addEventListener("visibilitychange", onFocus);
+
     return () => {
       ignore = true;
+      window.removeEventListener("focus", onFocus);
+      window.removeEventListener("pageshow", onFocus);
+      document.removeEventListener("visibilitychange", onFocus);
     };
-  }, []);
+  }, [pathname, router]);
 
   useEffect(() => {
     if (!sidebarOpen) return;

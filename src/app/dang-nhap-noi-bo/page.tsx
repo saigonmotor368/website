@@ -5,6 +5,7 @@ import { FormEvent, Suspense, useEffect, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import Link from "next/link";
 import { passkeyErrorMessage, supportsStaffPasskeys, runStaffPasskey } from "@/lib/staff-passkeys-browser";
+import styles from "./login.module.css";
 
 type AuthMode = "login" | "forgot" | "reset";
 
@@ -21,12 +22,18 @@ function AuthForm() {
   const [message, setMessage] = useState("");
   const [recoveryToken, setRecoveryToken] = useState("");
   const [passkeyEnabled, setPasskeyEnabled] = useState(false);
+  const [showPassword, setShowPassword] = useState(false);
+  const [activeEmail, setActiveEmail] = useState("");
 
   useEffect(() => {
     let ignore = false;
     fetch("/api/auth/passkeys", { cache: "no-store" })
       .then(response => response.ok ? response.json() : null)
       .then(data => { if (!ignore) setPasskeyEnabled(data?.enabled === true && supportsStaffPasskeys()); })
+      .catch(() => {});
+    fetch("/api/auth/me", { cache: "no-store" })
+      .then(response => response.ok ? response.json() : null)
+      .then(data => { if (!ignore && data?.authenticated && typeof data.user?.email === "string") setActiveEmail(data.user.email); })
       .catch(() => {});
     return () => { ignore = true; };
   }, []);
@@ -191,367 +198,75 @@ function AuthForm() {
     }
   }
 
+  const feedback = <>
+    {error && <p role="alert" className={styles.error}>{error}</p>}
+    {message && <p role="status" className={styles.success}>{message}</p>}
+  </>;
+  const backToLogin = () => {
+    setMode("login"); setError(""); setMessage(""); setRecoveryToken("");
+    window.history.replaceState(null, "", "/dang-nhap-noi-bo");
+  };
+
   return (
-    <div
-      style={{
-        width: 440,
-        maxWidth: "calc(100vw - 32px)",
-        minWidth: 0,
-        background: "#171c27",
-        border: "1px solid #303744",
-        borderRadius: 24,
-        padding: "clamp(22px, 6vw, 36px)",
-        color: "white",
-        boxShadow: "0 14px 36px rgba(0,0,0,0.22)",
-      }}
-    >
-      <div style={{ textAlign: "center", marginBottom: 26 }}>
-        <span
-          style={{
-            width: 96,
-            height: 96,
-            display: "inline-grid",
-            placeItems: "center",
-            overflow: "hidden",
-            borderRadius: 24,
-            background: "radial-gradient(circle at 50% 35%, rgba(212, 175, 55, 0.22), rgba(15, 20, 30, 0.98) 76%)",
-            border: "1px solid rgba(212, 175, 55, 0.38)",
-            boxShadow: "0 14px 34px rgba(0, 0, 0, 0.5), 0 0 24px rgba(212, 175, 55, 0.12)",
-          }}
-        >
-          <Image src="/logo_sgm_gold.png" alt="Saigon Motor" width={78} height={78} priority />
-        </span>
-        <h1 style={{ color: "#d8aa55", marginTop: 14, fontSize: "1.45rem", fontWeight: 800 }}>
-          {mode === "login" && "Saigon Motor"}
-          {mode === "forgot" && "Quên mật khẩu"}
-          {mode === "reset" && "Thiết lập mật khẩu mới"}
-        </h1>
-        <p style={{ color: "#9aa4b2", marginTop: 6, fontSize: "0.88rem" }}>
-          {mode === "login" && "Hệ thống quản lý hồ sơ & dịch vụ nội bộ"}
-          {mode === "forgot" && "Nhập email tài khoản để nhận liên kết khôi phục."}
-          {mode === "reset" && "Nhập mật khẩu mới cho tài khoản nội bộ."}
-        </p>
-      </div>
+    <section className={styles.card} aria-labelledby="auth-heading">
+      <header className={styles.brand}>
+        <span className={styles.logo}><Image src="/logo_sgm_gold.png" alt="Saigon Motor" width={44} height={44} priority /></span>
+        <div>
+          <p className={styles.eyebrow}>SAIGON MOTOR</p>
+          <h1 id="auth-heading">{mode === "login" ? "Đăng nhập quản lý" : mode === "forgot" ? "Quên mật khẩu" : "Đặt mật khẩu mới"}</h1>
+        </div>
+      </header>
+      <p className={styles.intro}>{mode === "login" ? "Hồ sơ, báo giá và công việc trong ngày." : mode === "forgot" ? "Nhập email tài khoản để nhận liên kết khôi phục." : "Tạo mật khẩu mới để đăng nhập lại tài khoản."}</p>
+      {mode === "login" && activeEmail && <div className={styles.sessionNotice} role="status"><p>Phiên của <strong>{activeEmail}</strong> vẫn còn hiệu lực.</p><button type="button" onClick={openWorkspace}>Tiếp tục vào quản lý →</button></div>}
 
-      {mode === "login" && (
-        <form onSubmit={handleLogin} noValidate>
-          <label style={{ display: "grid", gap: 6, marginBottom: 16, fontSize: "0.88rem" }}>
-            Email
-            <input
-              name="email"
-              type="email"
-              required
-              autoComplete="username"
-              placeholder="nhanvien@saigonmotor.vn"
-              style={{
-                padding: "12px 14px",
-                borderRadius: 10,
-                border: "1px solid #3d4656",
-                background: "#0d1117",
-                color: "white",
-                width: "100%",
-                minWidth: 0,
-              }}
-            />
-          </label>
-          <label style={{ display: "grid", gap: 6, marginBottom: 12, fontSize: "0.88rem" }}>
-            <div style={{ display: "flex", justifyContent: "space-between" }}>
-              <span>Mật khẩu</span>
-              <Link
-                href="/dang-nhap-noi-bo?mode=forgot"
-                onClick={() => {
-                  setMode("forgot");
-                  setError("");
-                  setMessage("");
-                }}
-                style={{
-                  background: "rgba(216, 170, 85, 0.1)",
-                  border: "1px solid rgba(216, 170, 85, 0.3)",
-                  color: "#d8aa55",
-                  fontSize: "0.82rem",
-                  cursor: "pointer",
-                  padding: "10px 12px",
-                  minHeight: 44,
-                  display: "inline-flex",
-                  alignItems: "center",
-                  borderRadius: 8,
-                }}
-              >
-                Quên mật khẩu / Đặt lại
-              </Link>
-            </div>
-            <input
-              name="password"
-              type="password"
-              required
-              autoComplete="current-password"
-              style={{
-                padding: "12px 14px",
-                borderRadius: 10,
-                border: "1px solid #3d4656",
-                background: "#0d1117",
-                color: "white",
-                width: "100%",
-                minWidth: 0,
-              }}
-            />
-          </label>
-
-          {error ? (
-            <p role="alert" style={{ color: "#ff7b86", fontSize: "0.86rem", marginBottom: 14 }}>
-              {error}
-            </p>
-          ) : null}
-
-          <button
-            type="submit"
-            disabled={loading}
-            style={{
-              width: "100%",
-              padding: 13,
-              border: 0,
-              borderRadius: 10,
-              background: "#d8aa55",
-              color: "#151515",
-              fontWeight: 800,
-              cursor: loading ? "wait" : "pointer",
-              marginTop: 8,
-            }}
-          >
-            {loading ? "Đang xác thực..." : "Đăng nhập"}
+      {mode === "login" && <form onSubmit={handleLogin} className={styles.form} noValidate>
+        <div className={styles.field}>
+          <label htmlFor="sgm-login-email">Email</label>
+          <input id="sgm-login-email" name="email" type="email" inputMode="email" autoComplete="username" autoCapitalize="none" spellCheck={false} required placeholder="Email tài khoản SGM" />
+        </div>
+        <div className={styles.field}>
+          <div className={styles.labelRow}>
+            <label htmlFor="sgm-login-password">Mật khẩu</label>
+            <Link href="/dang-nhap-noi-bo?mode=forgot" onClick={() => { setMode("forgot"); setError(""); setMessage(""); }} className={styles.forgot}>Quên mật khẩu?</Link>
+          </div>
+          <div className={styles.passwordField}>
+            <input id="sgm-login-password" name="password" type={showPassword ? "text" : "password"} required autoComplete="current-password" placeholder="Nhập mật khẩu" />
+            <button type="button" className={styles.reveal} aria-label={showPassword ? "Ẩn mật khẩu" : "Hiện mật khẩu"} aria-pressed={showPassword} onClick={() => setShowPassword(value => !value)}>{showPassword ? "Ẩn" : "Hiện"}</button>
+          </div>
+        </div>
+        {feedback}
+        <button type="submit" disabled={loading} className={styles.primary}>{loading ? "Đang xác thực…" : "Đăng nhập"}<span aria-hidden="true">→</span></button>
+        {passkeyEnabled && <>
+          <div className={styles.divider}><span>hoặc</span></div>
+          <button type="button" disabled={loading} onClick={() => void handlePasskeyLogin()} className={styles.passkey}>
+            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" aria-hidden="true"><path d="M5 9a7 7 0 0 1 14 0m-11 1a4 4 0 0 1 8 0v4m-4-5v6a9 9 0 0 1-2 6M5 13v2a7 7 0 0 1-1 4m4-6v2a11 11 0 0 1-1 5m12-7v2a7 7 0 0 0 1 4m-5-1a12 12 0 0 0 2 3" /></svg>
+            Face ID / Vân tay
           </button>
-          {passkeyEnabled && <div style={{ marginTop: 18 }}>
-            <div style={{ textAlign: "center", fontSize: "0.8rem", color: "#9aa4b2", marginBottom: 12 }}>hoặc dùng passkey đã thêm</div>
-            <button type="button" disabled={loading} onClick={() => void handlePasskeyLogin()} style={{ width: "100%", minHeight: 48, borderRadius: 10, border: "1px solid #7cae91", background: "#eaf4ed", color: "#245b43", fontWeight: 700, padding: "12px 14px", cursor: loading ? "wait" : "pointer" }}>
-              Đăng nhập Face ID / vân tay
-            </button>
-            <p style={{ color: "#9aa4b2", fontSize: "0.78rem", marginTop: 10, lineHeight: 1.6 }}>Thiết bị có thể dùng Face ID, vân tay hoặc mã khóa máy. Thêm passkey sau khi đăng nhập bằng mật khẩu, tại mục Bảo mật tài khoản.</p>
-          </div>}
-        </form>
-      )}
+          <p className={styles.hint}>Dùng passkey đã thêm trên thiết bị. Thiết lập tại mục Bảo mật tài khoản sau khi đăng nhập.</p>
+        </>}
+      </form>}
 
-      {mode === "forgot" && (
-        <form onSubmit={handleForgot} noValidate>
-          <label style={{ display: "grid", gap: 6, marginBottom: 18, fontSize: "0.88rem" }}>
-            Email tài khoản
-            <input
-              name="email"
-              type="email"
-              required
-              autoComplete="email"
-              placeholder="nhanvien@saigonmotor.vn"
-              style={{
-                padding: "12px 14px",
-                borderRadius: 10,
-                border: "1px solid #3d4656",
-                background: "#0d1117",
-                color: "white",
-                width: "100%",
-                minWidth: 0,
-              }}
-            />
-          </label>
+      {mode === "forgot" && <form onSubmit={handleForgot} className={styles.form} noValidate>
+        <div className={styles.field}><label htmlFor="sgm-recovery-email">Email tài khoản</label><input id="sgm-recovery-email" name="email" type="email" inputMode="email" autoCapitalize="none" spellCheck={false} autoComplete="email" required placeholder="Email tài khoản SGM" /></div>
+        {feedback}
+        <button type="submit" disabled={loading} className={styles.primary}>{loading ? "Đang gửi…" : "Gửi liên kết khôi phục"}</button>
+        <button type="button" disabled={loading} className={styles.secondary} onClick={backToLogin}>← Quay lại đăng nhập</button>
+      </form>}
 
-          {error ? (
-            <p role="alert" style={{ color: "#ff7b86", fontSize: "0.86rem", marginBottom: 14 }}>
-              {error}
-            </p>
-          ) : null}
-          {message ? (
-            <p role="status" style={{ color: "#69d8c3", fontSize: "0.86rem", marginBottom: 14 }}>
-              {message}
-            </p>
-          ) : null}
-
-          <button
-            type="submit"
-            disabled={loading}
-            style={{
-              width: "100%",
-              padding: 13,
-              border: 0,
-              borderRadius: 10,
-              background: "#d8aa55",
-              color: "#151515",
-              fontWeight: 800,
-              cursor: loading ? "wait" : "pointer",
-            }}
-          >
-            {loading ? "Đang gửi..." : "Gửi liên kết khôi phục"}
-          </button>
-
-          <button
-            type="button"
-            onClick={() => {
-              setMode("login");
-              setError("");
-              setMessage("");
-            }}
-            style={{
-              width: "100%",
-              marginTop: 12,
-              padding: 10,
-              background: "transparent",
-              border: "1px solid #3d4656",
-              borderRadius: 10,
-              color: "#9aa4b2",
-              cursor: "pointer",
-              fontSize: "0.86rem",
-            }}
-          >
-            ← Quay lại đăng nhập
-          </button>
-        </form>
-      )}
-
-      {mode === "reset" && (
-        <form onSubmit={handleReset} noValidate>
-          <label style={{ display: "grid", gap: 6, marginBottom: 14, fontSize: "0.88rem" }}>
-            Mật khẩu mới (tối thiểu 8 ký tự)
-            <input
-              name="password"
-              type="password"
-              required
-              minLength={8}
-              autoComplete="new-password"
-              style={{
-                padding: "12px 14px",
-                borderRadius: 10,
-                border: "1px solid #3d4656",
-                background: "#0d1117",
-                color: "white",
-                width: "100%",
-                minWidth: 0,
-              }}
-            />
-          </label>
-          <label style={{ display: "grid", gap: 6, marginBottom: 16, fontSize: "0.88rem" }}>
-            Xác nhận mật khẩu mới
-            <input
-              name="confirmPassword"
-              type="password"
-              required
-              minLength={8}
-              autoComplete="new-password"
-              style={{
-                padding: "12px 14px",
-                borderRadius: 10,
-                border: "1px solid #3d4656",
-                background: "#0d1117",
-                color: "white",
-                width: "100%",
-                minWidth: 0,
-              }}
-            />
-          </label>
-
-          {error ? (
-            <p role="alert" style={{ color: "#ff7b86", fontSize: "0.86rem", marginBottom: 14 }}>
-              {error}
-            </p>
-          ) : null}
-          {message ? (
-            <p role="status" style={{ color: "#69d8c3", fontSize: "0.86rem", marginBottom: 14 }}>
-              {message}
-            </p>
-          ) : null}
-
-          <button
-            type="submit"
-            disabled={loading}
-            style={{
-              width: "100%",
-              padding: 13,
-              border: 0,
-              borderRadius: 10,
-              background: "#d8aa55",
-              color: "#151515",
-              fontWeight: 800,
-              cursor: loading ? "wait" : "pointer",
-            }}
-          >
-            {loading ? "Đang lưu..." : "Cập nhật mật khẩu"}
-          </button>
-
-          <button
-            type="button"
-            onClick={() => {
-              setMode("login");
-              setError("");
-              setMessage("");
-            }}
-            style={{
-              width: "100%",
-              marginTop: 12,
-              padding: 10,
-              background: "transparent",
-              border: "1px solid #3d4656",
-              borderRadius: 10,
-              color: "#9aa4b2",
-              cursor: "pointer",
-              fontSize: "0.86rem",
-            }}
-          >
-            ← Quay lại đăng nhập
-          </button>
-        </form>
-      )}
-
-      <div style={{ textAlign: "center", marginTop: 24, fontSize: "0.78rem", color: "#6c7687" }}>
-        <Link href="/" style={{ color: "#9aa4b2", textDecoration: "underline" }}>
-          Về trang chủ Saigon Motor
-        </Link>
-      </div>
-    </div>
+      {mode === "reset" && <form onSubmit={handleReset} className={styles.form} noValidate>
+        <div className={styles.field}><label htmlFor="sgm-new-password">Mật khẩu mới</label><input id="sgm-new-password" name="password" type="password" minLength={8} autoComplete="new-password" required placeholder="Tối thiểu 8 ký tự" /></div>
+        <div className={styles.field}><label htmlFor="sgm-confirm-password">Xác nhận mật khẩu mới</label><input id="sgm-confirm-password" name="confirmPassword" type="password" minLength={8} autoComplete="new-password" required placeholder="Nhập lại mật khẩu mới" /></div>
+        {feedback}
+        <button type="submit" disabled={loading} className={styles.primary}>{loading ? "Đang lưu…" : "Cập nhật mật khẩu"}</button>
+        <button type="button" disabled={loading} className={styles.secondary} onClick={backToLogin}>← Quay lại đăng nhập</button>
+      </form>}
+      <footer className={styles.footer}><span>Dành cho nhân sự Saigon Motor</span><Link href="/">Về trang chủ ↗</Link></footer>
+    </section>
   );
 }
 
 export default function LoginPage() {
-  return (
-    <main
-      style={{
-        minHeight: "100vh",
-        display: "grid",
-        placeItems: "center",
-        background: "#0d1117",
-        padding: "max(16px, env(safe-area-inset-top)) 16px max(16px, env(safe-area-inset-bottom))",
-      }}
-    >
-      <Suspense
-        fallback={
-          <div
-            role="status"
-            style={{
-              display: "flex",
-              flexDirection: "column",
-              alignItems: "center",
-              gap: 14,
-              color: "#cbd5e1",
-              textAlign: "center",
-            }}
-          >
-            <div
-              style={{
-                width: 112,
-                height: 112,
-                display: "grid",
-                placeItems: "center",
-                overflow: "hidden",
-                borderRadius: 28,
-                background: "radial-gradient(circle at 50% 35%, rgba(212, 175, 55, 0.22), rgba(15, 20, 30, 0.98) 76%)",
-                border: "1px solid rgba(212, 175, 55, 0.38)",
-                boxShadow: "0 18px 42px rgba(0, 0, 0, 0.55), 0 0 28px rgba(212, 175, 55, 0.14)",
-              }}
-            >
-              <Image src="/logo_sgm_gold.png" alt="Saigon Motor" width={92} height={92} priority />
-            </div>
-            <strong style={{ color: "white", letterSpacing: ".08em" }}>SAIGON MOTOR</strong>
-            <span style={{ fontSize: ".86rem" }}>Đang tải hệ thống quản lý...</span>
-          </div>
-        }
-      >
-        <AuthForm />
-      </Suspense>
-    </main>
-  );
+  return <main className={styles.page}>
+    <Suspense fallback={<section className={styles.card} role="status"><div className={styles.loading}>Đang mở trang đăng nhập…</div></section>}><AuthForm /></Suspense>
+  </main>;
 }

@@ -1,3 +1,4 @@
+import { temporaryStaffSession } from './lib/temporary-staff-session.mjs';
 // Run with the local app on port 3100. Every backend request is mocked.
 const {chromium}=await import('playwright').catch(()=>import('../tmp/mobile-qa/node_modules/playwright/index.mjs'));
 import assert from 'node:assert/strict';
@@ -5,10 +6,11 @@ import fs from 'node:fs';
 import {randomBytes} from 'node:crypto';
 const out='output/staff-passkeys-20261206';fs.mkdirSync(out,{recursive:true});
 const browser=await chromium.launch({executablePath:process.env.SGM_CHROME_PATH||'C:/Program Files/Google/Chrome/Application/chrome.exe',headless:true});
+let uiStaff;
 try {
  const context=await browser.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true});
  const page=await context.newPage();const pageErrors=[];page.on('pageerror',e=>pageErrors.push(e.message));
- const token='eyJhbGciOiJub25lIn0.'+Buffer.from(JSON.stringify({exp:Math.floor(Date.now()/1000)+3600})).toString('base64url')+'.ui-test';
+ uiStaff=await temporaryStaffSession();const token=uiStaff.token;
  await context.addCookies([{name:'sgm_staff_access',value:token,domain:'localhost',path:'/'}]);
  const cdp=await context.newCDPSession(page);await cdp.send('WebAuthn.enable');await cdp.send('WebAuthn.addVirtualAuthenticator',{options:{protocol:'ctap2',transport:'internal',hasResidentKey:true,hasUserVerification:true,isUserVerified:true,automaticPresenceSimulation:true}});
  let credentials=[],registeredId='',assertions=0,currentChallenge='';
@@ -40,11 +42,11 @@ try {
  });
  await page.goto('http://localhost:3100/quanly/security');await page.getByRole('button',{name:'＋ Thêm Face ID / vân tay'}).click();await page.getByText('Thiết bị kiểm thử',{exact:true}).waitFor();assert.ok(registeredId);
  await page.screenshot({path:`${out}/security-mobile.png`,fullPage:true});
- await context.clearCookies();await page.goto('http://localhost:3100/dang-nhap-noi-bo?next=%2Fquanly%2Fsecurity');await page.getByRole('button',{name:'Đăng nhập Face ID / vân tay'}).click();await page.waitForURL('**/quanly/security');assert.equal(assertions,1);
+ await context.clearCookies();await page.goto('http://localhost:3100/dang-nhap-noi-bo?next=%2Fquanly%2Fsecurity');await page.getByRole('button',{name:'Face ID / Vân tay'}).click();await page.waitForURL('**/quanly/security');assert.equal(assertions,1);
  page.once('dialog',dialog=>dialog.accept());await page.getByRole('button',{name:'Xóa passkey'}).click();await page.getByText('Tài khoản chưa có passkey.').waitFor();
  await page.goto('http://localhost:3100/dang-nhap-noi-bo');
  await page.evaluate(()=>{Object.defineProperty(navigator.credentials,'get',{configurable:true,value:async()=>{throw new DOMException('User cancelled','NotAllowedError');}});});
- await page.getByRole('button',{name:'Đăng nhập Face ID / vân tay'}).click();await page.getByText(/Chưa hoàn tất xác nhận trên thiết bị/).waitFor();assert.equal(assertions,1);
+ await page.getByRole('button',{name:'Face ID / Vân tay'}).click();await page.getByText(/Chưa hoàn tất xác nhận trên thiết bị/).waitFor();assert.equal(assertions,1);
  for(const width of [360,390,768,1440]){
   await page.setViewportSize({width,height:900});
   for(const path of ['/dang-nhap-noi-bo','/quanly/security']){
@@ -55,4 +57,4 @@ try {
  }
  assert.deepEqual(pageErrors,[]);
  console.log('PASS: virtual authenticator registration and sign-in, resident credential, signed UV, cancellation, deletion, 8 responsive screens; all APIs mocked');
-}finally{await browser.close();}
+}finally{await browser.close();await uiStaff?.cleanup();}

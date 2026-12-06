@@ -1,4 +1,7 @@
 import type { Metadata, Viewport } from "next";
+import { headers } from "next/headers";
+import { redirect } from "next/navigation";
+import { getCurrentStaff } from "@/lib/staff-auth";
 import ManagementShell from "./components/ManagementShell";
 import "./quanly.css";
 
@@ -21,6 +24,12 @@ export const viewport: Viewport = {
   viewportFit: "cover",
 };
 
-export default function ManagementLayout({ children }: { children: React.ReactNode }) {
-  return <ManagementShell>{children}</ManagementShell>;
+export default async function ManagementLayout({ children }: { children: React.ReactNode }) {
+  const staff = await getCurrentStaff();
+  if (!staff) {
+    const path = (await headers()).get("x-sgm-return-to") || "/quanly";
+    const next = path === "/quanly" || path.startsWith("/quanly/") || path.startsWith("/quanly?") ? path : "/quanly";
+    redirect(`/dang-nhap-noi-bo?next=${encodeURIComponent(next)}`);
+  }
+  return <ManagementShell initialStaff={{ name: staff.profile.full_name, email: staff.user.email || null, role: staff.profile.role }}>{children}</ManagementShell>;
 }

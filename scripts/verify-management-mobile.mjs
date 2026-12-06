@@ -1,4 +1,5 @@
-// Start the local app on port 3100, then run: node scripts/verify-management-mobile.mjs
+import { temporaryStaffSession } from './lib/temporary-staff-session.mjs';
+// Start the local app on port 3100, then run: node --env-file=.env.local scripts/verify-management-mobile.mjs
 // Optional isolated test dependency: npm install --prefix tmp/mobile-qa --no-save --package-lock=false playwright
 // All APIs are mocked. The test must never write customer/business records.
 const { chromium } = await import('playwright').catch(() => import('../tmp/mobile-qa/node_modules/playwright/index.mjs'));
@@ -6,11 +7,12 @@ import fs from 'node:fs';
 import assert from 'node:assert/strict';
 const out='output/management-mobile-20261206';fs.mkdirSync(out,{recursive:true});
 const browser=await chromium.launch({executablePath:process.env.SGM_CHROME_PATH || 'C:/Program Files/Google/Chrome/Application/chrome.exe',headless:true});
+let uiStaff;
 try {
 const context=await browser.newContext({viewport:{width:390,height:844},deviceScaleFactor:1,isMobile:true,hasTouch:true,acceptDownloads:true});
-// Synthetic browser-only cookie lets the local UI render; every internal API is mocked.
-// This is not a Supabase credential or an authenticated production acceptance test.
-const token='eyJhbGciOiJub25lIn0.'+Buffer.from(JSON.stringify({exp:Math.floor(Date.now()/1000)+3600})).toString('base64url')+'.ui-test';
+// A genuine temporary staff session passes the server guard; client data APIs are mocked.
+// The disposable test user/profile is removed after this local UI test.
+uiStaff=await temporaryStaffSession();const token=uiStaff.token;
 await context.addCookies([{name:'sgm_staff_access',value:token,domain:'localhost',path:'/'}]);
 const services=[
  {id:'mb',code:'MB',name:'Sang tên xe máy',group_name:'Nhóm 1: Sang tên',vehicle_type:'motorbike',suggested_price:1500000},
@@ -91,4 +93,4 @@ const longDownload=page.waitForEvent('download',{timeout:90000});await page.getB
 assert.equal(mutations,0);assert.deepEqual(errors,[]);
 fs.writeFileSync(`${out}/ui-qa.json`,JSON.stringify({report,mutations,pageErrors:errors,checks:['vehicle filtering','independent baskets','quantity','VAT','zero-price validation','accent-insensitive search','PDF download','JPG download','60 responsive screens','sidebar Escape','expired session and retry']},null,2));
 console.log('PASS:',report.length,'responsive screens; quick quote interactions; PDF/JPG downloads; no API writes; no page errors');
-} finally { await browser.close(); }
+} finally { await browser.close(); await uiStaff?.cleanup(); }

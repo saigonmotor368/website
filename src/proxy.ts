@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { createClient } from "@supabase/supabase-js";
 
 function expired(token: string) {
   try {
@@ -11,13 +12,22 @@ function expired(token: string) {
   }
 }
 
-function loginRedirect(request: NextRequest, isSubdomain: boolean) {
-  const loginPath = "/dang-nhap-noi-bo";
-  const url = isSubdomain
-    ? new URL(loginPath, request.url)
-    : new URL(loginPath, request.url);
-  url.searchParams.set("next", request.nextUrl.pathname);
-  return NextResponse.redirect(url);
+function loginRedirect(request: NextRequest) {
+  const url = new URL("/dang-nhap-noi-bo", request.url);
+  url.searchParams.set("next", request.nextUrl.pathname + request.nextUrl.search);
+  const response = NextResponse.redirect(url);
+  response.headers.set("Cache-Control", "private, no-store");
+  return response;
+}
+
+function authenticatedResponse(request: NextRequest) {
+  const headers = new Headers(request.headers);
+  headers.set("x-sgm-return-to", request.nextUrl.pathname + request.nextUrl.search);
+  headers.set("cookie", request.cookies.toString());
+  const response = NextResponse.next({ request: { headers } });
+  response.headers.set("X-Robots-Tag", "noindex, nofollow");
+  response.headers.set("Cache-Control", "private, no-store");
+  return response;
 }
 
 export async function proxy(request: NextRequest) {
@@ -57,65 +67,36 @@ export async function proxy(request: NextRequest) {
     return NextResponse.next();
   }
 
-  // Auth verification
   const access = request.cookies.get("sgm_staff_access")?.value;
   const refresh = request.cookies.get("sgm_staff_refresh")?.value;
-
-  if (access && !expired(access)) {
-    const res = NextResponse.next();
-    if (pathname.startsWith("/quanly")) {
-      res.headers.set("X-Robots-Tag", "noindex, nofollow");
-    }
-    return res;
-  }
-
-  if (!refresh) {
-    return loginRedirect(request, isSubdomain);
-  }
+  if (!access && !refresh) return loginRedirect(request);
 
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL || process.env.SUPABASE_URL;
   const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
-  if (!url || !key) return loginRedirect(request, isSubdomain);
-
+  if (!url || !key) return loginRedirect(request);
+  // A decoded expiry is only a refresh hint. Always verify the JWT signature.
+  const auth = createClient(url, key, { auth: { persistSession: false, autoRefreshToken: false } });
+  const isVerified = async (token: string) => {
+    const { data, error } = await auth.auth.getClaims(token);
+    return !error && !!data?.claims.sub && data.claims.iss === `${url.replace(/\/$/, "")}/auth/v1` && data.claims.role === "authenticated";
+  };
   try {
-    const tokenResponse = await fetch(`${url}/auth/v1/token?grant_type=refresh_token`, {
-      method: "POST",
-      headers: {
-        apikey: key,
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({ refresh_token: refresh }),
-    });
+    if (access && !expired(access) && await isVerified(access)) return authenticatedResponse(request);
+    if (!refresh) return loginRedirect(request);
+    const { data, error } = await auth.auth.refreshSession({ refresh_token: refresh });
+    const session = data.session;
+    if (error || !session || !await isVerified(session.access_token)) return loginRedirect(request);
 
-    if (!tokenResponse.ok) return loginRedirect(request, isSubdomain);
-
-    const session = await tokenResponse.json();
-    const response = NextResponse.next();
-    const secure = process.env.NODE_ENV === "production";
-
-    response.cookies.set("sgm_staff_access", session.access_token, {
-      httpOnly: true,
-      secure,
-      sameSite: "lax",
-      path: "/",
-      maxAge: session.expires_in,
-    });
-    response.cookies.set("sgm_staff_refresh", session.refresh_token, {
-      httpOnly: true,
-      secure,
-      sameSite: "lax",
-      path: "/",
-      maxAge: 60 * 60 * 24 * 30,
-    });
-
-    if (pathname.startsWith("/quanly")) {
-      response.headers.set("X-Robots-Tag", "noindex, nofollow");
-    }
-
+    // The current server render must receive the refreshed cookies as well.
+    request.cookies.set("sgm_staff_access", session.access_token);
+    request.cookies.set("sgm_staff_refresh", session.refresh_token);
+    const response = authenticatedResponse(request);
+    const options = { httpOnly: true, secure: process.env.NODE_ENV === "production", sameSite: "lax" as const, path: "/" };
+    response.cookies.set("sgm_staff_access", session.access_token, { ...options, maxAge: session.expires_in });
+    response.cookies.set("sgm_staff_refresh", session.refresh_token, { ...options, maxAge: 60 * 60 * 24 * 30 });
     return response;
-  } catch {
-    return loginRedirect(request, isSubdomain);
-  }
+  } catch { return loginRedirect(request); }
+
 }
 
 export const config = {
