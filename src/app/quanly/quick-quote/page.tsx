@@ -29,6 +29,14 @@ export default function QuickQuotePage() {
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState("");
   const [warning, setWarning] = useState("");
+  const [canManage, setCanManage] = useState(false);
+  const [addingService, setAddingService] = useState(false);
+  const [serviceName, setServiceName] = useState("");
+  const [servicePrice, setServicePrice] = useState("");
+  const [savingService, setSavingService] = useState(false);
+  const [serviceError, setServiceError] = useState("");
+  const [serviceMessage, setServiceMessage] = useState("");
+  const serviceSaveLock = useRef(false);
   const [search, setSearch] = useState("");
   // Keep separate baskets so changing vehicle type never mixes prices or loses work.
   const [baskets, setBaskets] = useState<Record<VehicleType, QuoteLine[]>>({ motorbike: [], car: [] });
@@ -52,6 +60,7 @@ export default function QuickQuotePage() {
       if (!response.ok) throw new Error(response.status === 401 ? "Phiên đăng nhập đã hết hạn. Vui lòng đăng nhập lại." : data.error || "Không thể tải bảng giá.");
       if (!Array.isArray(data.services)) throw new Error("Bảng giá chưa hợp lệ. Vui lòng thử lại.");
       setCatalog(data.services);
+      setCanManage(data.canManage === true);
       setWarning(data.warning ? "Đang dùng bảng giá mẫu dự phòng. Vui lòng kiểm tra đơn giá trước khi gửi khách." : "");
     } catch (error) {
       setLoadError(error instanceof Error ? error.message : "Không thể tải bảng giá. Vui lòng thử lại.");
@@ -97,6 +106,26 @@ export default function QuickQuotePage() {
     updateLines(lines => lines.some(line => line.id === service.id)
       ? lines.filter(line => line.id !== service.id)
       : [...lines, { id: service.id, name: service.name, price: service.suggested_price, quantity: 1 }]);
+  }
+
+  async function saveNewService(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (serviceSaveLock.current) return;
+    serviceSaveLock.current = true;
+    setSavingService(true); setServiceError(""); setServiceMessage("");
+    const targetVehicle = vehicleType;
+    try {
+      const response = await fetch("/api/internal/service-catalog", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ action: "quick_add", name: serviceName.trim(), suggested_price: Number(servicePrice), vehicle_type: targetVehicle }) });
+      const data = await response.json();
+      if (!response.ok || !data.service) throw new Error(data.error || "Chưa lưu được dịch vụ. Vui lòng thử lại.");
+      const service: CatalogService = data.service;
+      setCatalog(current => current.some(item => item.id === service.id) ? current.map(item => item.id === service.id ? service : item) : [...current, service]);
+      setBaskets(current => ({ ...current, [targetVehicle]: current[targetVehicle].some(item => item.id === service.id) ? current[targetVehicle] : [...current[targetVehicle], { id: service.id, name: service.name, price: service.suggested_price, quantity: 1 }] }));
+      setSearch(""); setServiceName(""); setServicePrice(""); setAddingService(false);
+      setServiceMessage(data.existing ? "Dịch vụ đã có trong thư viện. Đã chọn với đơn giá đang lưu." : "Đã lưu vào thư viện và thêm vào báo giá. Lần sau anh có thể tìm lại dịch vụ này.");
+      setFeedback(""); setExportError("");
+    } catch (error) { setServiceError(error instanceof Error ? error.message : "Không thể lưu dịch vụ."); }
+    finally { serviceSaveLock.current = false; setSavingService(false); }
   }
 
   async function exportQuote(format: "pdf" | "image") {
@@ -157,7 +186,7 @@ export default function QuickQuotePage() {
           <section className="quanly-card" aria-labelledby="vehicle-heading">
             <h2 id="vehicle-heading" className="ql-step-title"><span>1</span> Chọn loại xe</h2>
             <div className="grid grid-cols-2 gap-3 mt-4" role="group" aria-label="Loại xe">
-              {(["motorbike", "car"] as const).map(type => <button key={type} type="button" disabled={exporting} aria-pressed={vehicleType === type} onClick={() => { setVehicleType(type); setSearch(""); setFeedback(""); setExportError(""); }} className={`ql-vehicle ${vehicleType === type ? "is-selected" : ""}`}>
+              {(["motorbike", "car"] as const).map(type => <button key={type} type="button" disabled={exporting || savingService} aria-pressed={vehicleType === type} onClick={() => { setVehicleType(type); setSearch(""); setFeedback(""); setExportError(""); }} className={`ql-vehicle ${vehicleType === type ? "is-selected" : ""}`}>
                 <VehicleIcon car={type === "car"} /><span>{type === "car" ? "Xe hơi / Ô tô" : "Xe máy"}</span><small>{type === "car" ? "Dịch vụ cho ô tô" : "Dịch vụ cho xe máy"}</small>
               </button>)}
             </div>
@@ -167,6 +196,16 @@ export default function QuickQuotePage() {
             <div className="quanly-section-head"><h2 id="services-heading" className="ql-step-title"><span>2</span> Chọn dịch vụ</h2><span className="ql-pill">{selected.length} đã chọn</span></div>
             <label className="block mt-4"><span className="sr-only">Tìm dịch vụ</span><input className="ql-field w-full" type="search" placeholder="Tìm dịch vụ, ví dụ: sang tên…" value={search} onChange={event => setSearch(event.target.value)} /></label>
             {warning && <p role="status" className="ql-notice mt-3">{warning}</p>}
+            {canManage && !loading && !loadError && <div className="ql-add-service">
+              {!addingService ? <button type="button" className="quanly-btn-secondary w-full" disabled={exporting} onClick={() => { setAddingService(true); setServiceName(search.trim()); setServiceError(""); setServiceMessage(""); }}>＋ Thêm dịch vụ ngoài mẫu</button> : <form onSubmit={saveNewService} className="space-y-3">
+                <div><h3 className="text-sm font-semibold">Thêm vào thư viện dịch vụ</h3><p className="text-xs text-slate-500 mt-1">Dùng cho {vehicleType === "car" ? "ô tô" : "xe máy"}. Bấm ✓ để lưu và chọn vào báo giá.</p></div>
+                <label className="block text-xs text-slate-600">Tên dịch vụ<input autoFocus className="ql-field w-full mt-1" name="newServiceName" required minLength={2} maxLength={160} value={serviceName} disabled={savingService} onChange={event => setServiceName(event.target.value)} placeholder="Nhập tên dịch vụ cần thêm" /></label>
+                <label className="block text-xs text-slate-600">Đơn giá mẫu (₫)<input className="ql-field w-full mt-1" name="newServicePrice" type="number" inputMode="numeric" required min="1" max="1000000000" step="1" value={servicePrice} disabled={savingService} onChange={event => setServicePrice(event.target.value)} placeholder="Ví dụ: 500000" /></label>
+                {serviceError && <p role="alert" className="text-sm text-red-700">{serviceError}</p>}
+                <div className="flex gap-2"><button type="button" className="quanly-btn-secondary" disabled={savingService} onClick={() => setAddingService(false)}>Hủy</button><button type="submit" className="quanly-btn-primary flex-1" disabled={savingService || exporting}><span aria-hidden="true">✓</span> {savingService ? "Đang lưu…" : "Lưu & chọn dịch vụ"}</button></div>
+              </form>}
+            </div>}
+            {serviceMessage && <p role="status" className="ql-notice mt-3">{serviceMessage}</p>}
             {loading ? <p role="status" className="py-10 text-center text-slate-600">Đang tải bảng giá…</p> : loadError ? <div role="alert" className="ql-notice mt-4"><p>{loadError}</p><button type="button" onClick={() => void loadCatalog()} className="quanly-btn-secondary mt-3">Thử lại</button><Link href="/dang-nhap-noi-bo" className="ml-3 underline">Đăng nhập</Link></div> : Object.keys(groups).length === 0 ? <p className="py-10 text-center text-slate-600">Không tìm thấy dịch vụ phù hợp.</p> : <div className="space-y-5 mt-5">{Object.entries(groups).map(([group, services]) => <div key={group}>
               <h3 className="text-xs font-semibold text-slate-500 mb-2">{group.replace(/^Nhóm \d+:\s*/, "")}</h3>
               <div className="space-y-2">{services.map(service => {
@@ -174,6 +213,7 @@ export default function QuickQuotePage() {
                 return <button key={service.id} type="button" disabled={exporting} aria-pressed={checked} className={`ql-service-option ${checked ? "is-selected" : ""}`} onClick={() => toggleService(service)}><span className="ql-check" aria-hidden="true">{checked ? "✓" : "+"}</span><span className="flex-1 min-w-0"><span className="block font-medium leading-relaxed">{service.name}</span><span className="block text-sm mt-1 text-emerald-800 font-semibold">{service.suggested_price > 0 ? money(service.suggested_price) : "Nhập giá sau khi chọn"}</span></span></button>;
               })}</div>
             </div>)}</div>}
+
           </section>
         </div>
 
@@ -198,8 +238,8 @@ export default function QuickQuotePage() {
             {selected.length > 0 && !valid && <p role="alert" className="text-sm text-red-700">Nhập đơn giá từ 1 ₫ đến 1 tỷ ₫ và số lượng nguyên từ 1 đến 999 cho từng dịch vụ.</p>}
             {exportError && <p role="alert" className="text-sm text-red-700">{exportError}</p>}
             {feedback && <p role="status" className="text-sm text-emerald-800">{feedback}</p>}
-            <button className="quanly-btn-primary w-full" type="button" disabled={!valid || exporting} onClick={() => void exportQuote("pdf")}>{exporting ? "Đang tạo file…" : "↓ Xuất báo giá PDF"}</button>
-            <button className="quanly-btn-secondary w-full" type="button" disabled={!valid || exporting} onClick={() => void exportQuote("image")}>Lưu ảnh gửi Zalo</button>
+            <button className="quanly-btn-primary w-full" type="button" disabled={!valid || exporting || savingService} onClick={() => void exportQuote("pdf")}>{exporting ? "Đang tạo file…" : "↓ Xuất báo giá PDF"}</button>
+            <button className="quanly-btn-secondary w-full" type="button" disabled={!valid || exporting || savingService} onClick={() => void exportQuote("image")}>Lưu ảnh gửi Zalo</button>
             <p className="text-xs text-slate-500 leading-relaxed">File xuất nhanh không lưu vào danh sách. <Link href="/quanly/quotes/create" className="text-emerald-800 underline">Lập báo giá chi tiết</Link> để lưu và theo dõi khách hàng.</p>
           </div>
         </section>

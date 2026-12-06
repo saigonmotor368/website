@@ -3,8 +3,10 @@ import { getCurrentStaff } from "@/lib/staff-auth";
 import { getSupabaseAdmin } from "@/lib/supabase-admin";
 import { defaultServices } from "@/lib/service-catalog-defaults";
 import { serviceDocuments } from "@/lib/service-document-defaults";
+import { createHash } from "node:crypto";
 
 type CatalogInput = {
+  action?: string;
   id?: string;
   code?: string;
   group_name?: string;
@@ -101,6 +103,30 @@ export async function POST(request: NextRequest) {
 
   const body = (await request.json().catch(() => null)) as CatalogInput | null;
   if (!body) return NextResponse.json({ error: "Dữ liệu không hợp lệ." }, { status: 400 });
+  if (body.action === "quick_add") {
+    if (typeof body.name !== "string" || !["car", "motorbike"].includes(body.vehicle_type || "") || !Number.isSafeInteger(body.suggested_price) || Number(body.suggested_price) < 1 || Number(body.suggested_price) > 1_000_000_000) {
+      return NextResponse.json({ error: "Nhập tên dịch vụ, loại xe và đơn giá nguyên từ 1 ₫ đến 1 tỷ ₫." }, { status: 400 });
+    }
+    const name = body.name.normalize("NFKC").trim().replace(/\s+/g, " ");
+    if (name.length < 2 || name.length > 160) return NextResponse.json({ error: "Tên dịch vụ cần từ 2 đến 160 ký tự." }, { status: 400 });
+    const admin = getSupabaseAdmin();
+    const escapedName = name.replace(/[\\%_]/g, "\\$&");
+    const existing = await admin.from("service_catalog").select("*").eq("is_active", true).in("vehicle_type", [body.vehicle_type!, "all"]).ilike("name", escapedName).limit(1).maybeSingle();
+    if (existing.error) return NextResponse.json({ error: "Không thể kiểm tra thư viện dịch vụ. Vui lòng thử lại." }, { status: 503 });
+    if (existing.data) return NextResponse.json({ ok: true, service: existing.data, existing: true });
+    const code = "CUSTOM_" + createHash("sha256").update(`${body.vehicle_type}:${name.toLocaleLowerCase("vi-VN")}`).digest("hex").slice(0, 24).toUpperCase();
+    const value = { code, name, vehicle_type: body.vehicle_type, group_name: "Dịch vụ bổ sung", cost_price: 0, suggested_price: body.suggested_price, sort_order: 999, is_active: true, updated_at: new Date().toISOString() };
+    const created = await admin.from("service_catalog").insert(value).select().single();
+    if (created.error) {
+      if (created.error.code === "23505") {
+        const duplicate = await admin.from("service_catalog").select("*").eq("code", code).eq("is_active", true).maybeSingle();
+        if (duplicate.data) return NextResponse.json({ ok: true, service: duplicate.data, existing: true });
+      }
+      return NextResponse.json({ error: "Chưa lưu được dịch vụ. Vui lòng thử lại hoặc kiểm tra bảng giá mẫu." }, { status: 400 });
+    }
+    await audit(staff.user.id, "service_created", created.data.id, null, created.data);
+    return NextResponse.json({ ok: true, service: created.data }, { status: 201 });
+  }
   const validated = validateInput(body);
   if (validated.error || !validated.value) return NextResponse.json({ error: validated.error }, { status: 400 });
 

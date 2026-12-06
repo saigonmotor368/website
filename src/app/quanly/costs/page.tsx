@@ -2,6 +2,8 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import ReportRangeFilter from "../components/ReportRangeFilter";
+import { reportPreset, reportQuery } from "@/lib/report-range";
 
 interface ProfitReportData {
   metrics: {
@@ -39,6 +41,7 @@ function formatMoney(amount: number): string {
 export default function CostsAndProfitPage() {
   const [data, setData] = useState<ProfitReportData | null>(null);
   const [loading, setLoading] = useState(true);
+  const [range, setRange] = useState(() => reportPreset());
   const [costGroupFilter, setCostGroupFilter] = useState("");
   const [refreshKey, setRefreshKey] = useState(0);
   const [loadError, setLoadError] = useState("");
@@ -46,8 +49,10 @@ export default function CostsAndProfitPage() {
   useEffect(() => {
     let ignore = false;
     async function loadReport() {
+      setLoading(true);
+      setLoadError("");
       try {
-        const res = await fetch("/api/internal/reports");
+        const res = await fetch(`/api/internal/reports?${reportQuery(range)}`, { cache: "no-store" });
         if (res.ok) {
           const json = await res.json();
           if (!ignore) setData(json);
@@ -64,7 +69,7 @@ export default function CostsAndProfitPage() {
     return () => {
       ignore = true;
     };
-  }, [refreshKey]);
+  }, [refreshKey, range]);
 
   function reloadReport() {
     setLoadError("");
@@ -100,7 +105,7 @@ export default function CostsAndProfitPage() {
     return <div className="quanly-content-container"><div role="alert" className="ql-notice"><p>{loadError}</p><button type="button" className="quanly-btn-secondary mt-3" onClick={reloadReport}>Thử lại</button></div></div>;
   }
 
-  if (loading || !data) {
+  if (!data) {
     return (
       <div className="quanly-content-container text-center py-20 text-slate-600">
         Đang nạp dữ liệu chi phí và lợi nhuận...
@@ -114,7 +119,8 @@ export default function CostsAndProfitPage() {
     : costs;
 
   return (
-    <div className="quanly-content-container">
+    <div className="quanly-content-container" aria-busy={loading}>
+      {loading && <p role="status" className="ql-notice">Đang cập nhật số liệu theo khoảng ngày…</p>}
       {/* Header */}
       <div className="quanly-page-header">
         <div className="quanly-page-title-group">
@@ -127,6 +133,8 @@ export default function CostsAndProfitPage() {
         </div>
       </div>
 
+      <ReportRangeFilter value={range} onChange={setRange} />
+      <p className="text-xs text-slate-500 mb-4">Doanh thu theo ngày phát hành · Thực thu theo ngày thanh toán · Chi phí theo ngày phát sinh.</p>
       {/* 4 Big KPI Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-4">
         <div className="quanly-kpi-card">
@@ -211,7 +219,7 @@ export default function CostsAndProfitPage() {
       <div className="space-y-3">
         <div className="quanly-section-head">
           <h2 className="text-sm font-bold text-slate-900 flex items-center gap-2">
-            <span>📋</span> Danh sách Toàn bộ Chi phí Phát sinh
+            <span>📋</span> Chi phí phát sinh trong kỳ
           </h2>
 
           <select

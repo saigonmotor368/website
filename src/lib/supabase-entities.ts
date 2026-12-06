@@ -4,6 +4,8 @@
 // Zero mock data in RAM. Zero storing cases/invoices in quotes.data. Zero simulated fallback.
 
 import { getSupabaseAdmin } from "@/lib/supabase-admin";
+import { periodFinancialMetrics } from "@/lib/financial-report";
+import { reportPreset, type ReportRange } from "@/lib/report-range";
 
 export async function withRetry<T>(fn: () => Promise<T>, retries = 3, delayMs = 600): Promise<T> {
   let lastErr: unknown;
@@ -1168,62 +1170,8 @@ export const SupabaseEntities = {
   // ==========================================
   // 7. FINANCIAL METRICS (Calculated purely from relational Supabase tables)
   // ==========================================
-  async getFinancialMetrics() {
-    const admin = getSupabaseAdmin();
-
-    const [invoiceResult, costResult, caseResult, quoteResult] = await Promise.all([
-      admin.from("invoices").select("id, total_amount, status"),
-      admin.from("case_costs").select("amount").eq("status", "approved"),
-      admin.from("cases").select("status"),
-      admin.from("quotes").select("*", { count: "exact", head: true }),
-    ]);
-
-    // 1. Invoices
-    const { data: invRows, error: invErr } = invoiceResult;
-    if (invErr) throw new Error(`Lỗi tính doanh thu: ${invErr.message}`);
-
-    const validInvoices = (invRows || []).filter((i) => i.status === "issued");
-    const validInvoiceIds = validInvoices.map((i) => i.id);
-    const issuedRevenue = validInvoices.reduce((sum, inv) => sum + Number(inv.total_amount || 0), 0);
-
-    // 2. Real Payments for valid invoices
-    let collectedMoney = 0;
-    if (validInvoiceIds.length > 0) {
-      const { data: payRows, error: payErr } = await admin
-        .from("payments")
-        .select("amount, invoice_id")
-        .in("invoice_id", validInvoiceIds);
-      if (payErr) throw new Error(`Lỗi tính thực thu: ${payErr.message}`);
-      collectedMoney = (payRows || []).reduce((sum, p) => sum + Number(p.amount || 0), 0);
-    }
-
-    const pendingDebt = Math.max(0, issuedRevenue - collectedMoney);
-
-    // 3. Approved Costs
-    const { data: costRows, error: costErr } = costResult;
-    if (costErr) throw new Error(`Lỗi tính chi phí đã duyệt: ${costErr.message}`);
-    const approvedCosts = (costRows || []).reduce((sum, c) => sum + Number(c.amount || 0), 0);
-
-    // 4. Net Profit
-    const netProfit = Math.max(0, issuedRevenue - approvedCosts);
-
-    // 5. Counts
-    const { data: caseRows } = caseResult;
-    const activeCases = (caseRows || []).filter((c) => c.status === "new" || c.status === "processing").length;
-    const completedCases = (caseRows || []).filter((c) => c.status === "completed").length;
-
-    const { count: quotesCount } = quoteResult;
-
-    return {
-      totalQuotes: quotesCount || 0,
-      activeCases,
-      completedCases,
-      issuedRevenue,
-      collectedMoney,
-      pendingDebt,
-      approvedCosts,
-      netProfit,
-    };
+  async getFinancialMetrics(range: ReportRange = reportPreset()) {
+    return periodFinancialMetrics(range);
   },
 
   // ==========================================

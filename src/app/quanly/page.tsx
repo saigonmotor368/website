@@ -2,6 +2,8 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import ReportRangeFilter from "./components/ReportRangeFilter";
+import { reportPreset, reportQuery } from "@/lib/report-range";
 
 interface DashboardMetrics {
   totalQuotes: number;
@@ -30,6 +32,7 @@ interface CaseItem {
   customer: { name: string; phone: string };
   status: string;
   final_amount: number;
+  received_at: string;
   created_at: string;
 }
 
@@ -45,6 +48,7 @@ export default function QuanlyDashboardPage() {
     netProfit: 0,
   });
   const [loading, setLoading] = useState(true);
+  const [range, setRange] = useState(() => reportPreset());
   const [recentQuotes, setRecentQuotes] = useState<QuoteItem[]>([]);
   const [recentCases, setRecentCases] = useState<CaseItem[]>([]);
   const [loadError, setLoadError] = useState("");
@@ -52,13 +56,16 @@ export default function QuanlyDashboardPage() {
   useEffect(() => {
     let ignore = false;
     async function loadDashboard() {
+      setLoading(true);
+      setLoadError("");
       try {
-        const response = await fetch("/api/internal/dashboard", { cache: "no-store" });
+        const response = await fetch(`/api/internal/dashboard?${reportQuery(range)}`, { cache: "no-store" });
 
         if (ignore) return;
 
         if (response.ok) {
           const data = await response.json();
+          if (ignore) return;
           if (data.metrics) setMetrics(data.metrics);
           if (Array.isArray(data.recentQuotes)) setRecentQuotes(data.recentQuotes);
           if (Array.isArray(data.recentCases)) setRecentCases(data.recentCases);
@@ -77,7 +84,7 @@ export default function QuanlyDashboardPage() {
     return () => {
       ignore = true;
     };
-  }, []);
+  }, [range]);
 
   const formatMoney = (amount: number) => {
     return (amount || 0).toLocaleString("vi-VN") + "đ";
@@ -120,6 +127,8 @@ export default function QuanlyDashboardPage() {
       </section>
       {loadError && <p role="alert" className="ql-notice">{loadError} Các số liệu bên dưới chưa được cập nhật.</p>}
 
+      <ReportRangeFilter value={range} onChange={setRange} />
+      <p className="text-xs text-slate-500 mb-4">Doanh thu theo ngày phát hành · Thực thu theo ngày thanh toán · Chi phí theo ngày phát sinh · Hồ sơ theo ngày tiếp nhận.</p>
       {/* Primary KPI Stats Grid */}
       <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3.5 sm:gap-4">
         <div className="quanly-card border-l-4 border-l-[#d4af37]">
@@ -144,7 +153,7 @@ export default function QuanlyDashboardPage() {
             {loading || loadError ? "—" : formatMoney(metrics.collectedMoney)}
           </div>
           <div className="text-[11px] text-slate-600 mt-1">
-            Công nợ còn: <span className="text-amber-700 font-mono tabular-nums font-semibold">{loading || loadError ? "—" : formatMoney(metrics.pendingDebt)}</span>
+            Công nợ phiếu trong kỳ: <span className="text-amber-700 font-mono tabular-nums font-semibold">{loading || loadError ? "—" : formatMoney(metrics.pendingDebt)}</span>
           </div>
         </div>
 
@@ -201,7 +210,7 @@ export default function QuanlyDashboardPage() {
         <div className="quanly-card space-y-4">
           <div className="quanly-section-head">
             <h2 className="text-sm font-bold text-slate-900 flex items-center gap-2">
-              <span>📝</span> Báo giá phát hành gần đây
+              <span>📝</span> Báo giá trong kỳ
             </h2>
             <Link href="/quanly/quotes" className="text-xs text-[#17624b] hover:underline shrink-0">
               Xem tất cả →
@@ -209,9 +218,9 @@ export default function QuanlyDashboardPage() {
           </div>
 
           <div className="divide-y divide-slate-200/60">
-            {recentQuotes.length === 0 ? (
+            {loading || loadError || recentQuotes.length === 0 ? (
               <div className="py-8 text-center text-xs text-slate-500">
-                Chưa có báo giá nào trong hệ thống.
+                {loading ? "Đang tải báo giá…" : loadError ? "Chưa tải được báo giá." : "Chưa có báo giá trong khoảng ngày này."}
               </div>
             ) : (
               recentQuotes.map((q) => (
@@ -252,7 +261,7 @@ export default function QuanlyDashboardPage() {
         <div className="quanly-card space-y-4">
           <div className="quanly-section-head">
             <h2 className="text-sm font-bold text-slate-900 flex items-center gap-2">
-              <span>📂</span> Hồ sơ đang xử lý gần đây
+              <span>📂</span> Hồ sơ tiếp nhận trong kỳ
             </h2>
             <Link href="/quanly/cases" className="text-xs text-[#17624b] hover:underline shrink-0">
               Xem tất cả →
@@ -260,9 +269,9 @@ export default function QuanlyDashboardPage() {
           </div>
 
           <div className="divide-y divide-slate-200/60">
-            {recentCases.length === 0 ? (
+            {loading || loadError || recentCases.length === 0 ? (
               <div className="py-8 text-center text-xs text-slate-500">
-                Chưa có hồ sơ thực hiện nào được tiếp nhận.
+                {loading ? "Đang tải hồ sơ…" : loadError ? "Chưa tải được hồ sơ." : "Chưa có hồ sơ tiếp nhận trong khoảng ngày này."}
               </div>
             ) : (
               recentCases.map((c) => (
@@ -279,7 +288,7 @@ export default function QuanlyDashboardPage() {
                       <span className="truncate">{c.customer.name}</span>
                     </div>
                     <div className="text-[11px] text-slate-600 font-mono mt-0.5 truncate">
-                      {c.customer.phone} • {formatDate(c.created_at)}
+                      {c.customer.phone} • {formatDate(c.received_at || c.created_at)}
                     </div>
                   </div>
                   <div className="text-right shrink-0">

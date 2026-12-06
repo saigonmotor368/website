@@ -3,26 +3,34 @@ import { getCurrentStaff } from "@/lib/staff-auth";
 import { getSupabaseAdmin } from "@/lib/supabase-admin";
 import { SupabaseEntities } from "@/lib/supabase-entities";
 
-export async function GET() {
+import { parseReportRange, reportBounds } from "@/lib/report-range";
+
+export async function GET(request: Request) {
   const staff = await getCurrentStaff();
   if (!staff) {
     return NextResponse.json({ error: "Chưa đăng nhập" }, { status: 401 });
   }
 
+  let range;
+  try { range = parseReportRange(new URL(request.url).searchParams); }
+  catch { return NextResponse.json({ error: "Khoảng ngày không hợp lệ." }, { status: 400 }); }
+  const { startAt, endBefore } = reportBounds(range);
   const admin = getSupabaseAdmin();
 
   try {
-    const metricsPromise = SupabaseEntities.getFinancialMetrics();
+    const metricsPromise = SupabaseEntities.getFinancialMetrics(range);
     const quotesPromise = admin
       .from("quotes")
       .select("id, quote_number, status, total_amount, created_at, customer_snapshot, data")
       .is("data->>_entity_type", null)
+      .gte("created_at", startAt).lt("created_at", endBefore)
       .order("created_at", { ascending: false })
       .limit(5);
     const casesPromise = admin
       .from("cases")
-      .select("id, case_number, status, final_amount, created_at, customer:customers(name, phone)")
-      .order("created_at", { ascending: false })
+      .select("id, case_number, status, final_amount, created_at, received_at, customer:customers(name, phone)")
+      .gte("received_at", startAt).lt("received_at", endBefore)
+      .order("received_at", { ascending: false })
       .limit(5);
 
     const [metrics, quotesResult, casesResult] = await Promise.all([
@@ -73,12 +81,13 @@ export async function GET() {
         },
         status: item.status,
         final_amount: Number(item.final_amount) || 0,
+        received_at: item.received_at,
         created_at: item.created_at,
       };
     });
 
     return NextResponse.json(
-      { metrics, recentQuotes, recentCases },
+      { range, metrics, recentQuotes, recentCases },
       { headers: { "Cache-Control": "private, no-store" } }
     );
   } catch (error) {

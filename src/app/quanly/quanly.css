@@ -794,3 +794,15 @@ body:has(.quanly-shell) {
     content: none !important;
   }
 }
+
+/* Period filters stay usable on narrow phone screens. */
+.ql-report-filter { padding: 16px; margin: 20px 0 12px; border: 1px solid #dce6df; border-radius: 16px; background: #fff; }
+.ql-report-presets { display: flex; flex-wrap: wrap; gap: 8px; }
+.ql-report-presets button { min-height: 44px; padding: 8px 12px; border: 1px solid #dce6df; border-radius: 10px; font-size: 12px; color: #526b5d; background: #fbfdfb; }
+.ql-report-presets button[aria-pressed="true"] { background: #e8f2ec; border-color: #238264; color: #17624b; font-weight: 650; }
+.ql-report-dates { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto; align-items: end; gap: 10px; margin-top: 12px; }
+.ql-report-dates label { display: grid; min-width: 0; gap: 6px; font-size: 12px; color: #526b5d; }
+.ql-report-dates input { width: 100%; min-width: 0; font-size: 14px; }
+.ql-report-caption { font-size: 11px; color: #61736b; margin-top: 12px; line-height: 1.6; }
+.ql-add-service { margin-top: 20px; padding-top: 16px; border-top: 1px solid #dce6df; }
+@media (max-width: 480px) { .ql-report-presets { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); } .ql-report-dates { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .ql-report-dates > button { grid-column: 1 / -1; } }
