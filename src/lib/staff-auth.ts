@@ -1,6 +1,7 @@
 import { cookies } from "next/headers";
 import { createClient } from "@supabase/supabase-js";
 import { getSupabaseAdmin } from "@/lib/supabase-admin";
+import { classifyStaffSignInError, StaffAuthError } from "@/lib/staff-auth-errors";
 
 export const ACCESS_COOKIE = "sgm_staff_access";
 export const REFRESH_COOKIE = "sgm_staff_refresh";
@@ -16,19 +17,22 @@ export async function signInStaff(email: string, password: string) {
   const { url, key } = publicConfig();
   const client = createClient(url, key, { auth: { persistSession: false, autoRefreshToken: false } });
   const { data, error } = await client.auth.signInWithPassword({ email, password });
-  if (error || !data.session || !data.user) throw new Error("Email hoặc mật khẩu không đúng.");
+  if (error) throw classifyStaffSignInError(error);
+  if (!data.session || !data.user) throw classifyStaffSignInError(null);
   const admin = getSupabaseAdmin();
-  const { data: profile } = await admin
+  const { data: profile, error: profileError } = await admin
     .from("staff_profiles")
     .select("user_id,role,full_name,is_active")
     .eq("user_id", data.user.id)
     .eq("is_active", true)
     .maybeSingle();
 
+  if (profileError) throw new StaffAuthError("Không thể kiểm tra quyền truy cập nhân sự. Vui lòng thử lại sau.", 503, "profile_unavailable");
+
   if (profile) {
     return { session: data.session, profile };
   }
-  throw new Error("Tài khoản chưa được cấp quyền truy cập hệ thống nội bộ.");
+  throw new StaffAuthError("Tài khoản chưa được cấp quyền truy cập hệ thống nội bộ.", 403, "staff_access_denied");
 }
 
 export async function getCurrentStaff() {
@@ -57,7 +61,7 @@ export async function getCurrentStaff() {
 export async function requestPasswordReset(email: string) {
   const { url, key } = publicConfig();
   const client = createClient(url, key, { auth: { persistSession: false, autoRefreshToken: false } });
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://saigonmotor.vn";
+  const siteUrl = process.env.STAFF_AUTH_ORIGIN || "https://quanly.saigonmotor.vn";
   const { error } = await client.auth.resetPasswordForEmail(email.trim().toLowerCase(), {
     redirectTo: `${siteUrl}/dang-nhap-noi-bo?mode=reset`,
   });

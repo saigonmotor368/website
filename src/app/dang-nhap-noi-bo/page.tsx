@@ -45,6 +45,8 @@ function AuthForm() {
         const token = params.get("access_token");
         const type = params.get("type");
         if (token && (type === "recovery" || type === "invite")) {
+          // Keep recovery credentials in memory, never in the shareable page URL.
+          window.history.replaceState(null, "", "/dang-nhap-noi-bo?mode=reset");
           setTimeout(() => {
             setRecoveryToken(token);
             setMode("reset");
@@ -225,25 +227,28 @@ function AuthForm() {
           <label style={{ display: "grid", gap: 6, marginBottom: 12, fontSize: "0.88rem" }}>
             <div style={{ display: "flex", justifyContent: "space-between" }}>
               <span>Mật khẩu</span>
-              <button
-                type="button"
+              <Link
+                href="/dang-nhap-noi-bo?mode=forgot"
                 onClick={() => {
                   setMode("forgot");
                   setError("");
                   setMessage("");
                 }}
                 style={{
-                  background: "none",
-                  border: "none",
+                  background: "rgba(216, 170, 85, 0.1)",
+                  border: "1px solid rgba(216, 170, 85, 0.3)",
                   color: "#d8aa55",
                   fontSize: "0.82rem",
                   cursor: "pointer",
-                  padding: 0,
-                  textDecoration: "underline",
+                  padding: "10px 12px",
+                  minHeight: 44,
+                  display: "inline-flex",
+                  alignItems: "center",
+                  borderRadius: 8,
                 }}
               >
-                Quên mật khẩu?
-              </button>
+                Quên mật khẩu / Đặt lại
+              </Link>
             </div>
             <input
               name="password"
