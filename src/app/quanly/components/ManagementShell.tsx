@@ -110,10 +110,11 @@ export default function ManagementShell({ children, initialStaff }: { children: 
         </Link>
         <Link
           href="/quanly/quick-quote"
+          aria-label="Báo giá nhanh"
           className={pathname === "/quanly/quick-quote" ? "quanly-mobile-nav-item is-active" : "quanly-mobile-nav-item"}
         >
           <IconQuotes className="w-[18px] h-[18px] shrink-0" />
-          <span>Báo giá nhanh</span>
+          <span>Báo giá</span>
         </Link>
         <Link
           href="/quanly/cases"
