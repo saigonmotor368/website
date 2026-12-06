@@ -2,6 +2,7 @@
 
 import { use, useEffect, useState } from "react";
 import Link from "next/link";
+import CaseDocuments from "../CaseDocuments";
 import {
   CUSTOM_DOCUMENT_OPTION,
   STANDARD_DOCUMENT_CATALOG,
@@ -124,7 +125,6 @@ export default function CaseDetailPage({ params }: { params: Promise<{ id: strin
   const [ocrScanning, setOcrScanning] = useState(false);
   const [ocrStatus, setOcrStatus] = useState<"idle" | "ready" | "scanning" | "success" | "error">("idle");
   const [ocrConfidence, setOcrConfidence] = useState<string>("");
-  const [ocrStoragePath, setOcrStoragePath] = useState<string>("");
   const [ocrError, setOcrError] = useState("");
   const [ocrForm, setOcrForm] = useState({
     licensePlate: "",
@@ -437,7 +437,6 @@ export default function CaseDetailPage({ params }: { params: Promise<{ id: strin
     setOcrError("");
     setOcrStatus("idle");
     setOcrConfidence("");
-    setOcrStoragePath("");
     setOcrModalOpen(true);
   }
 
@@ -492,7 +491,6 @@ export default function CaseDetailPage({ params }: { params: Promise<{ id: strin
         });
         setOcrStatus("success");
         setOcrConfidence(data.confidence || "high");
-        setOcrStoragePath(data.storagePath || "");
       }
     } catch (err) {
       setOcrStatus("error");
@@ -1382,6 +1380,8 @@ export default function CaseDetailPage({ params }: { params: Promise<{ id: strin
         </div>
       )}
 
+      <CaseDocuments caseId={id} locked={caseData.is_locked} onChanged={() => setRefreshKey(value => value + 1)} />
+
       {/* MODAL: Adjust Price */}
       {adjustModalOpen && (
         <div className="fixed inset-0 bg-black/75 backdrop-blur-sm z-50 flex items-center justify-center p-4">
@@ -1525,7 +1525,7 @@ export default function CaseDetailPage({ params }: { params: Promise<{ id: strin
                   <span>📸</span> Quét Cà vẹt bằng Google Gemini AI
                 </h3>
                 <p className="text-xs text-slate-600 mt-0.5">
-                  AI trích xuất thông tin đăng ký xe. Nhân viên kiểm tra và xác nhận trước khi lưu.
+                  Ảnh chỉ dùng phân tích, không lưu vào kho chứng từ. Nhân viên kiểm tra trước khi lưu thông tin xe.
                 </p>
               </div>
               <button
@@ -1595,7 +1595,6 @@ export default function CaseDetailPage({ params }: { params: Promise<{ id: strin
                 {ocrStatus === "success" && (
                   <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] bg-emerald-50/60 text-emerald-700 border border-emerald-800">
                     ✓ Đã nhận diện thành công ({ocrConfidence === "high" ? "Độ tin cậy cao 95%" : "Độ tin cậy 75%"})
-                    {ocrStoragePath ? ` • Lưu trữ: ${ocrStoragePath.slice(0, 24)}...` : ""}
                   </span>
                 )}
                 {ocrStatus === "error" && (

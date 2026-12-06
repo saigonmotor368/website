@@ -1,0 +1,6 @@
+import {createClient} from '@supabase/supabase-js';
+const admin=createClient(process.env.NEXT_PUBLIC_SUPABASE_URL,process.env.SUPABASE_SERVICE_ROLE_KEY,{auth:{persistSession:false,autoRefreshToken:false}});
+const bucket='case-received-documents';const types=['image/jpeg','image/png','image/webp','image/heic','image/heif','application/pdf','application/msword','application/vnd.openxmlformats-officedocument.wordprocessingml.document','application/vnd.ms-excel','application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'];
+const current=await admin.storage.getBucket(bucket);
+if(current.data){if(current.data.public)throw Error('Received document bucket must be private');if(Number(current.data.file_size_limit)!==10485760)throw Error('Received document bucket limit differs from expected 10 MB');console.log('VERIFIED: private received-document bucket, 10 MB file limit');}
+else{if(!['404',404].includes(current.error?.status)&&!current.error?.message?.includes('not found'))throw current.error;const made=await admin.storage.createBucket(bucket,{public:false,fileSizeLimit:10485760,allowedMimeTypes:types});if(made.error)throw made.error;console.log('CREATED: private received-document bucket, 10 MB file limit, restricted MIME types');}

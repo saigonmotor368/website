@@ -1,8 +1,9 @@
 "use client";
 
-import { Suspense, useEffect, useState } from "react";
+import { Suspense, useEffect, useRef, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import Link from "next/link";
+import { DocumentQueue, useCaseDocumentQueue } from "../DocumentQueue";
 import {
   CUSTOM_DOCUMENT_OPTION,
   STANDARD_DOCUMENT_CATALOG,
@@ -23,6 +24,9 @@ function CaseCreateForm() {
   const [loading, setLoading] = useState(false);
   const [initLoading, setInitLoading] = useState(!!quoteId);
   const [error, setError] = useState("");
+  const queue = useCaseDocumentQueue();
+  const [createdCaseId, setCreatedCaseId] = useState(() => { const saved = searchParams.get("received") || ""; return /^[0-9a-f-]{36}$/i.test(saved) ? saved : ""; });
+  const submitLock = useRef(false);
 
   // Customer state
   const [customerType, setCustomerType] = useState<"individual" | "company">("individual");
@@ -44,7 +48,6 @@ function CaseCreateForm() {
   const [ocrLoading, setOcrLoading] = useState(false);
   const [ocrStatus, setOcrStatus] = useState<"idle" | "scanning" | "success" | "error">("idle");
   const [ocrConfidence, setOcrConfidence] = useState("");
-  const [ocrStoragePath, setOcrStoragePath] = useState("");
   const [ocrPreview, setOcrPreview] = useState<string | null>(null);
 
   async function handleOcrUpload(e: React.ChangeEvent<HTMLInputElement>) {
@@ -73,7 +76,6 @@ function CaseCreateForm() {
             if (!customerAddress && json.data.address) setCustomerAddress(json.data.address);
             setOcrStatus("success");
             setOcrConfidence(json.confidence || "high");
-            setOcrStoragePath(json.storagePath || "");
           } else {
             setOcrStatus("error");
           }
@@ -303,6 +305,7 @@ function CaseCreateForm() {
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
+    if (submitLock.current) return;
     setError("");
 
     if (!customerName.trim() || !customerPhone.trim()) {
@@ -315,6 +318,7 @@ function CaseCreateForm() {
       return;
     }
 
+    submitLock.current = true;
     setLoading(true);
     try {
       const payload = {
@@ -367,13 +371,29 @@ function CaseCreateForm() {
         throw new Error(data.error || "Không thể tạo hồ sơ");
       }
 
-      router.push(`/quanly/cases/${data.id || data.case?.id}`);
+      const id = data.id || data.case?.id;
+      if (!id) throw new Error("Chưa nhận được mã hồ sơ. Vui lòng tải lại danh sách để kiểm tra.");
+      setCreatedCaseId(id);
+      window.history.replaceState(null, "", `/quanly/cases/create?received=${encodeURIComponent(id)}`);
+      const complete = await queue.upload(id);
+      if (complete) router.push(`/quanly/cases/${id}`);
+      else setError("Hồ sơ đã tạo. Một số chứng từ chưa lưu được; anh bấm thử lại ở đây, không cần tạo lại hồ sơ.");
     } catch (err) {
       setError(err instanceof Error ? err.message : "Đã có lỗi xảy ra");
     } finally {
+      submitLock.current = false;
       setLoading(false);
     }
   }
+
+  async function retryDocuments() {
+    if (submitLock.current) return;
+    submitLock.current = true; setLoading(true); setError("");
+    try { const complete = await queue.upload(createdCaseId); if (complete) router.push(`/quanly/cases/${createdCaseId}`); else setError("Một số file chưa lưu được. Anh kiểm tra thông báo từng file và thử lại."); }
+    finally { submitLock.current = false; setLoading(false); }
+  }
+
+  if (createdCaseId) return <div className="quanly-content-container max-w-3xl"><section className="quanly-card"><h1 className="text-xl font-bold">Hồ sơ đã được tiếp nhận</h1><p className="text-sm text-slate-600 mt-2">Không cần tạo lại hồ sơ. Anh có thể hoàn tất chứng từ tại đây hoặc mở hồ sơ đã tạo. Nếu vừa tải lại trang, hãy chọn lại các file chưa lưu.</p>{error && <p role="alert" className="ql-notice mt-3">{error}</p>}</section><DocumentQueue queue={queue} disabled={loading} caseId={createdCaseId} /><button type="button" className="quanly-btn-primary" disabled={loading} onClick={() => void retryDocuments()}>{loading ? "Đang lưu chứng từ…" : "Lưu / thử lại chứng từ"}</button><Link href={`/quanly/cases/${createdCaseId}`} className="quanly-btn-secondary">Mở hồ sơ đã tạo ↗</Link></div>;
 
   if (initLoading) {
     return (
@@ -549,6 +569,7 @@ function CaseCreateForm() {
               </label>
             </div>
 
+            <p className="text-xs text-slate-500 mb-3">Ảnh quét chỉ dùng phân tích, không tự lưu vào chứng từ hồ sơ.</p>
             {ocrStatus === "scanning" && (
               <div className="p-2.5 bg-amber-50/40 border border-amber-800/60 rounded-xl text-xs text-amber-700 flex items-center gap-2 mb-4 animate-pulse">
                 ⚡ Đang kết nối Gemini 2.5 Flash để đọc số khung, số máy, biển số và tên chủ xe...
@@ -559,9 +580,7 @@ function CaseCreateForm() {
                 <span>
                   ✓ Đã nhận diện thành công ({ocrConfidence === "high" ? "Độ tin cậy 95%" : "Độ tin cậy 75%"}) • Tự động điền dữ liệu xe
                 </span>
-                {ocrStoragePath && (
-                  <span className="text-[10px] text-emerald-700/70 font-mono">Đã lưu trữ private</span>
-                )}
+
               </div>
             )}
             {ocrStatus === "error" && (
@@ -946,6 +965,8 @@ function CaseCreateForm() {
               + Thêm dòng nhập tay
             </button>
           </div>
+
+          <DocumentQueue queue={queue} disabled={loading} />
 
           {/* Section: Notes */}
           <div className="quanly-card">

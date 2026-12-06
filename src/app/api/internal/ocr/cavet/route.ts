@@ -28,26 +28,9 @@ export async function POST(request: NextRequest) {
 
   // Strip prefix
   const base64Data = body.imageBase64.replace(/^data:image\/\w+;base64,/, "");
-  const mime = body.mimeType || "image/jpeg";
+  const mime = /^data:(image\/[a-zA-Z0-9.+-]+);base64,/.exec(body.imageBase64)?.[1] || body.mimeType || "image/jpeg";
 
-  // Step 2: Attempt to persist image to Supabase Storage private bucket if available
-  let storagePath: string | null = null;
-  try {
-    const { getSupabaseAdmin } = await import("@/lib/supabase-admin");
-    const admin = getSupabaseAdmin();
-    const fileName = `cavet_${body.caseId || "temp"}_${Date.now()}.jpg`;
-    const buffer = Buffer.from(base64Data, "base64");
-    const { data: uploadData, error: uploadErr } = await admin.storage
-      .from("case-documents")
-      .upload(fileName, buffer, { contentType: mime, upsert: true });
-
-    if (!uploadErr && uploadData?.path) {
-      storagePath = uploadData.path;
-    }
-  } catch {
-    // Graceful fallback if storage bucket has not been provisioned yet
-    storagePath = null;
-  }
+  // Analysis images are transient: never upload to Storage or create case_files rows.
 
   // Step 3: Call Gemini AI Vision to extract structured vehicle details
   const prompt = `Bạn là chuyên gia trích xuất thông tin giấy đăng ký xe (Cà vẹt) hoặc sổ kiểm định phương tiện của Việt Nam.
@@ -128,26 +111,8 @@ Nếu không đọc được trường nào, hãy để chuỗi rỗng "".`;
     const confidenceScore = hasPlate && hasOwner ? 0.95 : hasPlate || hasOwner ? 0.75 : 0.5;
     const confidenceLevel = hasPlate && hasOwner ? "high" : hasPlate || hasOwner ? "medium" : "low";
 
-    if (storagePath && body.caseId) {
-      try {
-        const { SupabaseEntities } = await import("@/lib/supabase-entities");
-        await SupabaseEntities.saveCaseFile({
-          id: crypto.randomUUID(),
-          case_id: body.caseId,
-          storage_path: storagePath,
-          file_type: mime,
-          file_size: Buffer.from(base64Data, "base64").length,
-          uploaded_by: staff.user.id,
-          ocr_result: { ...parsedData, confidence: confidenceScore },
-        });
-      } catch (fErr) {
-        console.warn("Could not register case file:", fErr);
-      }
-    }
-
     return NextResponse.json({
       ok: true,
-      storagePath,
       confidence: confidenceLevel,
       confidenceScore,
       data: {

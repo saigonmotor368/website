@@ -1,0 +1,28 @@
+// Disposable synthetic cases/files only; every object, audit row and Auth fixture is removed in finally.
+import assert from 'node:assert/strict';import {randomUUID,createHash} from 'node:crypto';import {createClient} from '@supabase/supabase-js';import {temporaryStaffSession} from './lib/temporary-staff-session.mjs';
+const base=process.env.SGM_FEATURE_TEST_BASE||'http://localhost:3100';if(!['http://localhost:3100','https://quanly.saigonmotor.vn'].includes(base))throw Error('Unexpected origin');
+const admin=createClient(process.env.NEXT_PUBLIC_SUPABASE_URL,process.env.SUPABASE_SERVICE_ROLE_KEY,{auth:{persistSession:false,autoRefreshToken:false}});const fixture=await temporaryStaffSession(), other=await temporaryStaffSession();const caseId=randomUUID(),bucket='case-received-documents';
+async function api(method,body,query='',token=fixture.token,origin=base){return fetch(`${base}/api/internal/cases/${caseId}/files${query}`,{method,redirect:'manual',headers:{cookie:token?`sgm_staff_access=${token}`:'',Origin:origin,...(body?{'Content-Type':'application/json'}:{})},...(body?{body:JSON.stringify(body)}:{})});}
+const pdf=Buffer.from('%PDF-1.4\n1 0 obj\n<< /Type /Catalog >>\nendobj\n%%EOF');const sha256=createHash('sha256').update(pdf).digest('hex');let fileId=randomUUID();
+try{
+ const row=await admin.from('cases').insert({id:caseId,case_number:'QA-FILE-'+caseId,assigned_to:fixture.userId,received_at:'2000-01-01T00:00:00Z'});if(row.error)throw row.error;
+ assert.equal((await api('GET',null,'','')).status,401);assert.equal((await api('POST',{action:'prepare',fileId,name:'Test.pdf',size:pdf.length,sha256},'',fixture.token,'https://evil.invalid')).status,403);
+ const prepare={action:'prepare',fileId,name:'Giấy ủy quyền kiểm thử.pdf',size:pdf.length,sha256};let res=await api('POST',{...prepare,name:'bad.html'});assert.equal(res.status,400);assert.equal((await api('POST',{...prepare,size:11*1024*1024})).status,400);
+ res=await api('POST',prepare);assert.equal(res.status,200);const grant=await res.json();assert.ok(grant.signedUrl);assert.equal((await(await api('GET')).json()).files.length,0);
+ assert.equal((await api('POST',{action:'complete',fileId},'',other.token)).status,403);
+ const upload=await fetch(grant.signedUrl,{method:'PUT',headers:{'Content-Type':grant.type,'x-upsert':'false',apikey:process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY,Authorization:`Bearer ${process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY}`},body:pdf});assert.equal(upload.status,200,await upload.text());
+ assert.equal((await api('POST',{action:'complete',fileId})).status,200);assert.equal((await api('POST',{action:'complete',fileId})).status,200);
+ const reuse=await(await api('POST',prepare)).json();assert.equal(reuse.existing,true);
+ const listed=await(await api('GET')).json();assert.equal(listed.files.length,1);assert.equal(listed.files[0].name,prepare.name);assert.equal(listed.canDelete,false);
+ const open=await api('GET',null,`?fileId=${fileId}`);assert.equal(open.status,307);const signed=open.headers.get('location');const bytes=await fetch(signed);assert.equal(bytes.status,200);assert.equal(createHash('sha256').update(Buffer.from(await bytes.arrayBuffer())).digest('hex'),sha256);
+ const attachment=await api('GET',null,`?fileId=${fileId}&download=1`);assert.equal(attachment.status,307);assert.ok(new URL(attachment.headers.get('location')).searchParams.get('download'));
+ const saved=await admin.from('case_files').select('storage_path').eq('id',fileId).single();const publicRead=await admin.storage.from(bucket).getPublicUrl(saved.data.storage_path);assert.notEqual((await fetch(publicRead.data.publicUrl)).status,200);
+ assert.equal((await api('DELETE',null,`?fileId=${fileId}`)).status,403);
+ const locked=await admin.from('cases').update({is_locked:true}).eq('id',caseId);if(locked.error)throw locked.error;assert.equal((await api('POST',{...prepare,fileId:randomUUID()})).status,403);assert.equal((await api('GET',null,`?fileId=${fileId}`)).status,307);await admin.from('cases').update({is_locked:false}).eq('id',caseId);
+ // A file disguised as PDF must never become visible.
+ const fake=Buffer.from('plain text pretending to be a PDF'),badId=randomUUID();const bad=await(await api('POST',{action:'prepare',fileId:badId,name:'Fake.pdf',size:fake.length,sha256:createHash('sha256').update(fake).digest('hex')})).json();await fetch(bad.signedUrl,{method:'PUT',headers:{'Content-Type':bad.type},body:fake});assert.equal((await api('POST',{action:'complete',fileId:badId})).status,400);assert.equal((await(await api('GET')).json()).files.length,1);
+ await admin.from('staff_profiles').update({role:'owner'}).eq('user_id',fixture.userId);assert.equal((await api('DELETE',null,`?fileId=${fileId}`)).status,200);assert.equal((await api('GET',null,`?fileId=${fileId}`)).status,404);assert.equal((await(await api('GET')).json()).files.length,0);
+ console.log('PASS: real private upload, UTF-8 name, pending hidden, SHA/type checks, retry/reuse, read/download, anonymous/cross-origin/cross-user guards, locked case and owner removal');
+}finally{
+ try{const files=await admin.from('case_files').select('id,storage_path').eq('case_id',caseId);if(files.error)throw files.error;if(files.data?.length){const removed=await admin.storage.from(bucket).remove(files.data.map(f=>f.storage_path));if(removed.error)throw removed.error;const logs=await admin.from('audit_logs').delete().eq('entity_type','case').eq('entity_id',caseId);if(logs.error)throw logs.error;}const deleted=await admin.from('cases').delete().eq('id',caseId);if(deleted.error)throw deleted.error;}finally{await fixture.cleanup();await other.cleanup();}console.log('CLEANUP: synthetic files, test case, audit records and Auth fixtures removed');
+}
