@@ -1,0 +1,24 @@
+name: SGM Supabase health
+on:
+  schedule:
+    - cron: "23 1 * * *" # 08:23 Vietnam
+  workflow_dispatch:
+permissions: {}
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - name: Check read-only Data API under anonymous permissions
+        env:
+          BASE: ${{ secrets.SGM_SUPABASE_URL }}
+          KEY: ${{ secrets.SGM_SUPABASE_ANON_KEY }}
+        run: |
+          set -eu
+          for table in service_catalog cases quotes; do
+            code=$(curl -sS --head --output /dev/null --write-out '%{http_code}' \
+              --retry 2 --max-time 15 --header "apikey: $KEY" \
+              "$BASE/rest/v1/$table?select=id&limit=1")
+            echo "$table HTTP $code"
+            [[ "$code" == 200 || "$code" == 206 ]] || exit 1
+          done
