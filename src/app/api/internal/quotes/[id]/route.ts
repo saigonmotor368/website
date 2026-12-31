@@ -35,6 +35,7 @@ type QuotePayload = {
     note?: string;
   }>;
   status?: "draft" | "issued";
+  expectedUpdatedAt?: string | null;
   vatRate?: number;
   notes?: string;
 };
@@ -175,7 +176,7 @@ export async function PUT(
   const admin = getSupabaseAdmin();
   const { data: existing, error: existingError } = await admin
     .from("quotes")
-    .select("id, quote_number, customer_id, created_at, data")
+    .select("id, quote_number, customer_id, customer_snapshot, created_at, updated_at, issued_at, status, data")
     .eq("id", id)
     .maybeSingle();
 
@@ -188,33 +189,56 @@ export async function PUT(
   }
 
   const now = new Date().toISOString();
-  const status = body.status || "draft";
+  const conflict = () => NextResponse.json(
+    { error: "Báo giá đã thay đổi. Hãy sao chép phần vừa sửa và tải lại trang trước khi lưu." },
+    { status: 409 }
+  );
+  if (body.expectedUpdatedAt && body.expectedUpdatedAt !== existing.updated_at) return conflict();
+  const issuing = body.status === "issued" && existing.status === "draft";
+  const status = existing.status === "draft" ? body.status || "draft" : existing.status;
+  const issuedAt = issuing ? now : existing.issued_at;
   const subtotal = body.services.reduce(
     (sum, service) => sum + Number(service.price || 0) * Math.max(1, Number(service.quantity || 1)),
     0
   );
   const totalAmount = Math.round(subtotal + subtotal * ((Number(body.vatRate) || 0) / 100));
-  const vehicles = body.vehicles || [];
+  const previousVehicles = Array.isArray(existing.data?.vehicles) ? existing.data.vehicles : [];
+  // The editor only displays the first vehicle. Keep other vehicles and hidden fields.
+  const vehicles = body.vehicles?.length ? [
+    {
+      ...previousVehicles[0],
+      license_plate: "", brand: "", model: "", description: "", quantity: 1,
+      ...body.vehicles[0],
+      vehicle_type: previousVehicles[0]?.vehicle_type || existing.data?.vehicle?.vehicleType || body.vehicles[0].vehicle_type,
+    },
+    ...previousVehicles.slice(1),
+  ] : [];
   const firstVehicle = vehicles[0];
 
   let customerId = existing.customer_id as string | null;
-  try {
-    const { SupabaseEntities } = await import("@/lib/supabase-entities");
-    const customer = await SupabaseEntities.saveCustomer({
-      id: customerId || undefined,
-      name: body.customer.name,
-      phone: body.customer.phone?.trim() || "",
-      type: body.customer.type || "individual",
-      company_name: body.customer.company_name,
-      tax_id: body.customer.tax_id,
-      zalo_name: body.customer.zalo_name,
-      address: body.customer.address,
-      created_by: staff.user.id,
-    });
-    customerId = customer.id;
-  } catch (customerError) {
-    console.error("Không thể cập nhật khách hàng của báo giá:", customerError);
-    return NextResponse.json({ error: "Không thể cập nhật thông tin khách hàng" }, { status: 500 });
+  const snapshot = existing.customer_snapshot || {};
+  const customerChanged = Object.entries(body.customer).some(([key, value]) =>
+    String(value ?? "").trim() !== String(snapshot[key] ?? (key === "type" ? "individual" : "")).trim()
+  );
+  if (!customerId || customerChanged) {
+    try {
+      const { SupabaseEntities } = await import("@/lib/supabase-entities");
+      const customer = await SupabaseEntities.saveCustomer({
+        id: customerId || undefined,
+        name: body.customer.name,
+        phone: body.customer.phone?.trim() || "",
+        type: body.customer.type || "individual",
+        company_name: body.customer.company_name,
+        tax_id: body.customer.tax_id,
+        zalo_name: body.customer.zalo_name,
+        address: body.customer.address,
+        created_by: staff.user.id,
+      });
+      customerId = customer.id;
+    } catch (customerError) {
+      console.error("Không thể cập nhật khách hàng của báo giá:", customerError);
+      return NextResponse.json({ error: "Không thể cập nhật thông tin khách hàng" }, { status: 500 });
+    }
   }
 
   const legacyData = {
@@ -260,7 +284,7 @@ export async function PUT(
     note: body.notes || "",
   };
 
-  const { error: updateError } = await admin
+  const update = admin
     .from("quotes")
     .update({
       data: legacyData,
@@ -272,14 +296,20 @@ export async function PUT(
         zalo_name: body.customer.zalo_name?.trim() || "",
       },
       status,
-      issued_at: status === "issued" ? now : null,
+      issued_at: issuedAt,
       total_amount: totalAmount,
       notes: body.notes || null,
       updated_at: now,
     })
     .eq("id", id);
 
-  if (updateError) {
+  const { data: updated, error: updateError } = await (existing.updated_at
+    ? update.eq("updated_at", existing.updated_at)
+    : update.is("updated_at", null))
+    .select("updated_at")
+    .maybeSingle();
+  if (!updateError && !updated) return conflict();
+  if (updateError || !updated) {
     console.error("Không thể cập nhật báo giá:", updateError);
     return NextResponse.json({ error: "Không thể cập nhật báo giá" }, { status: 500 });
   }
@@ -327,7 +357,7 @@ export async function PUT(
   try {
     const { SupabaseEntities } = await import("@/lib/supabase-entities");
     await SupabaseEntities.logAudit({
-      action: status === "issued" ? "issue_quote" : "update_quote",
+      action: issuing ? "issue_quote" : "update_quote",
       entityType: "quote",
       entityId: id,
       actorName: staff.profile.full_name || staff.user.email,
@@ -343,7 +373,8 @@ export async function PUT(
     quoteNumber: existing.quote_number || id,
     status,
     totalAmount,
-    issuedAt: status === "issued" ? now : null,
+    issuedAt,
+    updatedAt: updated.updated_at,
   });
 }
 

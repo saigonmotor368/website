@@ -9,6 +9,7 @@ import { formatMoneyToVietnameseWords } from "../../lib/money-to-words";
 interface Step4Props {
   quoteData: QuoteData;
   onNext: () => void;
+  onSaveImage?: () => void;
   onPrev: () => void;
   initialMode?: "color" | "bw";
   elementId?: string;
@@ -18,6 +19,7 @@ interface Step4Props {
 export default function QuotePreview({
   quoteData,
   onNext,
+  onSaveImage,
   onPrev,
   initialMode = "color",
   elementId = "quote-preview",
@@ -145,7 +147,7 @@ export default function QuotePreview({
           <button
             type="button"
             disabled={exportingImage || saving}
-            onClick={() => void handleSaveColorImage()}
+            onClick={onSaveImage ?? handleSaveColorImage}
             className="quanly-btn-secondary !py-2 !text-xs disabled:opacity-50"
           >
             {exportingImage ? "Đang xuất ảnh..." : "▧ Lưu ảnh màu (Zalo)"}
@@ -708,7 +710,7 @@ export default function QuotePreview({
           className="quanly-btn-gold disabled:opacity-50"
           onClick={onNext}
         >
-          {saving ? "Đang xử lý..." : quoteData.status === "issued" ? "↻ Tải file PDF" : "Phát hành & xuất PDF"}
+          {saving ? "Đang xử lý..." : quoteData.status === "issued" ? "Lưu & tải PDF" : "Phát hành & xuất PDF"}
           <svg className="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
           </svg>

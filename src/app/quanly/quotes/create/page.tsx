@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import type { QuoteData } from "../quote-types";
@@ -38,6 +38,8 @@ interface CatalogService {
 
 export default function CreateQuotePage() {
   const router = useRouter();
+  const savedPayload = useRef<string | null>(null);
+  const savedVersion = useRef<string | null>(null);
   const [editId, setEditId] = useState<string | null>(null);
   const [quoteNumber, setQuoteNumber] = useState("");
   const [quoteCreatedAt, setQuoteCreatedAt] = useState<Date>(new Date());
@@ -130,9 +132,10 @@ export default function CreateQuotePage() {
         .then((data) => {
           if (ignore) return;
 
+          savedVersion.current = data.updatedAt;
           setQuoteNumber(data.quoteNumber || id);
           setQuoteCreatedAt(data.createdAt ? new Date(data.createdAt) : new Date());
-          setQuoteStatus(data.status === "issued" ? "issued" : "draft");
+          setQuoteStatus(data.status === "draft" ? "draft" : "issued");
           setCustomerType(data.customer?.type === "company" ? "company" : "individual");
           setCustomerName(data.customer?.name || "");
           setCustomerPhone(data.customer?.phone || "");
@@ -448,7 +451,7 @@ export default function CreateQuotePage() {
           } else if (exportFormat === "image") {
             alert(`Đã tải ảnh báo giá ${pdfQuoteData.quoteNumber} để gửi khách qua Zalo.`);
           } else {
-            alert(`Đã tải lại báo giá ${pdfQuoteData.quoteNumber}.`);
+            alert(`Đã lưu và tải PDF báo giá ${pdfQuoteData.quoteNumber}.`);
           }
         } else {
           alert(pdfAction === "issue"
@@ -471,7 +474,53 @@ export default function CreateQuotePage() {
     };
   }, [exportFormat, pdfAction, pdfQuoteData, pendingPdf, router]);
 
-  const handleSaveQuote = async (status: "draft" | "issued") => {
+  const buildPayload = (status: "draft" | "issued") => ({
+    customer: {
+      name: customerName,
+      phone: customerPhone,
+      type: customerType,
+      company_name: companyName || undefined,
+      tax_id: taxId || undefined,
+      zalo_name: zaloName || undefined,
+      address: address || undefined,
+    },
+    vehicles: [
+      vehicleMode === "fleet"
+        ? {
+            vehicle_type: "car",
+            description: fleetDesc,
+            quantity: fleetCount,
+          }
+        : {
+            license_plate: licensePlate,
+            brand: vehicleBrand,
+            model: vehicleModel,
+            vehicle_type: "car",
+          },
+    ],
+    services: selectedServices,
+    documents: documents
+      .filter((d) => d.name.trim())
+      .map((d) => ({
+        ...d,
+        name: d.name.trim(),
+        note: d.note?.trim() || "",
+      })),
+    status,
+    vatRate,
+    notes: quoteNotes,
+  });
+
+  const isIssuedQuote = Boolean(editId && quoteStatus === "issued");
+  const currentPayload = JSON.stringify(buildPayload(quoteStatus));
+  useEffect(() => {
+    if (isIssuedQuote && !loadingQuote && savedPayload.current === null) {
+      savedPayload.current = currentPayload;
+    }
+  }, [isIssuedQuote, loadingQuote, currentPayload]);
+
+  const handleSaveQuote = async (status: "draft" | "issued", format: "pdf" | "image" = "pdf") => {
+    if (saving) return;
     if (!customerName.trim()) {
       alert("Vui lòng nhập họ tên khách hàng hoặc người liên hệ.");
       return;
@@ -488,42 +537,13 @@ export default function CreateQuotePage() {
     setSaving(true);
     let waitForPdf = false;
     try {
-      const payload = {
-        customer: {
-          name: customerName,
-          phone: customerPhone,
-          type: customerType,
-          company_name: companyName || undefined,
-          tax_id: taxId || undefined,
-          zalo_name: zaloName || undefined,
-          address: address || undefined,
-        },
-        vehicles: [
-          vehicleMode === "fleet"
-            ? {
-                vehicle_type: "car",
-                description: fleetDesc,
-                quantity: fleetCount,
-              }
-            : {
-                license_plate: licensePlate,
-                brand: vehicleBrand,
-                model: vehicleModel,
-                vehicle_type: "car",
-              },
-        ],
-        services: selectedServices,
-        documents: documents
-          .filter((d) => d.name.trim())
-          .map((d) => ({
-            ...d,
-            name: d.name.trim(),
-            note: d.note?.trim() || "",
-          })),
-        status,
-        vatRate,
-        notes: quoteNotes,
-      };
+      const payload = buildPayload(status);
+      const serialized = JSON.stringify(payload);
+      if (isIssuedQuote && serialized === savedPayload.current) {
+        waitForPdf = true;
+        startDownload(format);
+        return;
+      }
 
       const requestUrl = editId
         ? `/api/internal/quotes/${encodeURIComponent(editId)}`
@@ -531,19 +551,22 @@ export default function CreateQuotePage() {
       const res = await fetch(requestUrl, {
         method: editId ? "PUT" : "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload),
+        body: JSON.stringify({ ...payload, expectedUpdatedAt: savedVersion.current }),
       });
 
       if (res.ok) {
         const data = await res.json();
         const savedNumber = data.quoteNumber || quoteNumber;
+        savedPayload.current = serialized;
+        savedVersion.current = data.updatedAt ?? null;
+        if (!editId && data.id) setEditId(data.id);
         setQuoteNumber(savedNumber);
         setQuoteStatus(status);
 
         if (status === "issued") {
           waitForPdf = true;
-          setPdfAction("issue");
-          setExportFormat("pdf");
+          setPdfAction(isIssuedQuote ? "download" : "issue");
+          setExportFormat(format);
           setShowPreview(false);
           setPdfQuoteData(buildPdfQuoteData(savedNumber, "issued"));
           setPendingPdf(true);
@@ -563,7 +586,7 @@ export default function CreateQuotePage() {
     }
   };
 
-  const handleDownloadIssuedQuote = (format: "pdf" | "image") => {
+  const startDownload = (format: "pdf" | "image") => {
     if (!quoteNumber) {
       alert("Chưa có mã báo giá để tải PDF.");
       return;
@@ -579,7 +602,7 @@ export default function CreateQuotePage() {
 
   const handleExportColorImage = () => {
     if (isIssuedQuote) {
-      handleDownloadIssuedQuote("image");
+      void handleSaveQuote("issued", "image");
       return;
     }
     if (!customerName.trim() || selectedServices.length === 0) {
@@ -595,15 +618,7 @@ export default function CreateQuotePage() {
     setPendingPdf(true);
   };
 
-  const handlePrimaryPdfAction = () => {
-    if (editId && quoteStatus === "issued") {
-      handleDownloadIssuedQuote("pdf");
-      return;
-    }
-    void handleSaveQuote("issued");
-  };
-
-  const isIssuedQuote = Boolean(editId && quoteStatus === "issued");
+  const handlePrimaryPdfAction = () => void handleSaveQuote("issued");
 
   if (loadingQuote) {
     return (
@@ -683,11 +698,11 @@ export default function CreateQuotePage() {
           {isIssuedQuote ? (
             <button
               type="button"
-              onClick={() => handleDownloadIssuedQuote("pdf")}
+              onClick={handlePrimaryPdfAction}
               disabled={saving}
               className="quanly-btn-gold quanly-action-span-full"
             >
-              {saving ? "Đang xử lý..." : "↻ Tải PDF"}
+              {saving ? "Đang xử lý..." : "Lưu & tải PDF"}
             </button>
           ) : (
             <button
@@ -1360,11 +1375,11 @@ export default function CreateQuotePage() {
           {isIssuedQuote ? (
             <button
               type="button"
-              onClick={() => handleDownloadIssuedQuote("pdf")}
+              onClick={handlePrimaryPdfAction}
               disabled={saving}
               className="quanly-btn-gold quanly-action-span-full"
             >
-              {saving ? "Đang xử lý..." : "↻ Tải lại PDF"}
+              {saving ? "Đang xử lý..." : "Lưu & tải PDF"}
             </button>
           ) : (
             <button
@@ -1401,6 +1416,7 @@ export default function CreateQuotePage() {
               quoteData={buildPdfQuoteData(quoteNumber || "BẢN NHÁP", quoteStatus)}
               onPrev={() => setShowPreview(false)}
               onNext={handlePrimaryPdfAction}
+              onSaveImage={isIssuedQuote ? handleExportColorImage : undefined}
               elementId="quote-preview-modal"
               saving={saving}
             />
